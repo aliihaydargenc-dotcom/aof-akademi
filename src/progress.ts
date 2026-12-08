@@ -84,6 +84,18 @@ const cleanMap = (value: unknown, valid: (item: unknown) => boolean) =>
   Object.fromEntries(Object.entries(object(value) ? value : {}).filter(([key, item]) =>
     /^[\w.-]+$/.test(key) && !['__proto__', 'constructor', 'prototype'].includes(key) && valid(item)));
 
+export const examSession = (exam: Exam) =>
+  exam.session ?? 'legacy:' + JSON.stringify([exam.ids, exam.ids.map(id => exam.answers[id] ?? null)]);
+
+export function preserveCompletedExam(state: StudyState) {
+  const exam = state.exam;
+  if (!exam?.finished) return state;
+  const session = examSession(exam);
+  const history = state.examHistory ?? [];
+  if (history.some(item => item.session === session)) return state;
+  return { ...state, examHistory: [...history, { ...exam, session }] };
+}
+
 export function decodeProgress(value: unknown, course: string): StudyState {
   if (!object(value) || (Object.hasOwn(value, 'schema') && value.schema !== 2)) throw new Error('Bilinmeyen kayıt sürümü.');
   const raw = value.schema === 2 ? value.state : value;
@@ -112,7 +124,7 @@ export function decodeProgress(value: unknown, course: string): StudyState {
   state.exam = decodeExam(raw.exam);
   state.examHistory = Array.isArray(raw.examHistory) ? raw.examHistory.flatMap(value => {
     const exam = decodeExam(value);
-    return exam?.finished ? [exam] : [];
+    return exam?.finished ? [{ ...exam, session: examSession(exam) }] : [];
   }) : [];
   state.examDrafts = Array.isArray(raw.examDrafts) ? raw.examDrafts.flatMap(value => {
     const exam = decodeExam(value);
@@ -192,7 +204,7 @@ export async function loadProgress(storage: Storage) {
             const raw = request.result;
             const legacy = raw === undefined ? storage.getItem(storageKey(id)) : null;
             states[id] = raw === undefined && legacy === null ? initial()
-              : decodeProgress(raw ?? JSON.parse(legacy!), id);
+              : preserveCompletedExam(decodeProgress(raw ?? JSON.parse(legacy!), id));
             if (raw === undefined) store.put(envelope(states[id]), id);
           } catch {
             damaged = true;
@@ -220,7 +232,7 @@ export async function persistProgress(course: string, state: StudyState) {
           transaction.abort();
           return;
         }
-        const previous = prior === undefined ? initial() : decodeProgress(prior, course);
+        const previous = prior === undefined ? initial() : preserveCompletedExam(decodeProgress(prior, course));
         const resetAt = Math.max(previous.resetAt ?? 0, state.resetAt ?? 0);
         if (resetAt > (state.resetAt ?? 0)) {
           transaction.abort();

@@ -96,6 +96,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       assert.equal(migrated.python.read['1.1'], true);
       assert.equal(migrated.python.resume['2'], 2);
       assert.equal(migrated.python.exam.answers['1-2'], 2);
+      assert.equal(migrated.python.examHistory[0].answers['1-2'], 2);
       assert.equal(migrated.python.events.length, 1);
       assert.equal(migrated.math.answers['1-1'], 3);
       assert.equal(migrated.math.flags['1-1'], true);
@@ -131,6 +132,14 @@ const phase = Number(process.env.AOF_PHASE || 6);
         await button('Denemeyi bitir').click();
         await page.getByText(/20 boş/).waitFor();
         await take('sonuc');
+        await button('Yeni deneme').click();
+        const legacy = page.getByRole('button', { name: /Önceki deneme/ });
+        await legacy.click();
+        await page.getByText(/0 boş/).waitFor();
+        await button('Çözümleri incele').click();
+        await page.locator('.question-title').waitFor();
+        await page.locator('header .back-link').click();
+        await page.getByText(/0 boş/).waitFor();
       }
       if (phase >= 5) {
         await button('Ana sayfaya dön').click();

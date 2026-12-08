@@ -32,3 +32,11 @@ Aynı bulut ortamında, throttling olmadan yeni Chromium bağlamlarında ölçü
 | 1440 px | 244 ms | 136 ms | 0 / 0,0615 |
 
 Ana sayfanın kodlanmış JavaScript aktarımı başlangıçta 365 KiB, son ölçümde 190 KiB. İlk seçili ders ayrıca 64 KiB JSON olarak gelir. Başlangıç ana sayfa LCP ölçümleri 220–460 ms aralığındaydı. Son ölçümden elde edilen süreler tek çalıştırma sonuçlarıdır. INP ve gerçek kullanıcı ölçümü alınmadı.
+
+## Final stabilizasyonu
+
+- `npm test` kapsamında soru türü hâkimiyeti ve tamamlanmış eski denemenin geçmişe tek kez alınması için regresyon kontrolleri bulunur.
+- `npm run test:browser` altı ekran genişliğinde çalışır. Eski Python ve Matematik kayıtlarının tarayıcıda IndexedDB’ye alınmasını, cevap indislerinin korunmasını, okuma ve yer imi kayıtlarını, yeni denemeden sonra eski deneme sonucuna erişimi kontrol eder.
+- Analiz ve deneme ayarları, Chromium’da dört genişlikte (320, 390, 768 ve 1440 px) açık ve koyu temada incelendi. 16 axe-core taramasında ihlal ve yatay taşma görülmedi. Impeccable kaynak tarayıcısı değişen arayüz dosyalarında bulgu üretmedi.
+- Firefox, WebKit ve Chromium için PR üzerinde Ubuntu 24.04 Playwright matrisi çalışır. Matris ekran akışını, zamanlı denemeyi ve çevrimdışı yedek aktarımını çalıştırır.
+- Vercel önizlemesinde HTML, ders JSON’u, uygulama bildirimi, servis çalışanı ve derleme sürümü HTTP üzerinden kontrol edilir. Tam tarayıcı akışları yerel ve GitHub Actions üretim derlemesinde çalışır.

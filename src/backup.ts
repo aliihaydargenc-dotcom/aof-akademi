@@ -1,5 +1,5 @@
 import { initial } from './model';
-import { courseIds, decodeProgress } from './progress';
+import { courseIds, decodeProgress, examSession, preserveCompletedExam } from './progress';
 import type { Exam, StudyState } from './types';
 
 export const archiveLimit = 25 * 1024 * 1024;
@@ -42,15 +42,14 @@ export function parseArchive(source: string): Archive {
       }
     }
     if (entry.exam && !state.exam) throw new Error('Geçersiz deneme kaydı: ' + id);
-    courses[id] = state;
+    courses[id] = preserveCompletedExam(state);
   }
   return { schema: 2, exportedAt: raw.exportedAt, courses };
 }
 
-const examKey = (exam: Exam) => exam.session ?? 'legacy:' + exam.ids.join('/') + ':' + JSON.stringify(exam.answers);
 function combineExams(local: Exam[], incoming: Exam[]) {
-  const exams = new Map(incoming.map(exam => [examKey(exam), exam]));
-  for (const exam of local) exams.set(examKey(exam), exam);
+  const exams = new Map(incoming.map(exam => [examSession(exam), exam]));
+  for (const exam of local) exams.set(examSession(exam), exam);
   return [...exams.values()];
 }
 
@@ -87,15 +86,15 @@ export function mergeArchive(local: States, incoming: Archive, replace = false) 
       else wrong[event.question] = true;
     }
     const history = combineExams(keep.examHistory ?? [], add.examHistory ?? []);
-    const completed = new Set(history.map(examKey));
-    const active = [keep.exam, add.exam].filter((exam): exam is Exam => exam !== null && !exam.finished && !completed.has(examKey(exam)));
+    const completed = new Set(history.map(examSession));
+    const active = [keep.exam, add.exam].filter((exam): exam is Exam => exam !== null && !exam.finished && !completed.has(examSession(exam)));
     const primary = active[0] ?? keep.exam ?? add.exam;
     const candidates = [...keep.examDrafts ?? [], ...add.examDrafts ?? [], ...active.slice(1)];
     const drafts: Exam[] = [];
     const known = new Set(primary ? [JSON.stringify(primary)] : []);
     for (const candidate of candidates) {
       const signature = JSON.stringify(candidate);
-      if (completed.has(examKey(candidate)) || known.has(signature)) continue;
+      if (completed.has(examSession(candidate)) || known.has(signature)) continue;
       known.add(signature);
       drafts.push(candidate);
     }

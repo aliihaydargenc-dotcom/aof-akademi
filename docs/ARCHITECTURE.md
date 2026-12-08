@@ -17,3 +17,5 @@ Servis çalışanı kaynak sürümüyle adlandırılmış önbelleklerde uygulam
 Soru türü hâkimiyeti, seçili dersin yanıt olaylarından hesaplanır. Olayda tür varsa o değer, eski türsüz olaylarda soru bankasındaki biçim kullanılır. Aynı soru için eşzamanlı ilk girişim kayıtları ölçümde bir kez sayılır. Öğrenildi düzeyi en az üç farklı soruda, iki oturumda ipucusuz doğru ilk yanıt ve en az %75 ipucusuz ilk girişim başarısı gerektirir. Tekrar durumunda son yanıt ve tekrar tarihi dikkate alınır. İlk girişim bilgisi belirsiz eski kayıtlar başarı yüzdesi için kanıt oluşturmaz. Ölçüm yeni bir kayıt şeması gerektirmez.
 
 Serbest Python yürütme kapalıdır. Laboratuvarlar kod metnini değerlendirmek yerine önceden tanımlanmış işlemlere doğrulanmış parametreler gönderir. Üretim dağıtımında rastgele Python kodu alıp çalıştıran bir uç nokta veya istemci yürütücüsü yoktur.
+
+Tamamlanmış eski son deneme, kararlı bir kayıt kimliğiyle deneme geçmişine alınır. Soru sırası ve cevap indisleri korunur. Başlangıç tarihi bilinmeyen denemeler arayüzde “Önceki deneme” olarak görünür.

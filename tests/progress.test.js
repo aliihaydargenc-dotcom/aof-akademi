@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { initial } from '../src/model.ts';
-import { decodeProgress, logAnswer, summarize } from '../src/progress.ts';
+import { decodeProgress, logAnswer, preserveCompletedExam, summarize } from '../src/progress.ts';
 import { readLocation, studyLocation } from '../src/navigation.ts';
 import { courses } from '../src/data/courses.ts';
 
@@ -36,4 +36,13 @@ test('deep link round trips and invalid unit uses course home', () => {
   assert.deepEqual(readLocation(studyLocation('python', route).slice(1), courses).route, route);
   assert.equal(readLocation('?ders=math&ekran=learn&unite=99', courses).route.view, 'home');
   assert.equal(readLocation('?ders=math', courses).course, 'math');
+});
+
+test('completed legacy exam is preserved in history exactly once', () => {
+  const exam = { ids: ['1-2'], answers: { '1-2': 3 }, index: 0, finished: true };
+  const migrated = preserveCompletedExam(decodeProgress({ ...initial(), exam }, 'python'));
+  assert.deepEqual(migrated.examHistory[0].answers, exam.answers);
+  assert.equal(migrated.examHistory[0].startedAt, undefined);
+  assert.equal(preserveCompletedExam(migrated), migrated);
+  assert.deepEqual(preserveCompletedExam(decodeProgress({ schema: 2, state: migrated }, 'python')), migrated);
 });

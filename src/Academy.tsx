@@ -137,7 +137,7 @@ export default function Academy(){
  const index = Math.min(routeIndex, Math.max(0, pages.length - 1));
  const page=pages[index], isExam=view==='exam', reveal=!isExam||exam?.finished, question=page?.type==='question'?page.q:undefined;
  function go(v:View,n=unit,j=0,d=1,extra:Pick<Route,'ids'|'module'|'until'>={}){setMenu(false);navigate(courseId,{view:v,unit:n,index:j,dir:d,...extra});if(v==='learn'||v==='test')setState(s=>({...s,last:{view:v,unit:n,index:j},resume:v==='learn'?{...s.resume,[n]:j}:s.resume}));}
- function backToParent(){if(!course.units&&unit){go('home',0,0,-1);return;}if(view==='unit'){go('home',0,0,-1);return;}if(u){go('unit',unit,0,-1);return;}if(view==='exam'){go(exam?.finished?'result':'examIntro',0,0,-1);return;}if(view==='result'){go('examIntro',0,0,-1);return;}if(view==='practice'){go('review',0,0,-1);return;}go('home',0,0,-1);}
+ function backToParent(){if(!course.units&&unit){go('home',0,0,-1);return;}if(view==='unit'){go('home',0,0,-1);return;}if(u){go('unit',unit,0,-1);return;}if(view==='exam'){go(exam?.finished?'result':'examIntro',0,0,-1,{module:route.module});return;}if(view==='result'){go('examIntro',0,0,-1);return;}if(view==='practice'){go('review',0,0,-1);return;}go('home',0,0,-1);}
  const parentLabel=view==='unit'?'Üniteler':u?'Ünite '+unit:view==='exam'?(exam?.finished?'Sonuç':'Deneme'):view==='result'?'Deneme':view==='practice'?'Kişisel çalışma':'Üniteler';
  function startLearn(m:Module){const j=lessonPages(u).findIndex(p=>'m' in p&&p.m.n===m.n);go('learn',unit,j);}
  function newExam(settings: ExamSettings) {
