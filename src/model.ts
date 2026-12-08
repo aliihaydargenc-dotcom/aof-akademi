@@ -1,7 +1,7 @@
 import type {Exam,Page,Question,StudyState,Unit} from './types';
 export const STORAGE='aof-akademi-v1';
 export const initial=():StudyState=>({answers:{},wrong:{},flags:{},read:{},resume:{},theme:'light',size:18,exam:null,last:null});
-export const lessonPages=(u:Unit):Page[]=>u.modules.flatMap<Page>(m=>[...m.paras.map((_,part)=>({type:'lesson',m,part})),{type:'example',m}]);
+export const lessonPages=(u:Unit):Page[]=>u.modules.flatMap<Page>(m=>[...m.paras.map((_,part)=>({type:'lesson' as const,m,part})),{type:'example' as const,m}]);
 export const quizPages=(qs:Question[]):Page[]=>qs.map(q=>({type:'question',q}));
 export function record(state:StudyState,q:Question,a:number):StudyState{const wrong={...state.wrong};if(a===q.correct)delete wrong[q.id];else wrong[q.id]=true;return {...state,answers:{...state.answers,[q.id]:a},wrong};}
 export function shuffle<T>(xs:T[],random=Math.random):T[]{const a=[...xs];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
