@@ -9,3 +9,23 @@ test('reader page sequence preserves every lesson and example',()=>{assert.equal
 test('wrong answers are removed after correction',()=>{const q=all[0];const s=record(initial(),q,(q.correct+1)%5);assert.equal(s.wrong[q.id],true);assert.equal(record(s,q,q.correct).wrong[q.id],undefined);});
 test('exam samples 20 distinct questions across eight units',()=>{const e=makeExam(units,()=>.45);assert.equal(e.ids.length,20);assert.equal(new Set(e.ids).size,20);for(const u of units)assert.ok(e.ids.filter(id=>id.startsWith(u.n+'-')).length>=2);assert.equal(examScore(e,all).blank,20);e.answers[e.ids[0]]=all.find(q=>q.id===e.ids[0]).correct;assert.equal(examScore(e,all).correct,1);});
 test('text splitting preserves original content',()=>{for(const u of units)for(const m of u.modules)for(const p of m.paras)assert.equal(readableBlocks(p).join(' ').replace(/\s+/g,' '),p.replace(/\s+/g,' '));});
+
+import {storageKey,updateCourseState} from '../src/model.ts';
+const structures=JSON.parse(readFileSync(new URL('../src/data/structures.json',import.meta.url),'utf8'));
+test('data structures: eight units, 17 modules and 120 valid questions',()=>{
+ assert.equal(structures.length,8);
+ assert.equal(structures.flatMap(u=>u.modules).length,17);
+ assert.equal(structures.flatMap(u=>u.bank).length,120);
+ assert.equal(new Set(structures.flatMap(u=>u.bank.map(q=>q.id))).size,120);
+ for(const u of structures){assert.equal(u.bank.length,15);for(const m of u.modules){assert.equal(m.paras.length,3);assert.ok(m.everyday&&m.note&&m.question&&m.solution);}for(const q of u.bank){assert.equal(q.opts.length,5);assert.equal(new Set(q.opts).size,5);assert.ok(q.correct>=0&&q.correct<5);assert.ok(u.modules.some(m=>m.n===q.module));assert.ok(q.explanation);}}
+});
+test('per-course storage keys preserve original Python records',()=>{assert.equal(storageKey('python'),'aof-akademi-v1');assert.notEqual(storageKey('python'),storageKey('structures'));});
+test('same question IDs and exams stay isolated across courses',()=>{
+ const q=structures[0].bank[0];let s={python:record(initial(),all[0],all[0].correct)};
+ const snapshot=JSON.stringify(s.python);
+ s=updateCourseState(s,'structures',v=>record(v,q,(q.correct+1)%5));
+ s=updateCourseState(s,'structures',v=>({...v,exam:makeExam(structures,()=>.3)}));
+ assert.equal(JSON.stringify(s.python),snapshot);assert.equal(s.structures.wrong[q.id],true);assert.equal(s.structures.exam.ids.length,20);
+ s=updateCourseState(s,'structures',initial());assert.equal(JSON.stringify(s.python),snapshot);
+});
+test('structures exam and lesson pages',()=>{const qs=structures.flatMap(u=>u.bank);const e=makeExam(structures,()=>.3);assert.equal(new Set(e.ids).size,20);assert.equal(examScore(e,qs).blank,20);assert.equal(structures.flatMap(lessonPages).length,68);});
