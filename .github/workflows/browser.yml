@@ -13,7 +13,6 @@ jobs:
         engine: [chromium, firefox, webkit]
     env:
       AOF_BROWSER: ${{ matrix.engine }}
-      PLAYWRIGHT_MODULE: ${{ runner.temp }}/aof-qa/node_modules/playwright
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -22,6 +21,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm install --prefix "$RUNNER_TEMP/aof-qa" playwright@1.56.1
+      - run: echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/aof-qa/node_modules/playwright" >> "$GITHUB_ENV"
       - run: node "$PLAYWRIGHT_MODULE/cli.js" install --with-deps "$AOF_BROWSER"
       - run: npm run build
       - run: |
