@@ -1231,7 +1231,7 @@
         "id": "3-6",
         "module": "3.1",
         "kind": "Uygulama",
-        "q": "f(x)=1/(x−3) fonksiyonunda hangi girdi tanımsızdır?",
+        "q": "f(x)=1/(x−3) fonksiyonunun gerçek sayılardaki tanım kümesinden hangi girdi çıkarılır?",
         "opts": [
           "0",
           "−3",
@@ -1766,7 +1766,7 @@
         "id": "4-6",
         "module": "4.1",
         "kind": "Uygulama",
-        "q": "5 bileşenli satır vektörünün boyutu nedir?",
+        "q": "5 bileşenli satır vektörünün matris biçimindeki satır × sütun ölçüsü nedir?",
         "opts": [
           "5×1",
           "5×5",
@@ -2142,18 +2142,18 @@
   {
     "n": 5,
     "title": "Matrisler ve Lineer Denklem Sistemleri",
-    "pages": "Ek çalışma · 5. ünite",
-    "goal": "Ek çalışma: kitabın ön sözündeki kapsam temelinde özgün anlatım; ünitenin tam resmî metni doğrulanmadı.",
+    "pages": "YZE103U · Kitap ünite 5",
+    "goal": "Matris türlerini ve işlemlerini karşılaştır, determinant ve ters matris hesapla, doğrusal denklem sistemlerini Ax=b biçiminde çöz.",
     "modules": [
       {
         "n": "5.1",
         "title": "Matris, boyut ve özel matrisler",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 5.1",
         "everyday": "Müşterilerin farklı özellikleri satır ve sütunlarla tabloya yerleştirilebilir.",
         "paras": [
           "Matris: m satır ve n sütunda düzenlenen sayısal eleman tablosudur. Boyutu m×n olarak yazılır. Örnek: Üç ürünün dört özelliği satır-sütun biçiminde kaydediliyor.",
           "Birim matris: Kare matrisin ana köşegeninde 1, diğer yerlerde 0 bulunan biçimidir. Çarpmada uygun boyutta etkisiz elemandır. Örnek: Bir doğrusal dönüşüm vektörü hiç değiştirmeden aynı çıktıyı veriyor.",
-          "Transpoz: Satır ve sütunları yer değiştiren işlemdir; (Aᵀ)ᵢⱼ=Aⱼᵢ. Boyut m×n ise n×m olur. Örnek: Tabloda satırlardaki başlıklar sütunlara, sütunlardakiler satırlara alınıyor."
+          "Transpoz: Satır ve sütunları yer değiştiren işlemdir; (Aᵀ)ᵢⱼ=Aⱼᵢ. Boyut m×n ise n×m olur. Örnek: Tabloda satırlardaki başlıklar sütunlara, sütunlardakiler satırlara alınıyor. Alt üçgensel matriste ana köşegenin üstü, üst üçgensel matriste ise altı sıfırdır. İkili matris yalnız 0 ve 1 içerir."
         ],
         "note": "Matris — m satır ve n sütunda düzenlenen sayısal eleman tablosudur. Birim matris — Kare matrisin ana köşegeninde 1, diğer yerlerde 0 bulunan biçimidir. Transpoz — Satır ve sütunları yer değiştiren işlemdir; (Aᵀ)ᵢⱼ=Aⱼᵢ.",
         "question": "3×2 matrisin transpozu kaç boyutludur?",
@@ -2163,12 +2163,12 @@
       {
         "n": "5.2",
         "title": "Matris işlemleri",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 5.2",
         "everyday": "Aynı şubelerin aynı aylardaki iki gider tablosu hücre hücre toplanabilir; dönüşümlerin bileşkesi farklı işlem gerektirir.",
         "paras": [
           "Matris toplamı: Aynı boyutlu matrislerin karşılıklı elemanlarının toplanmasıdır. Boyut değişmez. Örnek: Aynı düzenli iki aylık maliyet tablosunun karşılıklı hücreleri toplanıyor.",
           "Matris çarpımı: A m×n ve B n×p ise AB m×p; her çıktı elemanı satır ile sütunun iç çarpımıdır. Genellikle AB≠BA. Örnek: Bir özellik tablosu ağırlık tablosuyla çarpılarak yeni tahmin sütunları oluşturuluyor.",
-          "Skaler-matris çarpımı: Matrisin her elemanını aynı sayı ile çarpar. Matris boyutu değişmez. Örnek: Bütün fiyat tablosuna aynı 1,1 katsayısı uygulanıyor."
+          "Skaler-matris çarpımı: Matrisin her elemanını aynı sayı ile çarpar. Matris boyutu değişmez. Örnek: Bütün fiyat tablosuna aynı 1,1 katsayısı uygulanıyor. A, m×n ve B, n×p boyutundaysa AB, m×p boyutundadır. AB tanımlı olsa bile BA tanımsız olabilir."
         ],
         "note": "Matris toplamı — Aynı boyutlu matrislerin karşılıklı elemanlarının toplanmasıdır. Matris çarpımı — A m×n ve B n×p ise AB m×p; her çıktı elemanı satır ile sütunun iç çarpımıdır. Skaler-matris çarpımı — Matrisin her elemanını aynı sayı ile çarpar.",
         "question": "A 2×3, B 3×4 ise AB mümkün mü? Sonuç boyutu?",
@@ -2178,10 +2178,10 @@
       {
         "n": "5.3",
         "title": "Determinant ve tekillik",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 5.3",
         "everyday": "Bir dönüşüm bir alanı büyütebilir, küçültebilir veya çizgiye sıkıştırabilir; determinant bu ölçekle ilişkilidir.",
         "paras": [
-          "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir. Örnek: İki boyutlu dönüşümün alanı kaç kat değiştirdiği bir sayı ile ölçülüyor.",
+          "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir. Örnek: det(A)=−2 ise dönüşüm alanı iki katına çıkarır ve yönelimi tersine çevirir.",
           "Tekil matris: Determinantı sıfır olan kare matristir; tersi yoktur. Satır veya sütunlarda doğrusal bağımlılık bulunur. Örnek: İki satırdan biri diğerinin katı olduğundan dönüşüm bilgi kaybediyor.",
           "Terslenebilir matris: Kare matris için determinant sıfır değilse ters vardır. Bir doğrusal dönüşümün geri alınmasını sağlar. Örnek: Bir kare dönüşümün her çıktısından özgün girdi tek biçimde yeniden elde edilebiliyor."
         ],
@@ -2193,10 +2193,10 @@
       {
         "n": "5.4",
         "title": "Ters matris ve dönüşümler",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 5.3",
         "everyday": "Bir fiyatı sabit katsayılarla dönüştürürken dönüşümü geri alabilmek için bilginin kaybolmaması gerekir.",
         "paras": [
-          "Ters matris (A⁻¹): AA⁻¹=A⁻¹A=I koşulunu sağlayan matristir. Yalnız terslenebilir kare matrislerde vardır. Örnek: Bir koordinat dönüşümü ikinci matrisle uygulanınca başlangıç koordinatları geri geliyor.",
+          "Ters matris (A⁻¹): AA⁻¹=A⁻¹A=I koşulunu sağlayan matristir. Yalnız terslenebilir kare matrislerde vardır. Örnek: Bir koordinat dönüşümü ikinci matrisle uygulanınca başlangıç koordinatları geri geliyor. Ters matris bulunuyorsa A⁻¹A=AA⁻¹=I. Kare matrisin determinantı sıfırsa bu özelliği sağlayan bir matris yoktur.",
           "2×2 ters formülü: A=[[a,b],[c,d]] için det≠0 ise A⁻¹=(1/det)[[d,−b],[−c,a]]. Ana köşegen yer değiştirir, yan köşegenlerin işareti ters döner. Örnek: İki satırlı dönüşüm matrisinin tersi determinant üzerinden hesaplanıyor.",
           "Doğrusal dönüşüm: Vektör toplama ve skaler çarpma ilişkilerini koruyan eşlemedir. Sonlu boyutlu uzaylarda matrisle temsil edilebilir. Örnek: Bir vektör uzayında ölçekleme ve döndürme gibi işlemler matris üzerinden uygulanıyor."
         ],
@@ -2208,10 +2208,10 @@
       {
         "n": "5.5",
         "title": "Lineer denklem sistemleri ve Gauss",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 5.4 · Gauss eleme ek çalışma",
         "everyday": "İki ürünün toplam fiyatını ve miktar ilişkisini biliyorsan bilinmeyen fiyatları iki denklemle çözebilirsin.",
         "paras": [
-          "Lineer denklem sistemi: Birden çok birinci dereceden denklemin ortak çözümünü arar. Ax=b matris biçimiyle yazılabilir. Örnek: İki bilinmeyen tutarı iki bağımsız toplam koşuluyla çözmeye çalışıyoruz.",
+          "Lineer denklem sistemi: Birden çok birinci dereceden denklemin ortak çözümünü arar. Ax=b matris biçimiyle yazılabilir. Örnek: İki bilinmeyen tutarı iki bağımsız toplam koşuluyla çözmeye çalışıyoruz. Kitaptaki ters matris yönteminde A terslenebilirse Ax=b eşitliğinin iki tarafı soldan A⁻¹ ile çarpılır ve x=A⁻¹b elde edilir.",
           "Gauss eleme: Satır değiştirme, sıfır olmayan skalerle çarpma ve satır katı ekleme gibi eşdeğer işlemlerle sistemi basamaklı biçime getirir. Örnek: Bir denklem diğerinden çıkarılarak bilinmeyenlerden biri eleniyor.",
           "Tek, sonsuz veya çözümsüz sistem: Kısıtların bağımsızlığı ve tutarlılığı çözüm sayısını belirler. 0=1 gibi satır çelişki; serbest değişken tutarlı sistemde sonsuz çözüm doğurabilir. Örnek: İki denklem aynı doğrultuda ama farklı sabit değerler taşıdığı için kesişim bulunamıyor."
         ],
@@ -2406,7 +2406,7 @@
         "id": "5-13",
         "module": "5.3",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nKare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir.",
+        "q": "Hangi kavram açıklanmaktadır?\nKare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir.",
         "opts": [
           "Skaler-matris çarpımı",
           "Determinant",
@@ -2415,13 +2415,13 @@
           "Terslenebilir matris"
         ],
         "correct": 1,
-        "explanation": "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir. Karıştırma: Skaler-matris çarpımı — Matrisin her elemanını aynı sayı ile çarpar. Matris boyutu değişmez."
+        "explanation": "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir. Karıştırma: Skaler-matris çarpımı — Matrisin her elemanını aynı sayı ile çarpar. Matris boyutu değişmez."
       },
       {
         "id": "5-14",
         "module": "5.3",
         "kind": "Senaryo",
-        "q": "Bu durum hangi kavramla ilişkilidir?\nİki boyutlu dönüşümün alanı kaç kat değiştirdiği bir sayı ile ölçülüyor.",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir dönüşümün birim karenin alanını kaç kat değiştirdiği, bir matris değerinin mutlak değeriyle bulunuyor.",
         "opts": [
           "Skaler-matris çarpımı",
           "Tekil matris",
@@ -2430,7 +2430,7 @@
           "Determinant"
         ],
         "correct": 4,
-        "explanation": "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir. Örneği değerlendirirken tanımdaki koşulu kontrol et."
+        "explanation": "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir. Örneği değerlendirirken tanımdaki koşulu kontrol et."
       },
       {
         "id": "5-15",
@@ -2445,7 +2445,7 @@
           "Ters matris (A⁻¹)"
         ],
         "correct": 2,
-        "explanation": "Tekil matris: Determinantı sıfır olan kare matristir; tersi yoktur. Satır veya sütunlarda doğrusal bağımlılık bulunur. Karıştırma: Determinant — Kare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir."
+        "explanation": "Tekil matris: Determinantı sıfır olan kare matristir; tersi yoktur. Satır veya sütunlarda doğrusal bağımlılık bulunur. Karıştırma: Determinant — Kare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir."
       },
       {
         "id": "5-16",
@@ -2677,18 +2677,18 @@
   {
     "n": 6,
     "title": "Olasılık ve Temel İstatistik",
-    "pages": "Ek çalışma · 6. ünite",
-    "goal": "Ek çalışma: kitabın ön sözündeki kapsam temelinde özgün anlatım; ünitenin tam resmî metni doğrulanmadı.",
+    "pages": "YZE103U · Kitap ünite 6",
+    "goal": "Veriyi düzenle, merkezi eğilim ve yayılımı ölç, olayların olasılıklarını hesapla.",
     "modules": [
       {
         "n": "6.1",
         "title": "Verinin düzenlenmesi ve frekans",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 6.1",
         "everyday": "Bir sınıfta her notun kaç kez görüldüğünü saymak ham listeyi daha anlaşılır hale getirir.",
         "paras": [
           "Frekans: Bir değerin veya sınıfın veri kümesinde görülme sayısıdır. Örnek: Bir ankette her seçenek için kaç yanıt verildiği sayılıyor.",
           "Bağıl frekans: Frekansın toplam gözlem sayısına oranıdır; yüzdeyle de gösterilebilir. Örnek: 20 kayıttan 5'inin belirli kategoride olması 5/20 olarak ifade ediliyor.",
-          "Histogram: Sayısal değer aralıklarının frekanslarını bitişik sütunlarla temsil eder; aralık genişlikleri eşit değilse yoğunluk dikkate alınır. Örnek: Yaş değerleri aralıklara ayrılarak dağılımın şekli çiziliyor."
+          "Histogram: Sayısal değer aralıklarının frekanslarını bitişik sütunlarla temsil eder; aralık genişlikleri eşit değilse yoğunluk dikkate alınır. Örnek: Yaş değerleri aralıklara ayrılarak dağılımın şekli çiziliyor. Eşit genişlikli sınıfların histogramında çubuk yüksekliği frekansı gösterir. Sağa çarpık dağılımda seyrek ama büyük değerler sağ tarafta uzun kuyruk oluşturur."
         ],
         "note": "Frekans — Bir değerin veya sınıfın veri kümesinde görülme sayısıdır.. Bağıl frekans — Frekansın toplam gözlem sayısına oranıdır; yüzdeyle de gösterilebilir.. Histogram — Sayısal değer aralıklarının frekanslarını bitişik sütunlarla temsil eder; aralık genişlikleri eşit değilse yoğunluk dikkate alınır..",
         "question": "[1,2,2,3,3,3] için 3'ün frekansı ve bağıl frekansı nedir?",
@@ -2698,10 +2698,10 @@
       {
         "n": "6.2",
         "title": "Merkezi eğilim: ortalama, medyan, mod",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 6.2",
         "everyday": "Bir mahallede çok pahalı bir ev ortalamayı yukarı çekebilir; ortanca daha dayanıklı olabilir.",
         "paras": [
-          "Aritmetik ortalama: Gözlemlerin toplamının gözlem sayısına bölünmesidir. Uç değerlerden etkilenir. Örnek: Beş günlük satış toplamı beşe bölünerek günlük tipik tutar hesaplanıyor.",
+          "Aritmetik ortalama: Gözlemlerin toplamının gözlem sayısına bölünmesidir. Uç değerlerden etkilenir. Örnek: Beş günlük satış toplamı beşe bölünerek günlük tipik tutar hesaplanıyor. Ağırlıklı ortalama, değerlerin ağırlıklı toplamının ağırlıklar toplamına bölünmesidir. Aralıklarla gruplandırılmış veride her sınıfın orta noktası frekansıyla ağırlıklandırılır.",
           "Medyan: Sıralı verinin ortasındaki değerdir; çift sayıda gözlemde iki ortanın ortalaması alınır. Örnek: Çok yüksek tek bir gelirin etkisini azaltmak için sıralı listenin merkezi seçiliyor.",
           "Mod: En sık tekrar eden değerdir. Birden çok mod olabilir veya tanıma göre belirgin bir mod bulunmayabilir. Örnek: En sık tercih edilen oda tipi belirleniyor."
         ],
@@ -2713,12 +2713,12 @@
       {
         "n": "6.3",
         "title": "Yayılım: açıklık, varyans ve standart sapma",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 6.3",
         "everyday": "İki otelin ortalama doluluğu aynı olabilir, ancak günlük dalgalanmaları birbirinden farklı olabilir.",
         "paras": [
           "Açıklık: En büyük ve en küçük değer arasındaki farktır. Uç gözlemlere duyarlıdır. Örnek: Bir haftanın maksimum ve minimum sıcaklıklarının farkı alınıyor.",
           "Varyans: Ortalamadan kare sapmaların ortalamasına dayalı yayılım ölçüsüdür. Anakütlede n, alışılmış örneklem tahmininde n−1 paydası kullanılır. Örnek: Gözlemlerin ortalamadan farkları karelenerek genel saçılma ölçülüyor.",
-          "Standart sapma: Varyansın kareköküdür; veriyle aynı ölçü birimine döner. Büyük değer daha fazla yayılımı gösterir. Örnek: Kare birimli saçılma ölçüsü karekök alınarak tekrar TL birimine çevriliyor."
+          "Standart sapma: Varyansın kareköküdür; veriyle aynı ölçü birimine döner. Büyük değer daha fazla yayılımı gösterir. Örnek: Kare birimli saçılma ölçüsü karekök alınarak tekrar TL birimine çevriliyor. Çeyrekler açıklığı Q₃−Q₁’dir. Pozitif ortalamalı oran ölçekli verilerde standart sapma / ortalama oranı göreli yayılımı karşılaştırmaya yardım eder."
         ],
         "note": "Açıklık — En büyük ve en küçük değer arasındaki farktır. Varyans — Ortalamadan kare sapmaların ortalamasına dayalı yayılım ölçüsüdür. Standart sapma — Varyansın kareköküdür; veriyle aynı ölçü birimine döner.",
         "question": "[2,4,6] bir anakütle olsun. Ortalama, varyans ve standart sapma nedir?",
@@ -2728,12 +2728,12 @@
       {
         "n": "6.4",
         "title": "Olasılık, olay ve birleşim",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 6.4",
         "everyday": "Bir zarın olası sonuçları örnek uzay, çift sayı gelmesi bu uzayın bir alt kümesidir.",
         "paras": [
           "Örnek uzay: Rastgele deneyin tüm olası sonuçlarının kümesidir. Örnek: Bir zar atışında 1,2,3,4,5,6 olası sonuçları listeleniyor.",
           "Olay: Örnek uzayın bir alt kümesidir. Eş olasılıklı sonlu örneklerde olasılık uygun sonuç sayısı/toplam sonuç sayısıdır. Örnek: Zarda yalnız çift sayı gelmesiyle ilişkili sonuçlar seçiliyor.",
-          "Tümleyen olay: A olayının gerçekleşmemesidir. P(Aᶜ)=1−P(A). Birleşim P(A∪B)=P(A)+P(B)−P(A∩B) olarak hesaplanır. Örnek: Bir işlemin başarılı olma olasılığından başarısız olma olasılığı bulunuyor."
+          "Tümleyen olay: A olayının gerçekleşmemesidir. P(Aᶜ)=1−P(A). Birleşim P(A∪B)=P(A)+P(B)−P(A∩B) olarak hesaplanır. Örnek: Bir işlemin başarılı olma olasılığından başarısız olma olasılığı bulunuyor. Rastgele değişken her deney sonucuna bir sayı atar. İki para atışında tura sayısı 0, 1 veya 2 olabilir."
         ],
         "note": "Örnek uzay — Rastgele deneyin tüm olası sonuçlarının kümesidir.. Olay — Örnek uzayın bir alt kümesidir. Tümleyen olay — A olayının gerçekleşmemesidir.",
         "question": "Adil zar için çift veya 5'ten büyük sayı gelme olasılığı nedir?",
@@ -2743,7 +2743,7 @@
       {
         "n": "6.5",
         "title": "Koşullu olasılık, bağımsızlık ve Bayes",
-        "pages": "Ek çalışma",
+        "pages": "Ünite 6 ek çalışma",
         "everyday": "Bir müşterinin daha önce alışveriş yaptığı bilindiğinde yeni bir tahmin yapılabilir; yeni kanıt olasılığı değiştirebilir.",
         "paras": [
           "Koşullu olasılık: B gerçekleştiği bilindiğinde A'nın olasılığıdır: P(A|B)=P(A∩B)/P(B), P(B)>0. Örnek: Yalnız daha önce ziyaret eden müşteriler arasında tekrar satın alma oranı hesaplanıyor.",
@@ -3211,19 +3211,19 @@
   },
   {
     "n": 7,
-    "title": "Limit, Süreklilik, Türev ve Gradyan İnişi",
-    "pages": "Ek çalışma · 7. ünite",
-    "goal": "Ek çalışma: kitabın ön sözündeki kapsam temelinde özgün anlatım; ünitenin tam resmî metni doğrulanmadı.",
+    "title": "Limit ve Türev",
+    "pages": "YZE103U · Kitap ünite 7",
+    "goal": "Tek taraflı limitleri hesapla, sürekliliği denetle, türevle değişimi ve ekstremumları incele, gradyan inişi adımını uygula.",
     "modules": [
       {
         "n": "7.1",
         "title": "Limit ve yaklaşma",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 7.1",
         "everyday": "Bir hedefe gittikçe yaklaşmak, hedef noktada mutlaka tanımlı bir değer olduğu anlamına gelmez.",
         "paras": [
           "Limit: Girdi belirli değere yaklaşırken fonksiyonun çıktısının yaklaştığı değerdir. Fonksiyonun o noktadaki değeriyle aynı olmak zorunda değildir. Örnek: Girdi 2'ye gittikçe yaklaşıyor ve çıktı 4'e yaklaşıyor, ancak tam 2'de ifade tanımsız.",
           "Soldan limit: x değerleri hedefe daha küçük değerlerden yaklaşırken çıktının eğilimidir. Örnek: Bir eşik noktasına yalnız onun altındaki girdilerle yaklaşma inceleniyor.",
-          "Sağdan limit: x değerleri hedefe daha büyük değerlerden yaklaşırken çıktının eğilimidir. İki taraflı sonlu limit için iki tek taraflı limit eşit olmalıdır. Örnek: Bir eşik noktasına yalnız onun üstündeki değerlerle yaklaşma inceleniyor."
+          "Sağdan limit: x değerleri hedefe daha büyük değerlerden yaklaşırken çıktının eğilimidir. İki taraflı sonlu limit için iki tek taraflı limit eşit olmalıdır. Örnek: Bir eşik noktasına yalnız onun üstündeki değerlerle yaklaşma inceleniyor. Yerine koyma 0/0 verirse önce ortak çarpanı sadeleştirmeyi dene. Örneğin x²−9, (x−3)(x+3) olduğundan (x²−9)/(x−3) ifadesinin x→3 limiti 6’dır."
         ],
         "note": "Limit — Girdi belirli değere yaklaşırken fonksiyonun çıktısının yaklaştığı değerdir. Soldan limit — x değerleri hedefe daha küçük değerlerden yaklaşırken çıktının eğilimidir.. Sağdan limit — x değerleri hedefe daha büyük değerlerden yaklaşırken çıktının eğilimidir.",
         "question": "lim x→2 (x²−4)/(x−2) nedir?",
@@ -3233,12 +3233,12 @@
       {
         "n": "7.2",
         "title": "Süreklilik ve süreksizlik",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 7.2",
         "everyday": "Grafikte kalemi kaldırmadan ilerleyebilmek sürekliliği sezgisel olarak anlatır; matematiksel koşullar daha kesindir.",
         "paras": [
           "Süreklilik: Bir a noktasında f(a) tanımlı, limit mevcut ve lim x→a f(x)=f(a) ise süreklidir. Örnek: Fonksiyonun yaklaşım değeri ile noktadaki gerçek değeri çakışıyor.",
           "Giderilebilir süreksizlik: Sonlu limit var fakat noktada fonksiyon tanımsız veya farklı değerliyse uygun nokta tanımıyla giderilebilir. Örnek: Grafikte tek bir delik var ve iki taraf aynı değere yaklaşıyor.",
-          "Sıçrama süreksizliği: Sol ve sağ limitler mevcut ancak farklı olduğunda iki taraflı limit yoktur. Örnek: Eşiğin hemen altında çıktı 0, hemen üstünde çıktı 1 oluyor."
+          "Sıçrama süreksizliği: Sol ve sağ limitler mevcut ancak farklı olduğunda iki taraflı limit yoktur. Örnek: Eşiğin hemen altında çıktı 0, hemen üstünde çıktı 1 oluyor. Bir fonksiyonun bir noktada sürekli olması için değeri ve limiti var olmalı ve birbirine eşit olmalıdır. Sağ ve sol limitler farklıysa noktadaki değeri değiştirmek sürekliliği sağlayamaz."
         ],
         "note": "Süreklilik — Bir a noktasında f(a) tanımlı, limit mevcut ve lim x→a f(x)=f(a) ise süreklidir.. Giderilebilir süreksizlik — Sonlu limit var fakat noktada fonksiyon tanımsız veya farklı değerliyse uygun nokta tanımıyla giderilebilir.. Sıçrama süreksizliği — Sol ve sağ limitler mevcut ancak farklı olduğunda iki taraflı limit yoktur..",
         "question": "f(2)=5, lim x→2 f(x)=4 ise fonksiyon 2'de sürekli midir?",
@@ -3248,12 +3248,12 @@
       {
         "n": "7.3",
         "title": "Türev ve değişim hızı",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 7.3",
         "everyday": "Bir aracın o andaki hızı, konumun zamana göre anlık değişimidir.",
         "paras": [
           "Türev: Fonksiyonun anlık değişim hızıdır: f'(x)=lim h→0 [f(x+h)−f(x)]/h, limit varsa. Örnek: Bir konum-zaman grafiğinde anlık hız hesaplanıyor.",
           "Güç kuralı: Uygun tanım alanında (xⁿ)'=n·xⁿ⁻¹. Sabitin türevi sıfırdır. Örnek: x³ ifadesinin türevi 3x² olarak hesaplanıyor.",
-          "Teğet eğimi: Fonksiyon grafiğine bir noktada teğet olan doğrunun eğimidir; türev varsa değeri f'(a)'dır. Örnek: Bir eğrinin belirli noktadaki yönü küçük aralıklardaki değişim oranıyla bulunuyor."
+          "Teğet eğimi: Fonksiyon grafiğine bir noktada teğet olan doğrunun eğimidir; türev varsa değeri f'(a)'dır. Örnek: Bir eğrinin belirli noktadaki yönü küçük aralıklardaki değişim oranıyla bulunuyor. Zincir kuralı bileşkede dış türevi iç fonksiyonun türeviyle çarpar. Örneğin (2x+3)³ ifadesinin türevi 6(2x+3)²’dir."
         ],
         "note": "Türev — Fonksiyonun anlık değişim hızıdır: f'(x)=lim h→0 [f(x+h)−f(x)]/h, limit varsa.. Güç kuralı — Uygun tanım alanında (xⁿ)'=n·xⁿ⁻¹. Teğet eğimi — Fonksiyon grafiğine bir noktada teğet olan doğrunun eğimidir; türev varsa değeri f'(a)'dır..",
         "question": "f(x)=x² için x=3 noktasındaki türev nedir?",
@@ -3263,12 +3263,12 @@
       {
         "n": "7.4",
         "title": "Türev kuralları ve ekstremum",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 7.3–7.4",
         "everyday": "Bir maliyet fonksiyonunun en düşük yerini bulmak için eğimin işaret değiştirdiği noktalar incelenebilir.",
         "paras": [
           "Zincir kuralı: Bileşke türevinde (f∘g)'(x)=f'(g(x))·g'(x) kullanılır. Örnek: (3x+1)² türevi dış kare ve iç 3x+1 türevleri birlikte kullanılarak alınıyor.",
           "Kritik nokta: Tanım kümesinde türevin sıfır veya tanımsız olduğu aday noktadır. Tek başına minimum veya maksimum garantilemez. Örnek: Maliyet eğrisinin yataylaştığı noktalar daha sonra eğim işaretiyle inceleniyor.",
-          "Yerel minimum: Yakın çevresindeki değerlerden daha büyük olmayan fonksiyon değerine sahip noktadır; türev işaretinin eksiden artıya geçmesi tipik göstergedir. Örnek: Eğri önce azalıyor, sonra artıyor ve aradaki en düşük yer belirleniyor."
+          "Yerel minimum: Yakın çevresindeki değerlerden daha büyük olmayan fonksiyon değerine sahip noktadır; türev işaretinin eksiden artıya geçmesi tipik göstergedir. Örnek: Eğri önce azalıyor, sonra artıyor ve aradaki en düşük yer belirleniyor. Kapalı bir aralıktaki mutlak uç değerleri ararken iç kritik noktalarla iki uç noktadaki fonksiyon değerlerini karşılaştır."
         ],
         "note": "Zincir kuralı — Bileşke türevinde (f∘g)'(x)=f'(g(x))·g'(x) kullanılır.. Kritik nokta — Tanım kümesinde türevin sıfır veya tanımsız olduğu aday noktadır. Yerel minimum — Yakın çevresindeki değerlerden daha büyük olmayan fonksiyon değerine sahip noktadır; türev işaretinin eksiden artıya geçmesi tipik göstergedir..",
         "question": "f(x)=(x−2)² minimumunu nerede alır?",
@@ -3278,7 +3278,7 @@
       {
         "n": "7.5",
         "title": "Kayıp, gradyan ve öğrenme oranı",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 7.4",
         "everyday": "Tahmin hatasını azaltmak için her adımda yokuş aşağı gitmeye benzeyen bir parametre güncellemesi yapılır.",
         "paras": [
           "Kayıp fonksiyonu: Model tahminlerinin hedeflerden ne kadar saptığını ölçen amaç fonksiyonudur. Eğitim genellikle bu değeri azaltmayı hedefler. Örnek: Tahmin ile gerçek değer arasındaki kare hatalar hesaplanıyor.",
@@ -3747,18 +3747,18 @@
   {
     "n": 8,
     "title": "İntegral",
-    "pages": "Ek çalışma · 8. ünite",
-    "goal": "Ek çalışma: kitabın ön sözündeki kapsam temelinde özgün anlatım; ünitenin tam resmî metni doğrulanmadı.",
+    "pages": "YZE103U · Kitap ünite 8",
+    "goal": "Belirsiz ve belirli integrali hesapla, işaretli birikim ile geometrik alanı ayırt et.",
     "modules": [
       {
         "n": "8.1",
         "title": "Belirsiz integral ve ters türev",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 8.1",
         "everyday": "Bir aracın hızından konum değişimini elde etmek, değişim hızını biriktirmeye benzer.",
         "paras": [
           "İlkel fonksiyon: F'(x)=f(x) koşulunu sağlayan F fonksiyonudur. Aynı türeve sahip fonksiyonlar bir sabit kadar farklı olabilir. Örnek: Verilen değişim hızının hangi fonksiyonlardan türemiş olabileceği bulunuyor.",
           "Belirsiz integral: İlkel fonksiyon ailesini ∫f(x)dx=F(x)+C biçiminde ifade eder. Örnek: Bir fonksiyonun türevini geri alıp sabit farkı da içeren genel sonuç yazılıyor.",
-          "İntegrasyon sabiti: Belirsiz integraldeki C, türevi sıfır olan sabit farkı temsil eder. Başlangıç koşulu verilirse belirlenebilir. Örnek: Aynı hızdan farklı başlangıç konumları elde edilebilmesi bir sabitle gösteriliyor."
+          "İntegrasyon sabiti: Belirsiz integraldeki C, türevi sıfır olan sabit farkı temsil eder. Başlangıç koşulu verilirse belirlenebilir. Örnek: Aynı hızdan farklı başlangıç konumları elde edilebilmesi bir sabitle gösteriliyor. Aynı aralıkta ters türevi olan iki fonksiyon yalnız sabit kadar farklı olabilir. Başlangıç değeri verilirse sabit belirlenebilir."
         ],
         "note": "İlkel fonksiyon — F'(x)=f(x) koşulunu sağlayan F fonksiyonudur. Belirsiz integral — İlkel fonksiyon ailesini ∫f(x)dx=F(x)+C biçiminde ifade eder.. İntegrasyon sabiti — Belirsiz integraldeki C, türevi sıfır olan sabit farkı temsil eder.",
         "question": "∫2x dx nedir?",
@@ -3768,14 +3768,14 @@
       {
         "n": "8.2",
         "title": "Temel integral kuralları",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 8.2",
         "everyday": "Bir toplamın her parçasını ayrı hesaplayıp birleştirmek çoğu integralde işlemi kolaylaştırır.",
         "paras": [
           "İntegralin güç kuralı: n≠−1 için ∫xⁿdx=xⁿ⁺¹/(n+1)+C. n=−1 özel durumda ln|x|+C elde edilir. Örnek: x²'nin integrali hesaplanırken üs bir artırılıp yeni üse bölünüyor.",
           "İntegralin doğrusallığı: Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b). Örnek: Bir polinomun terimleri ayrı ayrı biriktirilip toplanıyor.",
-          "Logaritmik integral: x≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir. Genel güç kuralında paydanın sıfır olduğu özel durumdur. Örnek: x üzeri −1 için normal güç formülünün yerine doğal logaritma yazılıyor."
+          "1/x integralinin özel kuralı: 0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C. Genel güç kuralında paydanın sıfır olduğu özel durumdur. Örnek: x üzeri −1 için normal güç formülünün yerine doğal logaritma yazılıyor. 1/x özel durumdur. x=0 içermeyen bir aralıkta bir ters türevi ln|x|’tir."
         ],
-        "note": "İntegralin güç kuralı — n≠−1 için ∫xⁿdx=xⁿ⁺¹/(n+1)+C. İntegralin doğrusallığı — Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b).. Logaritmik integral — x≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir.",
+        "note": "İntegralin güç kuralı — n≠−1 için ∫xⁿdx=xⁿ⁺¹/(n+1)+C. İntegralin doğrusallığı — Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b).. 1/x integralinin özel kuralı — 0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C.",
         "question": "∫(3x²+4) dx nedir?",
         "solution": "3×x³/3+4x+C=x³+4x+C. Türev alarak sonuç kontrol edilir.",
         "code": []
@@ -3783,12 +3783,12 @@
       {
         "n": "8.3",
         "title": "Belirli integral ve temel teorem",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 8.3",
         "everyday": "Bir gün boyunca değişen debinin toplam su miktarını hesaplamak sınırları belli birikimdir.",
         "paras": [
           "Belirli integral: Bir fonksiyonun a ile b arasındaki işaretli birikimini ifade eden skaler değerdir. Uygun fonksiyonlarda geometrik net alan yorumuna sahiptir. Örnek: Saat 0 ile 2 arasındaki değişen akışın birikimli miktarı hesaplanıyor.",
           "Analizin temel teoremi: Sürekli f'nin ilkel fonksiyonu F ise ∫ₐᵇ f(x)dx=F(b)−F(a). Üst sınır değeri eksi alt sınır değeri alınır. Örnek: Bir integral önce ilkel fonksiyon bulunarak iki sınırdaki değerlerin farkıyla hesaplanıyor.",
-          "İntegral sınırlarının yönü: Sınırlar ters çevrilirse integralin işareti değişir; aynı sınırlar arasında integral sıfırdır. Örnek: Aynı aralık bu kez sağdan sola alınırken sonuç işaret değiştiriyor."
+          "İntegral sınırlarının yönü: Sınırlar ters çevrilirse integralin işareti değişir; aynı sınırlar arasında integral sıfırdır. Örnek: Aynı aralık bu kez sağdan sola alınırken sonuç işaret değiştiriyor. Toplanabilirlik sayesinde aralığı bölüp integralleri toplayabilirsin. Ortalama değer için integrali aralık uzunluğuna böl."
         ],
         "note": "Belirli integral — Bir fonksiyonun a ile b arasındaki işaretli birikimini ifade eden skaler değerdir. Analizin temel teoremi — Sürekli f'nin ilkel fonksiyonu F ise ∫ₐᵇ f(x)dx=F(b)−F(a). İntegral sınırlarının yönü — Sınırlar ters çevrilirse integralin işareti değişir; aynı sınırlar arasında integral sıfırdır..",
         "question": "∫₀² x dx kaçtır?",
@@ -3798,12 +3798,12 @@
       {
         "n": "8.4",
         "title": "Alan hesabı ve işaret",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 8.4",
         "everyday": "Grafikte eksenin üstündeki ve altındaki bölgeler net hesapta birbirini götürebilir; fiziksel alan negatif olmaz.",
         "paras": [
           "İşaretli alan: Grafiğin x ekseni üstündeki katkıları pozitif, altındakileri negatif sayan integral yorumudur. Örnek: Eksen üstü ve altı eşit büyüklükte bölgeler net toplamda birbirini götürüyor.",
           "Geometrik alan: Bölgenin negatif olmayan ölçüsüdür. x ekseniyle alan için |f(x)| integrali veya işaret değişimlerinde aralık bölme kullanılır. Örnek: Grafiğin altında kalan iki bölge, işaretleri ne olursa olsun ayrı pozitif büyüklüklerle toplanıyor.",
-          "İki eğri arasındaki alan: Uygun aralıkta üst fonksiyon eksi alt fonksiyonun integralidir; eğriler kesişirse hangi fonksiyonun üstte olduğu yeniden belirlenir. Örnek: İki maliyet eğrisi arasındaki farkın tüm bir aralıktaki alanı hesaplanıyor."
+          "İki eğri arasındaki alan: Uygun aralıkta üst fonksiyon eksi alt fonksiyonun integralidir; eğriler kesişirse hangi fonksiyonun üstte olduğu yeniden belirlenir. Örnek: İki maliyet eğrisi arasındaki farkın tüm bir aralıktaki alanı hesaplanıyor. İki eğri arasındaki alanı hesaplarken üstteki fonksiyondan alttakini çıkar. Eğriler yer değiştiriyorsa aralığı kesişim noktalarından böl."
         ],
         "note": "İşaretli alan — Grafiğin x ekseni üstündeki katkıları pozitif, altındakileri negatif sayan integral yorumudur.. Geometrik alan — Bölgenin negatif olmayan ölçüsüdür. İki eğri arasındaki alan — Uygun aralıkta üst fonksiyon eksi alt fonksiyonun integralidir; eğriler kesişirse hangi fonksiyonun üstte olduğu yeniden belirlenir..",
         "question": "∫₋₁¹ x dx sıfırken geometrik alan neden 1'dir?",
@@ -3813,7 +3813,7 @@
       {
         "n": "8.5",
         "title": "Birikim, ortalama değer ve sayısal integral",
-        "pages": "Ek çalışma",
+        "pages": "Kitap 8.3–8.4 · Sayısal integral ek çalışma",
         "everyday": "Gün boyunca değişen enerji tüketim hızından toplam tüketimi, toplamdan süreye bölerek ortalama hızı bulabilirsin.",
         "paras": [
           "Birikim fonksiyonu: Belirli bir başlangıçtan değişken üst sınıra kadar integrali alarak toplamı ifade eder. Sürekli integrand için türevi integranddır. Örnek: Başlangıç saatinden anlık saate kadar toplam akış miktarı hesaplanıyor.",
@@ -3927,7 +3927,7 @@
           "İntegralin güç kuralı",
           "İntegralin doğrusallığı",
           "Belirsiz integral",
-          "Logaritmik integral"
+          "1/x integralinin özel kuralı"
         ],
         "correct": 1,
         "explanation": "İntegralin güç kuralı: n≠−1 için ∫xⁿdx=xⁿ⁺¹/(n+1)+C. n=−1 özel durumda ln|x|+C elde edilir. Karıştırma: İntegrasyon sabiti — Belirsiz integraldeki C, türevi sıfır olan sabit farkı temsil eder. Başlangıç koşulu verilirse belirlenebilir."
@@ -3941,7 +3941,7 @@
           "İntegrasyon sabiti",
           "İntegralin doğrusallığı",
           "Belirsiz integral",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "İntegralin güç kuralı"
         ],
         "correct": 4,
@@ -3954,7 +3954,7 @@
         "q": "Hangi kavram açıklanmaktadır?\nToplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b).",
         "opts": [
           "İntegralin güç kuralı",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "İntegralin doğrusallığı",
           "İntegrasyon sabiti",
           "Belirli integral"
@@ -3970,7 +3970,7 @@
         "opts": [
           "İntegralin doğrusallığı",
           "İntegralin güç kuralı",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "İntegrasyon sabiti",
           "Belirli integral"
         ],
@@ -3981,16 +3981,16 @@
         "id": "8-11",
         "module": "8.2",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nx≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir. Genel güç kuralında paydanın sıfır olduğu özel durumdur.",
+        "q": "Hangi kavram açıklanmaktadır?\n0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C. Genel güç kuralında paydanın sıfır olduğu özel durumdur.",
         "opts": [
           "İntegralin doğrusallığı",
           "Belirli integral",
           "İntegralin güç kuralı",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "Analizin temel teoremi"
         ],
         "correct": 3,
-        "explanation": "Logaritmik integral: x≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir. Genel güç kuralında paydanın sıfır olduğu özel durumdur. Karıştırma: İntegralin doğrusallığı — Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b)."
+        "explanation": "1/x integralinin özel kuralı: 0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C. Genel güç kuralında paydanın sıfır olduğu özel durumdur. Karıştırma: İntegralin doğrusallığı — Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b)."
       },
       {
         "id": "8-12",
@@ -4013,14 +4013,14 @@
         "kind": "Bilgi",
         "q": "Hangi kavram açıklanmaktadır?\nBir fonksiyonun a ile b arasındaki işaretli birikimini ifade eden skaler değerdir. Uygun fonksiyonlarda geometrik net alan yorumuna sahiptir.",
         "opts": [
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "Analizin temel teoremi",
           "İntegralin doğrusallığı",
           "İntegral sınırlarının yönü",
           "Belirli integral"
         ],
         "correct": 4,
-        "explanation": "Belirli integral: Bir fonksiyonun a ile b arasındaki işaretli birikimini ifade eden skaler değerdir. Uygun fonksiyonlarda geometrik net alan yorumuna sahiptir. Karıştırma: Logaritmik integral — x≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir. Genel güç kuralında paydanın sıfır olduğu özel durumdur."
+        "explanation": "Belirli integral: Bir fonksiyonun a ile b arasındaki işaretli birikimini ifade eden skaler değerdir. Uygun fonksiyonlarda geometrik net alan yorumuna sahiptir. Karıştırma: 1/x integralinin özel kuralı — 0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C. Genel güç kuralında paydanın sıfır olduğu özel durumdur."
       },
       {
         "id": "8-14",
@@ -4028,7 +4028,7 @@
         "kind": "Senaryo",
         "q": "Bu durum hangi kavramla ilişkilidir?\nSaat 0 ile 2 arasındaki değişen akışın birikimli miktarı hesaplanıyor.",
         "opts": [
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "Analizin temel teoremi",
           "Belirli integral",
           "İntegralin doğrusallığı",
@@ -4046,7 +4046,7 @@
           "Analizin temel teoremi",
           "Belirli integral",
           "İntegral sınırlarının yönü",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "İşaretli alan"
         ],
         "correct": 0,
@@ -4060,7 +4060,7 @@
         "opts": [
           "Belirli integral",
           "İntegral sınırlarının yönü",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "Analizin temel teoremi",
           "İşaretli alan"
         ],

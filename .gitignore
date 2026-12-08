@@ -5,3 +5,4 @@ out/
 *.local
 *.tsbuildinfo
 next-env.d.ts
+public/aof-build-version.js

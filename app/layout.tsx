@@ -4,7 +4,8 @@ import '../src/style.css';
 
 export const metadata: Metadata = {
   title: 'AÖF Akademi',
-  description: 'Kavramları günlük hayatla ilişkilendirerek öğren.'
+  description: 'Kavramları günlük hayatla ilişkilendirerek öğren.',
+  icons: { icon: '/akademi-192.png', apple: '/akademi-192.png' }
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
