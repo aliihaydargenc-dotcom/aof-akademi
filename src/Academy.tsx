@@ -174,7 +174,7 @@ export default function Academy(){
        const stored = typeof answer === 'number' && mapping ? mapping[answer] : answer;
        const original = mapping ? { ...item, correct: mapping[item.correct] } : item;
        next = logAnswer(next, courseId, original, stored, {
-         id: session + ':' + id, session, at, mode: 'exam', activeMs: null, hints: 0,
+         id: session + ':' + id, session, at, mode: 'exam', activeMs: exam.timings?.[id] ?? null, hints: 0,
        });
      }
      return next;
@@ -196,15 +196,15 @@ export default function Academy(){
    return () => document.removeEventListener('visibilitychange', visibility);
  }, [courseId, view, unit, index]);
  function answer(a: Answer) {
-   if (!question) return;
+   if (!question || !hydrated) return;
+   const current = scope.current;
+   const activeMs = Math.round(current.elapsed + (document.hidden ? 0 : Math.min(30_000, performance.now() - current.last)));
    if (isExam) {
-     if (exam && !exam.finished) setState(s => ({ ...s, exam: { ...exam, answers: { ...exam.answers, [question.id]: a } } }));
+     if (exam && !exam.finished) setState(s => ({ ...s, exam: { ...exam, answers: { ...exam.answers, [question.id]: a }, timings: { ...exam.timings, [question.id]: activeMs } } }));
      return;
    }
-   const current = scope.current;
    if (current.logged) return;
    current.logged = true;
-   const activeMs = Math.round(current.elapsed + (document.hidden ? 0 : Math.min(30_000, performance.now() - current.last)));
    setState(s => logAnswer(s, courseId, question, a, {
      id: current.id, session: studySession.current, at: Date.now(), mode: view === 'practice' ? 'review' : 'practice', activeMs, hints: current.hints,
    }));
@@ -219,9 +219,16 @@ export default function Academy(){
    const timeout = window.setTimeout(() => navigate(courseId,{view:'review',unit:0,index:0,dir:1}), Math.max(0, route.until - Date.now()));
    return () => window.clearTimeout(timeout);
  }, [view, route.until, courseId]);
- const attemptsByQuestion = new Map<string, typeof state.events>();
- for (const entry of state.events ?? []) attemptsByQuestion.set(entry.question, [...attemptsByQuestion.get(entry.question) ?? [], entry]);
- const dueCount = [...attemptsByQuestion.values()].filter(events => lastReview(events ?? []) <= dayOf(Date.now())).length;
+ const today = dayOf(Date.now());
+ const dueCount = useMemo(() => {
+   const attemptsByQuestion = new Map<string, NonNullable<StudyState['events']>>();
+   for (const entry of state.events ?? []) {
+     const attempts = attemptsByQuestion.get(entry.question) ?? [];
+     attempts.push(entry);
+     attemptsByQuestion.set(entry.question, attempts);
+   }
+   return [...attemptsByQuestion.values()].filter(events => lastReview(events) <= today).length;
+ }, [state.events, today]);
  const chosen=question?(isExam?exam?.answers[question.id]:state.answers[question.id]):undefined;
  const answered=chosen !== undefined && chosen !== '', result=view==='result'&&exam?.finished?examScore(exam,all):null;
  const [seconds, setSeconds] = useState<number>();
@@ -272,7 +279,12 @@ export default function Academy(){
    const list=destination==='test'?quizPages(target.bank):lessonPages(target);
    const found=list.findIndex(page=>destination==='test'?page.type==='question'&&page.q.module===module:page.type==='example'&&page.m.n===module);
    navigate(id,{view:destination,unit:target.n,index:Math.max(0,found),dir:1});
- }}/>:view==='review'?<Review course={course} state={state} update={setState} start={(ids,minutes)=>{
+ }}/>:view==='review'?<Review course={course} state={state} update={setState}
+ openConcept={(module)=>{
+   const target=units.find(item=>item.modules.some(lesson=>lesson.n===module));
+   if(!target)return;
+   go('learn',target.n,Math.max(0,lessonPages(target).findIndex(page=>page.type==='example'&&page.m.n===module)));
+ }} start={(ids,minutes)=>{
    studySession.current=crypto.randomUUID();
    go('practice',0,0,1,{ids,until:minutes?Date.now()+minutes*60_000:undefined});
  }}/>:view==='labs'?<Labs key={courseId + (route.module ?? '')} course={courseId} module={route.module} openLesson={(module,test)=>{

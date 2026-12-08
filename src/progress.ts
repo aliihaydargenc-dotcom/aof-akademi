@@ -143,6 +143,7 @@ function decodeExam(value: unknown): Exam | null {
     ids: value.ids, finished: value.finished, index: Math.max(0, Math.min(value.ids.length - 1, value.index)),
     answers: cleanMap(value.answers, validAnswer) as Record<string, Answer>, questions, config,
     marked: cleanMap(value.marked, item => typeof item === 'boolean') as Record<string, boolean>,
+    timings: cleanMap(value.timings, item => integer(item) && item >= 0) as Record<string, number>,
     session: typeof value.session === 'string' ? value.session : undefined,
     startedAt: integer(value.startedAt) ? value.startedAt : undefined,
     deadline: integer(value.deadline) ? value.deadline : undefined,

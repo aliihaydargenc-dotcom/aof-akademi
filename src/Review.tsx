@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { cardDue, dayOf, planReview, updateCard } from './review';
+import { conceptEdges } from './concepts';
+import { cardDue, conceptStatus, dayOf, planReview, updateCard } from './review';
 import type { Course, StudyState } from './types';
 
 type Props = { course: Course; state: StudyState; start: (ids: string[], minutes: number) => void;
-  update: (edit: (state: StudyState) => StudyState) => void };
+  update: (edit: (state: StudyState) => StudyState) => void; openConcept: (module: string) => void };
 
-export function Review({ course, state, start, update }: Props) {
+export function Review({ course, state, start, update, openConcept }: Props) {
   const [unit, setUnit] = useState(0);
   const [session, setSession] = useState('5');
   const [now] = useState(Date.now);
@@ -13,6 +14,12 @@ export function Review({ course, state, start, update }: Props) {
   const count = minutes ? minutes : Number(session);
   const due = (course.units ?? []).filter(item => !unit || unit === item.n).flatMap(item => item.modules);
   const plan = planReview(course, state, unit, count, now);
+  const upcoming = plan[0];
+  const focus = upcoming ? course.id + ':' + upcoming.question.module : '';
+  const prior = upcoming?.rank !== undefined && upcoming.rank <= 1 ? conceptEdges.find(edge =>
+    edge.type === 'prerequisite' && edge.from.startsWith(course.id + ':') && edge.to === focus &&
+    conceptStatus((state.events ?? []).filter(event => event.concept === edge.from), now) !== 'Öğrenildi') : undefined;
+  const foundation = prior ? course.units?.flatMap(item => item.modules).find(item => prior.from === course.id + ':' + item.n) : undefined;
   const [cardId, setCardId] = useState('');
   const card = due.find(item => item.n === cardId) ?? due[0];
   const cardQueue = due.filter(item => cardDue(state.cardReviews?.[item.n]) <= dayOf(now));
@@ -36,6 +43,8 @@ export function Review({ course, state, start, update }: Props) {
     {plan.length < count && <p className="source-note">Seçilen kapsamda hedefe yetecek benzersiz soru yok.</p>}
     <div className="unit-actions"><button className="primary" disabled={!plan.length}
       onClick={() => start(plan.map(entry => entry.question.id), minutes)}>Oturumu başlat</button></div>
+    {foundation && prior && <aside className="note"><strong>İlgili ön bilgi</strong><p>{prior.reason}</p>
+      <button className="text-action" onClick={() => openConcept(foundation.n)}>{foundation.title} örneğini aç</button></aside>}
     <h2 className="section-heading">Bilgi kartları</h2>
     <p className="source-note">{cardQueue.length} kart çalışmaya hazır. Tekrar aralıkları: 1, 3, 7, 14 ve 30 gün.</p>
     {card && <>
