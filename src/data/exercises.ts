@@ -61,11 +61,11 @@ const entries: Record<string, string> = {
 3.4|short|Akış şemasında koşul sorusunu gösteren şekil nedir?|eşkenar dörtgen~elmas~baklava|Karar kutusu farklı dal oklarına ayrılır.
 3.5|output|x ← 1, x ← x+2, yaz x, x ← 7, yaz x. Çıktıları boşlukla ayır.|3 7|İlk yazma artışı, ikinci yazma yeni atamayı görür.
 4.1|output|A=doğru ve B=yanlış iken A VE DEĞİL B sonucu nedir?|doğru~true|B'nin değili doğru olur ve iki doğru VE bağlacıyla birleşir.
-4.2|output|Puan 61. Önce 70 ve üzeri için A, sonra 60 ve üzeri için B, diğer durumda C yaz. Çıktı nedir?|B|İlk koşul yanlış, ikinci koşul doğrudur.
+4.2|output|Puan 61. Puan 70 veya üstüyse A, değilse 60 veya üstüyse B, diğer durumlarda C yaz. Çıktı nedir?|B|İlk koşul yanlış, ikinci koşul doğrudur.
 4.3|number|Sayaç 4’ten başlayıp 18’i aşmadan üçer artıyor. Kaç tur yürür?|5|4, 7, 10, 13, 16 ziyaret edilir. Bir sonraki değer 19’dur.
 4.4|number|x=8. x<5 iken x’i artıran while gövdesi kaç kez çalışır?|0|Koşul ilk girişten önce yanlış bulunur.
 4.5|number|Dış döngü 4, iç döngü her seferinde 6 kez çalışırsa iç gövde toplam kaç kez yürür?|24|Döngüler iç içe olduğundan adetler çarpılır.
-5.1|graph|n=100, 200, 400 için ölçülen karşılaştırmalar 100, 200, 400. Gözlenen üst model hangisi: O(n) mi O(n²) mi?|O(n)~doğrusal|Girdi iki katına çıkarken iş de iki katına çıkar.
+5.1|graph|n=100, 200, 400 için ölçülen karşılaştırmalar 100, 200, 400. Bu üç ölçümü hangi büyüme modeli daha yakından açıklar: doğrusal mı karesel mi?|O(n)~doğrusal~doğrusal büyüme|Girdi iki katına çıkarken iş de iki katına çıkar.
 5.2|number|Girdiden bağımsız olarak üç adet sayaç kullanan yöntem 100 öğe için kaç ek sayaç kullanır?|3|Ek sayaç sayısı girdiyle büyümez.
 5.3|short|Asimptotik üst sınır için kullanılan gösterimin adı nedir?|big o~o~büyük o|Büyük O üstten büyüme sınırı verir.
 5.4|short|Hem üst hem alt asimptotik sınırı ifade eden simge nedir?|theta~teta~Θ|Theta aynı düzeyde hem üst hem alt sınır bildirir.
@@ -164,7 +164,7 @@ const entries: Record<string, string> = {
 7.3|number|Bir konum fonksiyonu s(t)=t². t=3 anındaki türev değeri kaçtır?|6|Türev s′(t)=2t olur.
 7.4|number|f(x)=x²−6x+5 parabolünün tepe noktasındaki x değeri nedir?|3|Türev 2x−6 sıfıra eşitlenir.
 7.5|number|w=8, gradyan 2 ve öğrenme oranı 0,1. Bir iniş adımından sonra w kaçtır?|7.8|w yeni = 8 − 0,1×2.
-8.1|short|Bir ailenin tüm antitürevlerini yazarken eklenen sabit genellikle hangi harfle gösterilir?|c~+c|Türevi sıfır olan sabit, antitürev ailesini tamamlar.
+8.1|short|Bir fonksiyonun tüm antitürevlerini yazarken eklenen sabit genellikle hangi harfle gösterilir?|c~+c|Türevi sıfır olan sabit, antitürev ailesini tamamlar.
 8.2|number|x fonksiyonunun x²/2 + C antitürevinde x=4, C=0 için değer kaçtır?|8|16/2=8.
 8.3|number|f(x)=3 sabit fonksiyonunun 1 ile 5 arasındaki belirli integrali kaçtır?|12|Sabit yükseklik 3, aralık uzunluğu 4’tür.
 8.4|graph|Bir eğri [0,2] boyunca x ekseninin altında ve y=−1 sabitinde. İşaretli integralin işareti nedir?|negatif~eksi|Eksen altındaki dikdörtgen −2 katkı yapar.

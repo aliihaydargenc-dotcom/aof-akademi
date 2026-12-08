@@ -278,7 +278,7 @@
         "id": "1-12",
         "module": "1.3",
         "kind": "Uygulama",
-        "q": "Her dış adımda n kez çalışan iç döngü için zaman büyümesi nedir?",
+        "q": "Dış döngü n kez, iç döngü her dış adımda n kez çalışıyor. İç gövde sabit süreliyse toplam süre n ile nasıl büyür?",
         "opts": [
           "O(n²)",
           "O(n)",
@@ -788,7 +788,7 @@
         "id": "2-10",
         "module": "2.1",
         "kind": "Uygulama",
-        "q": "A={1,2,3}, B={2,4}. A.IntersectWith(B) sonucu nedir?",
+        "q": "A={1,2,3} ve B={2,4} iki HashSet olsun. A.IntersectWith(B) çağrısından sonra A hangi elemanları içerir?",
         "opts": [
           "{1,2,3,4}",
           "{1,3}",
@@ -803,7 +803,7 @@
         "id": "2-11",
         "module": "2.1",
         "kind": "Uygulama",
-        "q": "A={1,2,3}, B={2,4}. A.SymmetricExceptWith(B) sonucu nedir?",
+        "q": "A={1,2,3} ve B={2,4} iki HashSet olsun. A.SymmetricExceptWith(B) çağrısından sonra A hangi elemanları içerir?",
         "opts": [
           "{2}",
           "{1,3,4}",
@@ -1803,7 +1803,7 @@
         "id": "4-5",
         "module": "4.2",
         "kind": "Uygulama",
-        "q": "[3,1,2] dizisinde soldan sağa bir bubble turu sonucu nedir?",
+        "q": "[3,1,2] dizisini artan sıralama için soldan sağa gezen kabarcık sıralamasının ilk turundan sonra dizi nedir?",
         "opts": [
           "[1,2,3]",
           "[3,2,1]",
