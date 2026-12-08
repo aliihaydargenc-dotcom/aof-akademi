@@ -1,0 +1,2156 @@
+[
+  {
+    "n": 1,
+    "title": "Veri Yapılarına Giriş",
+    "pages": "2–28",
+    "goal": "Veri türü, veri yapısı, algoritma ve büyüme hızını birbirinden ayır.",
+    "modules": [
+      {
+        "n": "1.1",
+        "title": "Veri yapıları",
+        "pages": "2–8",
+        "everyday": "Bir markette ürünlerin fiyatı, barkodu ve stok miktarı ayrı veri türleridir. Raflar ise bu verileri düzenleme ve bulma biçimini temsil eder.",
+        "paras": [
+          "Veri, bir varlık ya da olay hakkında tutulan ham kayıttır. Örneğin 120 tek başına bir sayıdır; bunun bir odanın günlük fiyatı olduğunu bildiğimizde anlam kazanır. Veri türü, değerin hangi işlemleri desteklediğini belirler. C# dilinde int tamsayı, double kayan noktalı sayı, bool mantıksal değer, char karakter, string metindir. Değer türü ve referans türü ayrımı, bellekteki davranışı anlamaya yardım eder.",
+          "Veri yapısı ise birden fazla veriyi düzenlemek, saklamak ve üzerinde işlem yapmak için seçilen organizasyondur. Dizi, liste, yığın ve kuyruk doğrusal yapılardır. Ağaç ve graf birden fazla bağlantı düzeyine sahip doğrusal olmayan yapılardır. Bir yapının üstünlüğü, iş yüküne bağlıdır. İndeksle erişim, ekleme, silme ve anahtarla arama farklı ihtiyaçlardır.",
+          "Statik boyutlu bir dizi oluşturulduktan sonra uzunluğunu değiştiremez; dinamik koleksiyon gerektiğinde kapasitesini artırabilir. Bellek ve işlem sayısı arasında ödünleşim vardır. .NET çalışma ortamı, C# kodunun derlenip yürütülmesi için gereken bileşenleri ve koleksiyon sınıflarını sağlar. SDK geliştirme araçlarını da içerir; yalnızca program çalıştırmak için kullanılan runtime ile aynı kapsamda değildir."
+        ],
+        "note": "Veri türü değeri tanımlar, veri yapısı değerlerin düzenini. Doğrusal olmayan yapı düzensiz demek değildir.",
+        "question": "Oda numarasından müşteri kaydına sık erişen bir uygulamada yalnızca arka arkaya tutulan kayıtlar mı, anahtar-değer yapısı mı daha uygun?",
+        "solution": "Oda numarası benzersiz bir anahtar olarak kullanılıyorsa Dictionary daha uygun olabilir: tüm kayıtları dolaşmak yerine anahtarla erişim sağlanır. Sıralı rapor için ayrıca başka bir düzen gerekebilir. Veri yapısı seçimi yapılan işleme göre belirlenir.",
+        "code": []
+      },
+      {
+        "n": "1.2",
+        "title": "Algoritma, akış şeması ve analizi",
+        "pages": "9–15",
+        "everyday": "Kahve hazırlamak için suyu ısıt, kahveyi ekle ve servis et. Su bitmişse önce su ekle. Bir koşul ve sıralı adımların birlikte kullanımıdır.",
+        "paras": [
+          "Algoritma, belirli bir problemin girdilerini alıp tanımlı adımlarla bir çıktı üreten çözüm yoludur. Adımlar açık, uygulanabilir, mantıksal olarak tutarlı ve sonlu olmalıdır. Bir program algoritmanın belirli bir dilde gerçekleştirilmiş halidir. Aynı algoritma C#, Python ya da sözde kod ile ifade edilebilir.",
+          "Akış şeması çözümün görsel temsilidir. Başlangıç ve bitiş oval, işlem dikdörtgen, girdi/çıktı paralelkenar, karar eşkenar dörtgen ile gösterilir. Oklar akış yönünü belirler. Karar düğümünün farklı koşul sonuçlarına göre ayrı çıkışları olabilir. Sıralı, koşullu ve döngüsel akışlar bir problemde bir arada kullanılabilir.",
+          "Analiz yaparken yalnızca sonucun doğruluğu değil, uç durumlar ve kaynak maliyeti de önemlidir. Örneğin boş liste, tek eleman ve tekrarlı değerler farklı durumlar oluşturur. Önce küçük bir örneği elle yürütmek, sonrasında giriş sayısı büyüdüğünde adımların nasıl arttığını incelemek hatayı ayırmayı kolaylaştırır."
+        ],
+        "note": "Karar = eşkenar dörtgen; işlem = dikdörtgen; girdi/çıktı = paralelkenar.",
+        "question": "Bir öğrenci notu 50 ve üzerindeyse geçti, değilse kaldı yazılacak. Hangi şema öğeleri gerekir?",
+        "solution": "Başlangıç ovalinden notu alan paralelkenara, oradan not ≥ 50 kararına geçilir. Evet ve hayır okları iki ayrı çıktı adımına gider, sonra bitişte birleşir. Koşulun tek ve açık tanımı sınırdaki 50 değerini de kapsar.",
+        "code": []
+      },
+      {
+        "n": "1.3",
+        "title": "Büyük O notasyonu",
+        "pages": "16–24",
+        "everyday": "Telefon rehberinde 10 ya da 10.000 kayıt olması, doğrudan bir sayfaya gitmekle bütün kayıtları okumak arasındaki farkı görünür kılar.",
+        "paras": [
+          "Big O, girdi büyüklüğü n arttığında bir algoritmanın kaynak kullanımının asimptotik üst büyüme sınırını ifade eder. Süreyi saniye cinsinden ölçmez; işlem sayısının büyümesini inceler. Zaman karmaşıklığı işlem maliyetini, uzay karmaşıklığı bellek kullanımını anlatır. Ek bellek analizi ile giriş verisinin belleğini dahil eden toplam bellek analizi farklı olabilir.",
+          "O(1) girdi büyüklüğünden bağımsız sabit sayıda işlem; O(log n) arama alanının düzenli biçimde küçülmesi; O(n) tüm elemanların bir kez dolaşılması; O(n log n) etkili birçok karşılaştırmalı sıralama örneğidir. O(√n) karekök, O(n²) karesel, O(n³) kübik büyümeyi gösterir. O(cⁿ), c > 1 için üstel; O(n!) faktöriyel büyümedir.",
+          "Bağımsız ve art arda iki n adımlı döngü O(n) büyür; her dış adım için n kez çalışan iç döngü O(n²) olur. 3n² + 5n + 7 ifadesinde baskın n² terimi korunur. En iyi, ortalama ve en kötü durum aynı algoritmanın farklı giriş koşullarına karşı maliyetidir. Her Big O ifadesi kesin çalışma süresi ya da en sık karşılaşılan durum anlamına gelmez."
+        ],
+        "note": "Ardışık iki n döngüsü O(n); n × n iç içe döngü O(n²). Big O saniye ölçmez.",
+        "question": "100 kayıt iki bağımsız taramadan geçiyor, ardından her kayıt diğer her kayıtla eşleştiriliyor. Baskın karmaşıklık nedir?",
+        "solution": "İki tarama yaklaşık 2n, tüm çiftlerin kontrolü yaklaşık n² işlem üretir. Toplam 2n+n² olur. Büyük n için karesel terim baskındır; O(n²). İlk iki tarama algoritmanın gerçek süresini etkiler fakat büyüme sınıfını değiştirmez.",
+        "code": []
+      }
+    ],
+    "bank": [
+      {
+        "id": "1-1",
+        "module": "1.1",
+        "kind": "Bilgi",
+        "q": "Veri yapısının temel amacı hangisidir?",
+        "opts": [
+          "Programlama dilini ortadan kaldırmak",
+          "Her veriyi metne çevirmek",
+          "İşletim sistemi kurmak",
+          "Veriyi işlemlere uygun biçimde düzenlemek",
+          "Bütün algoritmaları sabit zamana indirmek"
+        ],
+        "correct": 3,
+        "explanation": "Veri yapısı saklama ve erişimi düzenler. Doğru seçim işlem süresini ve bellek ihtiyacını etkiler; her işlemi O(1) yapmaz."
+      },
+      {
+        "id": "1-2",
+        "module": "1.1",
+        "kind": "Kavram",
+        "q": "Veri türü ile veri yapısı arasındaki ayrım hangisidir?",
+        "opts": [
+          "Tür değerin özelliklerini, yapı değerlerin düzenini tanımlar",
+          "İkisi tamamen aynıdır",
+          "Yapı yalnızca sayı türüdür",
+          "Tür yalnızca dizilerde kullanılır",
+          "Yapı programlama dilinin adıdır"
+        ],
+        "correct": 0,
+        "explanation": "int bir tür, int[] bir dizi yapısıdır. Tür hangi değer ve işlemlerin desteklendiğini, yapı koleksiyonun düzenini gösterir."
+      },
+      {
+        "id": "1-3",
+        "module": "1.1",
+        "kind": "Bilgi",
+        "q": "Hangisi doğrusal olmayan veri yapısıdır?",
+        "opts": [
+          "Dizi",
+          "Yığın",
+          "Ağaç",
+          "Kuyruk",
+          "Tek yönlü liste"
+        ],
+        "correct": 2,
+        "explanation": "Ağaç hiyerarşik dallanma içerir. Diğer seçenekler bir doğrusal sıra üzerinden elemanları düzenler."
+      },
+      {
+        "id": "1-4",
+        "module": "1.1",
+        "kind": "Senaryo",
+        "q": "Sürekli artan kayıt sayısına göre koleksiyon büyümeli. Hangi özellik önceliklidir?",
+        "opts": [
+          "Sabit uzunluk",
+          "Yalnızca metin saklama",
+          "Yalnızca LIFO erişim",
+          "Döngü yasaklama",
+          "Dinamik boyut"
+        ],
+        "correct": 4,
+        "explanation": "Dinamik koleksiyon kapasitesini gerektiğinde büyütebilir. Sabit uzunluklu dizide yeni bir dizi ve kopyalama gerekebilir."
+      },
+      {
+        "id": "1-5",
+        "module": "1.1",
+        "kind": "Bilgi",
+        "q": "C# uygulaması geliştirmek için SDK'nın görevi nedir?",
+        "opts": [
+          "Sadece dosya isimlerini değiştirmek",
+          "Derleme ve geliştirme araçlarını sağlamak",
+          "Bir veri sıralama algoritması olmak",
+          "Yalnızca veritabanı tutmak",
+          "Her zaman internet bağlantısı kurmak"
+        ],
+        "correct": 1,
+        "explanation": "SDK kod geliştirme ve derleme için araçlar içerir. Runtime çalışan uygulamaya gereken ortamı sağlar."
+      },
+      {
+        "id": "1-6",
+        "module": "1.2",
+        "kind": "Bilgi",
+        "q": "Akış şemasında karar hangi şekille gösterilir?",
+        "opts": [
+          "Oval",
+          "Paralelkenar",
+          "Dikdörtgen",
+          "Eşkenar dörtgen",
+          "Daire"
+        ],
+        "correct": 3,
+        "explanation": "Karar koşula göre farklı akışlara ayrılır. Dikdörtgen işlem, paralelkenar girdi/çıktı, oval başlangıç/bitiş içindir."
+      },
+      {
+        "id": "1-7",
+        "module": "1.2",
+        "kind": "Bilgi",
+        "q": "Akış şemasında klavyeden veri alma hangi şekille gösterilir?",
+        "opts": [
+          "Paralelkenar",
+          "Eşkenar dörtgen",
+          "Oval",
+          "Dikdörtgen",
+          "Kök düğüm"
+        ],
+        "correct": 0,
+        "explanation": "Girdi ve çıktı paralelkenarla ifade edilir. Bir hesaplama yapılması ise işlem sembolüyle gösterilir."
+      },
+      {
+        "id": "1-8",
+        "module": "1.2",
+        "kind": "Kavram",
+        "q": "Geçerli bir algoritma için hangisi gereklidir?",
+        "opts": [
+          "Yalnızca grafik çizim",
+          "Mutlaka C# kullanmak",
+          "Açık ve sonlu adımlar",
+          "Her zaman bir döngü",
+          "Sadece tek girdi"
+        ],
+        "correct": 2,
+        "explanation": "Algoritma belirli problemi uygulanabilir adımlarla çözmelidir. Dile bağımlı değildir; döngü de her çözüm için gerekli değildir."
+      },
+      {
+        "id": "1-9",
+        "module": "1.2",
+        "kind": "Senaryo",
+        "q": "Not 50 ve üzeri ise geçer, değilse kalır. Bu hangi akış türüdür?",
+        "opts": [
+          "Salt doğrusal",
+          "Sonsuz döngü",
+          "Yığın",
+          "Özyineleme zorunlu",
+          "Koşullu"
+        ],
+        "correct": 4,
+        "explanation": "Bir karşılaştırma sonucu iki farklı dal oluşur. Akışın hangi çıktıya gideceği koşula bağlıdır."
+      },
+      {
+        "id": "1-10",
+        "module": "1.3",
+        "kind": "Bilgi",
+        "q": "Big O neyi ifade eder?",
+        "opts": [
+          "Kesin milisaniye değerini",
+          "Girdi büyüdükçe maliyetin asimptotik üst büyümesini",
+          "Kodun satır sayısını",
+          "Verinin türünü",
+          "Bilgisayarın marka modelini"
+        ],
+        "correct": 1,
+        "explanation": "Big O işlem büyümesini sınıflandırır. Gerçek süre donanım, sabit maliyetler ve uygulama ayrıntılarına da bağlıdır."
+      },
+      {
+        "id": "1-11",
+        "module": "1.3",
+        "kind": "Kavram",
+        "q": "İki bağımsız ardışık n adımlı döngünün büyümesi nedir?",
+        "opts": [
+          "O(n²)",
+          "O(1)",
+          "O(log n)",
+          "O(n)",
+          "O(n!)"
+        ],
+        "correct": 3,
+        "explanation": "İşlem sayısı n+n=2n olur. Sabit katsayı asimptotik sınıfı değiştirmez. İç içe döngü olsaydı çarpım söz konusu olabilirdi."
+      },
+      {
+        "id": "1-12",
+        "module": "1.3",
+        "kind": "Uygulama",
+        "q": "Her dış adımda n kez çalışan iç döngü için zaman büyümesi nedir?",
+        "opts": [
+          "O(n²)",
+          "O(n)",
+          "O(√n)",
+          "O(1)",
+          "O(n log n)"
+        ],
+        "correct": 0,
+        "explanation": "Dış döngü n, iç döngü her dış adımda n kez çalıştığı için n×n=n² işlem oluşur."
+      },
+      {
+        "id": "1-13",
+        "module": "1.3",
+        "kind": "Kavram",
+        "q": "Arama alanı her adımda yarıya düşürülürse tipik büyüme hangisidir?",
+        "opts": [
+          "O(n!)",
+          "O(n²)",
+          "O(log n)",
+          "O(n³)",
+          "O(2ⁿ)"
+        ],
+        "correct": 2,
+        "explanation": "n elemandan 1'e ulaşmak için yaklaşık log₂n daraltma gerekir. Bu nedenle logaritmik büyüme oluşur."
+      },
+      {
+        "id": "1-14",
+        "module": "1.3",
+        "kind": "Bilgi",
+        "q": "Uzay karmaşıklığı neyle ilgilidir?",
+        "opts": [
+          "Ekranın genişliği",
+          "Çıktının rengi",
+          "İşlemci markası",
+          "Kodun dili",
+          "Bellek ihtiyacının girişe göre değişimi"
+        ],
+        "correct": 4,
+        "explanation": "Uzay karmaşıklığı, veriyi işlemek için kullanılan depolama miktarını inceler. Girdi dışında ayrılan alan ayrıca yardımcı bellek olarak ele alınabilir."
+      },
+      {
+        "id": "1-15",
+        "module": "1.3",
+        "kind": "Uygulama",
+        "q": "5n²+3n+100 ifadesinin baskın büyüme sınıfı nedir?",
+        "opts": [
+          "O(n)",
+          "O(n²)",
+          "O(100)",
+          "O(log n)",
+          "O(n³)"
+        ],
+        "correct": 1,
+        "explanation": "Büyük n için en hızlı büyüyen terim n²'dir. Katsayılar ve daha düşük dereceli terimler üst büyüme sınıfını değiştirmez."
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "title": "Dizi, Sözlük ve Kümeler, Listeler",
+    "pages": "30–58",
+    "goal": "İhtiyaca uygun C# koleksiyonunu ve işlemlerini seç.",
+    "modules": [
+      {
+        "n": "2.1",
+        "title": "Dizi, sözlük, küme ve listeler",
+        "pages": "30–53",
+        "everyday": "Otelde odaları sıra numarasıyla saklamak diziye, oda numarasından rezervasyon bulmak sözlüğe, benzersiz ülke kodlarını toplamak kümeye benzer.",
+        "paras": [
+          "C# dizileri aynı türdeki elemanları sabit uzunlukta ve sıfırdan başlayan indekslerle saklar. int[] tek boyutlu; int[,] dikdörtgen biçimli çok boyutlu; int[][] ise her alt dizinin farklı uzunlukta olabileceği pürüzlü (jagged) dizidir. Length eleman sayısını, GetLength(boyut) ilgili boyutun uzunluğunu verir. Dizinin boyutunu sonradan doğrudan değiştirmek mümkün değildir.",
+          "Hashtable ve Dictionary<TKey,TValue> anahtar-değer ilişkisi kurar. Hash fonksiyonu anahtarın uygun kovasına ulaşılmasına yardımcı olur. Farklı anahtarlar aynı kovaya düşebilir; bu çakışmalar yönetilir. Hash tabanlı erişim ortalama O(1), kötü durumda daha pahalı olabilir. Dictionary'de anahtarlar benzersizdir ve null anahtar kabul edilmez. ContainsKey, Keys, Values, Count, Add, Remove ve Clear sık kullanılan işlemlerdir. SortedDictionary anahtarları sıralı tutar; hash tablosuyla aynı yapı değildir.",
+          "HashSet<T> tekrarsız elemanlar için kullanılır. UnionWith birleşim, IntersectWith kesişim, ExceptWith fark, SymmetricExceptWith yalnız bir kümede bulunan elemanları üretir ve ilgili kümeyi değiştirir. SortedSet<T> elemanları sıralı saklar. ArrayList farklı nesne türlerini saklayabilen genel olmayan dinamik koleksiyondur; List<T> tür güvenliği sağlar. List<T> Count dolu eleman sayısı, Capacity ayrılan kapasitedir. Add sona, Insert belirli indekse ekler; RemoveAt indeksle, Remove değerle siler."
+        ],
+        "note": "Array sabit uzunluk; List<T> dinamik. Dictionary anahtar-değer; HashSet benzersiz eleman. Count ≠ Capacity.",
+        "question": "Bir otelde aynı ülke kodunu yalnız bir kez saklamak, daha sonra iki otelin ortak ülkelerini bulmak istiyoruz. Hangi sınıf ve metot?",
+        "solution": "HashSet<string> tekrarları otomatik olarak engeller. İki kümenin ortak ülkeleri için IntersectWith kullanılır; işlem ilk kümeyi değiştirir. Orijinal küme korunacaksa önce yeni bir HashSet oluşturulur. Ülke kodlarının sıralanması gerekiyorsa SortedSet de düşünülebilir.",
+        "code": [
+          "var a = new HashSet<string> { \"TR\", \"DE\", \"GB\" };",
+          "var b = new HashSet<string> { \"GB\", \"FR\" };",
+          "a.IntersectWith(b); // GB"
+        ]
+      }
+    ],
+    "bank": [
+      {
+        "id": "2-1",
+        "module": "2.1",
+        "kind": "Bilgi",
+        "q": "C# int[] dizisinin temel özelliği hangisidir?",
+        "opts": [
+          "Sadece benzersiz elemanlar",
+          "Sabit uzunluklu tamsayı koleksiyonu",
+          "Anahtar-değer çifti",
+          "LIFO kuralı",
+          "Her alt dizisi farklı uzunlukta"
+        ],
+        "correct": 1,
+        "explanation": "int[] tek boyutlu dizidir ve oluşturulduğunda uzunluğu belirlenir. Elemanlara indeksle erişilir."
+      },
+      {
+        "id": "2-2",
+        "module": "2.1",
+        "kind": "Bilgi",
+        "q": "int[][] hangi yapıyı temsil eder?",
+        "opts": [
+          "Dikdörtgen matris",
+          "HashSet",
+          "Sözlük",
+          "Pürüzlü (jagged) dizi",
+          "Yığın"
+        ],
+        "correct": 3,
+        "explanation": "Jagged dizinin her elemanı ayrı bir dizidir; alt diziler farklı uzunlukta olabilir. int[,] dikdörtgen çok boyutlu dizidir."
+      },
+      {
+        "id": "2-3",
+        "module": "2.1",
+        "kind": "Uygulama",
+        "q": "5 elemanlı bir C# dizisinin son geçerli indeksi nedir?",
+        "opts": [
+          "4",
+          "5",
+          "6",
+          "1",
+          "0"
+        ],
+        "correct": 0,
+        "explanation": "İndeksler 0,1,2,3,4'tür. Length 5 olsa da 5 numaralı indeks yoktur."
+      },
+      {
+        "id": "2-4",
+        "module": "2.1",
+        "kind": "Kavram",
+        "q": "Hash fonksiyonunun temel görevi nedir?",
+        "opts": [
+          "Her anahtarı alfabetik sıraya sokmak",
+          "Değerleri silmek",
+          "Anahtarı uygun kova dizinine eşlemeye yardımcı olmak",
+          "Sadece dizinin uzunluğunu bulmak",
+          "Her zaman çakışmayı imkânsız kılmak"
+        ],
+        "correct": 2,
+        "explanation": "Hash, aramayı hızlandırmak için anahtarın bulunduğu konumu hesaplar. Farklı anahtarlar aynı kovaya düşebilir."
+      },
+      {
+        "id": "2-5",
+        "module": "2.1",
+        "kind": "Bilgi",
+        "q": "İki farklı anahtarın aynı hash kovasına düşmesine ne denir?",
+        "opts": [
+          "Dilimleme",
+          "Kesişim",
+          "Özyineleme",
+          "Sıralama",
+          "Çakışma"
+        ],
+        "correct": 4,
+        "explanation": "Hash çakışması normal bir olasılıktır; veri yapısı bu durumu yönetmelidir. Anahtarların eşit olduğu anlamına gelmez."
+      },
+      {
+        "id": "2-6",
+        "module": "2.1",
+        "kind": "Senaryo",
+        "q": "Oda numarasıyla oda kaydına erişmek için hangisi uygundur?",
+        "opts": [
+          "Stack<int>",
+          "Dictionary<int, Oda>",
+          "Queue<int>",
+          "HashSet<int>",
+          "bool"
+        ],
+        "correct": 1,
+        "explanation": "Dictionary benzersiz anahtarı bir değere bağlar. Yığın ve kuyruk belirli uçlardan erişir, HashSet değer eşlemesi tutmaz."
+      },
+      {
+        "id": "2-7",
+        "module": "2.1",
+        "kind": "Bilgi",
+        "q": "Dictionary'de anahtarın varlığı hangi metotla kontrol edilir?",
+        "opts": [
+          "ContainsValue",
+          "Push",
+          "Peek",
+          "ContainsKey",
+          "GetLength"
+        ],
+        "correct": 3,
+        "explanation": "ContainsKey anahtarlar üzerinde sorgulama yapar. ContainsValue değerlerin varlığını arar."
+      },
+      {
+        "id": "2-8",
+        "module": "2.1",
+        "kind": "Bilgi",
+        "q": "Anahtarları sıralı tutmak için hangi sınıf tercih edilir?",
+        "opts": [
+          "SortedDictionary",
+          "Hashtable",
+          "Stack",
+          "Queue",
+          "ArrayList"
+        ],
+        "correct": 0,
+        "explanation": "SortedDictionary anahtar sırasını koruyarak gezinmeyi sağlar. Hash tabanlı yapılarda aynı sıralama garantisi bulunmaz."
+      },
+      {
+        "id": "2-9",
+        "module": "2.1",
+        "kind": "Senaryo",
+        "q": "Tekrarlı ülke adlarını tekilleştirmek için hangi koleksiyon uygundur?",
+        "opts": [
+          "List<string>",
+          "Queue<string>",
+          "HashSet<string>",
+          "Stack<string>",
+          "string[,] "
+        ],
+        "correct": 2,
+        "explanation": "HashSet aynı değeri birden fazla saklamaz. List ise tekrarları kabul eder."
+      },
+      {
+        "id": "2-10",
+        "module": "2.1",
+        "kind": "Uygulama",
+        "q": "A={1,2,3}, B={2,4}. A.IntersectWith(B) sonucu nedir?",
+        "opts": [
+          "{1,2,3,4}",
+          "{1,3}",
+          "{1,3,4}",
+          "{4}",
+          "{2}"
+        ],
+        "correct": 4,
+        "explanation": "Kesişim iki kümede de bulunan elemanları tutar. IntersectWith A kümesinin içeriğini günceller."
+      },
+      {
+        "id": "2-11",
+        "module": "2.1",
+        "kind": "Uygulama",
+        "q": "A={1,2,3}, B={2,4}. A.SymmetricExceptWith(B) sonucu nedir?",
+        "opts": [
+          "{2}",
+          "{1,3,4}",
+          "{1,2,3,4}",
+          "{1,3}",
+          "{4}"
+        ],
+        "correct": 1,
+        "explanation": "Simetrik fark yalnızca bir kümede bulunan elemanları içerir. Ortak 2 çıkarılır."
+      },
+      {
+        "id": "2-12",
+        "module": "2.1",
+        "kind": "Bilgi",
+        "q": "HashSet ile SortedSet arasındaki temel ayrım nedir?",
+        "opts": [
+          "HashSet tekrarları saklar",
+          "SortedSet anahtar-değer tutar",
+          "HashSet yalnızca int alır",
+          "SortedSet elemanları sıralı tutar",
+          "SortedSet sabit uzunluktadır"
+        ],
+        "correct": 3,
+        "explanation": "İki yapı da benzersiz üyeler tutar. SortedSet ayrıca karşılaştırma sırası üzerinden düzen sağlar."
+      },
+      {
+        "id": "2-13",
+        "module": "2.1",
+        "kind": "Kavram",
+        "q": "List<T> neden ArrayList'e göre tür güvenliği sağlar?",
+        "opts": [
+          "Eleman türü T ile tanımlanır",
+          "Tüm veriler otomatik string olur",
+          "Yalnızca bir eleman alır",
+          "Dizi indeksi kullanılmaz",
+          "Sabit uzunluk zorunludur"
+        ],
+        "correct": 0,
+        "explanation": "List<T> belirlenen türe uygun eleman kabul eder. ArrayList genel olmayan bir nesne koleksiyonudur ve tür dönüşümleri gerektirebilir."
+      },
+      {
+        "id": "2-14",
+        "module": "2.1",
+        "kind": "Bilgi",
+        "q": "List<T> için Count neyi verir?",
+        "opts": [
+          "Ayrılmış toplam kapasiteyi",
+          "İlk elemanın değerini",
+          "Mevcut eleman sayısını",
+          "Son indeksi",
+          "Benzersiz anahtar sayısını"
+        ],
+        "correct": 2,
+        "explanation": "Count kullanılan eleman sayısıdır. Capacity yeniden kapasite artırımı gerekmeden saklanabilecek eleman sayısıyla ilişkilidir."
+      },
+      {
+        "id": "2-15",
+        "module": "2.1",
+        "kind": "Senaryo",
+        "q": "List<T> içinde ikinci sıradaki elemanı indeksiyle silmek için hangisi gerekir?",
+        "opts": [
+          "RemoveAt(2)",
+          "Remove(1)",
+          "Clear()",
+          "Peek()",
+          "RemoveAt(1)"
+        ],
+        "correct": 4,
+        "explanation": "Sıfır tabanlı indeksle ikinci eleman 1 numaralıdır. RemoveAt indeks, Remove ise eleman değeri üzerinden işlem yapar."
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "title": "Yığın ve Kuyruk Yapısı",
+    "pages": "60–80",
+    "goal": "LIFO, FIFO, öncelik ve temel koleksiyon işlemlerini öğren.",
+    "modules": [
+      {
+        "n": "3.1",
+        "title": "Yığın (Stack) yapısı",
+        "pages": "60–70",
+        "everyday": "Üst üste koyduğun tabaklarda en son yerleştirdiğin tabağı önce alırsın. Alttakine doğrudan ulaşmak normal yığın işlemi değildir.",
+        "paras": [
+          "Yığın, ekleme ve çıkarmanın aynı uçtan yapıldığı doğrusal veri yapısıdır. Son giren ilk çıkar; LIFO (Last In First Out) ilkesi geçerlidir. Top (tepe), sıradaki çıkarılacak elemandır. Push yeni eleman ekler, Pop tepedeki elemanı döndürüp kaldırır, Peek ise kaldırmadan gösterir.",
+          "C# dilinde System.Collections.Stack genel olmayan, Stack<T> tür güvenli yığın sınıfıdır. Count mevcut eleman sayısını verir, Clear tüm elemanları siler, Contains üyelik arar. CopyTo içeriği diziye kopyalar, ToArray yeni dizi üretir. Boş yığından Pop ya da Peek çağırmak hata oluşturabilir; Count kontrolü veya uygun Try metotları kullanılabilir.",
+          "Fonksiyon çağrılarında dönüş adresleri ve yerel çalışma bilgileri çağrı yığını ile yönetilir. Geri al işlemleri ve geri izleme de LIFO mantığına uyar. Basit yığın işlemlerinde Push ve Pop genellikle sabit zamanlıdır; dinamik kapasite artışı gerektiğinde Push daha maliyetli olabilir."
+        ],
+        "note": "Push ekler, Pop çıkarır, Peek yalnızca bakar. LIFO = son giren ilk çıkar.",
+        "question": "A, B, C sırasıyla Push ediliyor. Peek ardından Pop ardından Peek işlemleri hangi değerleri verir?",
+        "solution": "İlk Peek C'yi gösterir ama yığın değişmez. Pop C'yi çıkarır. İkinci Peek B'yi gösterir. Son durumda yığının tepesinde B, altında A vardır.",
+        "code": [
+          "var s = new Stack<string>();",
+          "s.Push(\"A\"); s.Push(\"B\"); s.Push(\"C\");",
+          "Console.WriteLine(s.Peek()); // C",
+          "Console.WriteLine(s.Pop());  // C",
+          "Console.WriteLine(s.Peek()); // B"
+        ]
+      },
+      {
+        "n": "3.2",
+        "title": "Kuyruk (Queue) yapısı",
+        "pages": "71–78",
+        "everyday": "Bir kasadaki müşteriler normalde geldikleri sırayla hizmet alır. Acil durum önceliği varsa normal geliş sırası değişebilir.",
+        "paras": [
+          "Kuyrukta yeni elemanlar sona eklenir ve eski elemanlar baştan çıkarılır. FIFO (First In First Out) ilkesidir. Enqueue kuyruğun sonuna ekler, Dequeue baştaki elemanı döndürüp kaldırır, Peek baştaki elemanı değiştirmeden gösterir. Yığından farkı çıkarma ucunun ekleme ucundan farklı olmasıdır.",
+          "C# Queue ve Queue<T> sınıfları ile bu davranış kullanılabilir. Count uzunluğu bildirir; Clear içeriği boşaltır, Contains değeri arar. Boş kuyrukta Dequeue ve Peek için kontrol gerekir. Dinamik dizi kullanan kuyruklarda kapasite büyütme zaman zaman ek maliyet oluşturur; sıradan ekleme ve çıkarma amortize O(1) olabilir.",
+          "Öncelikli kuyrukta sıradaki eleman yalnızca geliş sırasına göre değil, öncelik değerine göre belirlenir. Eşit öncelik için hangi sıranın geçerli olduğu uygulamaya bağlıdır. Yazdırma işleri, istek tamponları ve BFS gibi işlemler normal kuyruğa; önem derecesine göre iş sıralama ise öncelikli kuyruğa örnektir."
+        ],
+        "note": "Enqueue sona ekler; Dequeue baştan çıkarır. FIFO ≠ öncelikli kuyruk.",
+        "question": "A, B, C sıraya alınıyor. İki Dequeue ve sonra D için Enqueue yapılırsa kuyrukta ne kalır?",
+        "solution": "İlk iki çıkarma A ve B'yi alır. Kuyruğun başında C kalır; D sona eklenir. Son düzen C, D olur ve Peek C verir. FIFO gereği D, C'nin önüne geçmez.",
+        "code": []
+      }
+    ],
+    "bank": [
+      {
+        "id": "3-1",
+        "module": "3.1",
+        "kind": "Bilgi",
+        "q": "LIFO ne anlama gelir?",
+        "opts": [
+          "İlk giren ilk çıkar",
+          "En küçük ilk çıkar",
+          "Her eleman rastgele çıkar",
+          "İlk giren son eklenir",
+          "Son giren ilk çıkar"
+        ],
+        "correct": 4,
+        "explanation": "Yığın ekleme ve çıkarmayı aynı uçta yapar. En yeni eleman tepededir."
+      },
+      {
+        "id": "3-2",
+        "module": "3.1",
+        "kind": "Bilgi",
+        "q": "Stack sınıfında ekleme metodu nedir?",
+        "opts": [
+          "Pop",
+          "Push",
+          "Peek",
+          "Enqueue",
+          "Dequeue"
+        ],
+        "correct": 1,
+        "explanation": "Push tepeye yeni eleman koyar. Pop tepeyi kaldırır; Peek tepeyi gösterir."
+      },
+      {
+        "id": "3-3",
+        "module": "3.1",
+        "kind": "Bilgi",
+        "q": "Yığının tepesini kaldırmadan okumak için hangisi kullanılır?",
+        "opts": [
+          "Pop",
+          "Clear",
+          "Push",
+          "Peek",
+          "RemoveAt"
+        ],
+        "correct": 3,
+        "explanation": "Peek mevcut elemanı gösterir, eleman sayısını değiştirmez. Pop ise elemanı çıkardığı için Count azalır."
+      },
+      {
+        "id": "3-4",
+        "module": "3.1",
+        "kind": "Uygulama",
+        "q": "A, B, C sırayla Push edildi. Pop sonucu nedir?",
+        "opts": [
+          "C",
+          "A",
+          "B",
+          "ABC",
+          "Boş"
+        ],
+        "correct": 0,
+        "explanation": "C en son eklendiği için tepededir. Çıkınca B yeni tepe olur."
+      },
+      {
+        "id": "3-5",
+        "module": "3.1",
+        "kind": "Senaryo",
+        "q": "Metin düzenleyicide son işlemi ilk geri almak için hangi yapı uygundur?",
+        "opts": [
+          "Kuyruk",
+          "SortedSet",
+          "Yığın",
+          "Matris",
+          "Sabit sayısal tür"
+        ],
+        "correct": 2,
+        "explanation": "Geri alma işlemleri son yapılan değişiklikten başlanarak yürütülür. LIFO bu sıraya uyar."
+      },
+      {
+        "id": "3-6",
+        "module": "3.1",
+        "kind": "Bilgi",
+        "q": "Yığındaki tüm elemanları kaldıran metot hangisidir?",
+        "opts": [
+          "Contains",
+          "Peek",
+          "ToArray",
+          "CopyTo",
+          "Clear"
+        ],
+        "correct": 4,
+        "explanation": "Clear koleksiyonu boşaltır. Contains varlık sorgular, kopyalama işlemleri kaynak koleksiyonu temizlemez."
+      },
+      {
+        "id": "3-7",
+        "module": "3.1",
+        "kind": "Kavram",
+        "q": "Fonksiyon çağrılarının dönüş bilgileri hangi yapı ile ilişkilidir?",
+        "opts": [
+          "Komşuluk matrisi",
+          "Çağrı yığını",
+          "SortedDictionary",
+          "FIFO kuyruk",
+          "Hash fonksiyonu"
+        ],
+        "correct": 1,
+        "explanation": "İç içe çağrılan fonksiyonlar ters sırada tamamlanır. Çağrı yığını bu dönüş düzenini tutar."
+      },
+      {
+        "id": "3-8",
+        "module": "3.2",
+        "kind": "Bilgi",
+        "q": "FIFO hangi veri yapısının temel ilkesidir?",
+        "opts": [
+          "Yığın",
+          "İkili ağaç",
+          "Küme",
+          "Kuyruk",
+          "Sözlük"
+        ],
+        "correct": 3,
+        "explanation": "Normal kuyrukta ilk gelen eleman ilk çıkar. Yığında bunun tersine LIFO uygulanır."
+      },
+      {
+        "id": "3-9",
+        "module": "3.2",
+        "kind": "Bilgi",
+        "q": "Kuyruğa eleman ekleyen C# metodu hangisidir?",
+        "opts": [
+          "Enqueue",
+          "Dequeue",
+          "Pop",
+          "Push",
+          "Peek"
+        ],
+        "correct": 0,
+        "explanation": "Enqueue yeni elemanı kuyruğun sonuna alır. Dequeue baştan çıkarır."
+      },
+      {
+        "id": "3-10",
+        "module": "3.2",
+        "kind": "Bilgi",
+        "q": "Dequeue ile Peek arasındaki fark nedir?",
+        "opts": [
+          "İkisi de sona ekler",
+          "Peek kuyruğu boşaltır",
+          "Dequeue baştaki elemanı kaldırır, Peek kaldırmaz",
+          "Dequeue yığına ekler",
+          "Farkları yoktur"
+        ],
+        "correct": 2,
+        "explanation": "İki metot da baştaki elemanı okuyabilir; yalnız Dequeue koleksiyonun içeriğini değiştirir."
+      },
+      {
+        "id": "3-11",
+        "module": "3.2",
+        "kind": "Uygulama",
+        "q": "A, B, C sıraya eklendi; iki Dequeue yapıldı. Peek ne verir?",
+        "opts": [
+          "A",
+          "B",
+          "Boş",
+          "ABC",
+          "C"
+        ],
+        "correct": 4,
+        "explanation": "FIFO sırasıyla A ve B çıkarılmıştır. Geriye C kalır."
+      },
+      {
+        "id": "3-12",
+        "module": "3.2",
+        "kind": "Senaryo",
+        "q": "Normal yazdırma işlerini geldikleri sırada işlemek için hangi yapı uygundur?",
+        "opts": [
+          "Stack",
+          "Queue",
+          "HashSet",
+          "Dictionary",
+          "BST"
+        ],
+        "correct": 1,
+        "explanation": "Kuyrukta önce gelen yazdırma işi önce işlenir. Öncelik atanmışsa ayrı bir öncelik kuralı gerekir."
+      },
+      {
+        "id": "3-13",
+        "module": "3.2",
+        "kind": "Kavram",
+        "q": "Öncelikli kuyrukta çıkarılacak eleman nasıl belirlenir?",
+        "opts": [
+          "Her zaman son eklenen",
+          "Her zaman ilk eklenen",
+          "Mutlaka en uzun metin",
+          "Tanımlanan öncelik değerine göre",
+          "Dizi indeksi rastgele seçilir"
+        ],
+        "correct": 3,
+        "explanation": "Öncelik normal FIFO sırasını değiştirebilir. Eşit önceliklerdeki sıra kullanılan uygulamaya bağlıdır."
+      },
+      {
+        "id": "3-14",
+        "module": "3.2",
+        "kind": "Bilgi",
+        "q": "Boş Queue'da Dequeue çağrısı yapmadan önce neyi kontrol etmek uygundur?",
+        "opts": [
+          "Count > 0",
+          "Count < 0",
+          "Length = 100",
+          "Her zaman Clear çağırmak",
+          "Anahtar değeri"
+        ],
+        "correct": 0,
+        "explanation": "Boş kuyruktan çıkarma hata verebilir. Count kontrolü veya uygun TryDequeue metodu bu durumu yönetir."
+      },
+      {
+        "id": "3-15",
+        "module": "3.2",
+        "kind": "Senaryo",
+        "q": "İlk gelenin önce işlenmesi istenmiyor, son gelen iş önce tamamlanacak. Hangi değişiklik uygundur?",
+        "opts": [
+          "Queue yerine HashSet kullanmak",
+          "Peek yerine Count kullanmak",
+          "Queue yerine Stack kullanmak",
+          "Dizinin türünü string yapmak",
+          "Kuyruğu Clear ile boşaltmak"
+        ],
+        "correct": 2,
+        "explanation": "İstenen davranış LIFO'dur. Stack ekleme ve çıkarmayı tepede gerçekleştirir."
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "title": "Sıralama Algoritmaları",
+    "pages": "82–100",
+    "goal": "Dört temel sıralama algoritmasının çalışma biçimini ve maliyetini ayırt et.",
+    "modules": [
+      {
+        "n": "4.1",
+        "title": "Sıralama algoritması nedir?",
+        "pages": "82–85",
+        "everyday": "Bir ürün listesinde fiyatı düşükten yükseğe veya tarihi yeniden eskiye göre görmek sıralamadır. Ürünlerin kendisi değil düzeni değişir.",
+        "paras": [
+          "Sıralama algoritması, bir veri grubunu belirli bir karşılaştırma kuralına göre yeniden düzenler. Artan ve azalan sıralama aynı veriyi farklı yönde düzenler. Anahtar, sıralama kararının verildiği özelliktir; örneğin müşteri adı veya tarih. Aynı kayıt farklı anahtarlar kullanılarak farklı biçimde sıralanabilir.",
+          "Sıralama, insanın listeyi okumasını kolaylaştırır ve sıralı giriş gerektiren algoritmalara hazırlık sağlar. Her algoritmanın maliyeti aynı değildir. Girdi boyutu, veri dağılımı, önceden sıralanmış olma durumu, işlem sayısı ve kullanılan yardımcı bellek performansı etkiler. Aynı veri ve aynı karşılaştırma kuralı altında test yapmak anlamlıdır.",
+          "Karşılaştırma temelli algoritmalarda değerlerin birbirine göre düzeni değerlendirilir. Yer değiştirme ve kaydırma iki ayrı hareket biçimidir. Kararlı sıralama eşit anahtarlı kayıtların önceki göreli sırasını korur; yerinde (in-place) sıralama ek depolama ihtiyacını sınırlamayı hedefler. Bunlar çalışma süresinden farklı özelliklerdir."
+        ],
+        "note": "Sıralama arama değildir. Bir algoritmanın hızını giriş ve bellek ihtiyacıyla birlikte değerlendir.",
+        "question": "Aynı fiyattaki iki ürünün ilk liste sırası korunmalı. Hangi özellik aranır?",
+        "solution": "Kararlılık aranır. Eşit anahtar değerlerine sahip kayıtların önceki sırası korunur. Sıralama anahtarı fiyat olsa da aynı fiyatlı ürünlerin göreli düzenini kaybetmemek önemlidir.",
+        "code": []
+      },
+      {
+        "n": "4.2",
+        "title": "Temel sıralama algoritmaları",
+        "pages": "86–95",
+        "everyday": "Eldeki oyun kartlarını doğru yere sokmak insertion sort, her turda en küçük kartı seçmek selection sort, komşu kartları değiştirerek düzenlemek bubble sort gibi çalışır.",
+        "paras": [
+          "Bubble Sort (baloncuk), komşu elemanları karşılaştırır ve ters sıradaysa değiştirir. Artan sıralamada büyük elemanlar her geçişte sağa ilerler. Selection Sort (seçerek), henüz sıralanmamış bölümün en küçük elemanını bulur ve sıradaki doğru konuma yerleştirir. Bu algoritma genellikle her dış turda en fazla bir takas yapar; ancak minimumu bulmak için tarama yapar.",
+          "Insertion Sort (ekleme), sol tarafta büyüyen sıralı bir bölüm tutar. Yeni elemanı uygun yere yerleştirmek için büyük elemanları sağa kaydırır. Az sayıda veya neredeyse sıralı veri için iyi bir seçim olabilir. Quick Sort (hızlı sıralama) bir pivot seçer, elemanları pivot etrafında bölümler ve alt gruplara aynı yaklaşımı uygular. Pivotun seçimi ve bölümlerin dengesi performansı belirler.",
+          "Bubble, selection ve insertion sort için ortalama ve en kötü zaman O(n²) olarak ifade edilir. Erken bitirme kontrolü olan bubble ve insertion sıralı veride O(n) davranabilir; selection yine tarama yapar. Quick sort ortalama O(n log n), dengesiz bölünmelerde O(n²) olabilir. Standart quick sort çoğunlukla kararlı değildir. Algoritma adı tek başına her girdi için en iyi performansı garanti etmez."
+        ],
+        "note": "Bubble: komşu takası. Selection: minimumu seç. Insertion: sıralı bölüme yerleştir. Quick: pivot ve bölümleme.",
+        "question": "[4, 2, 3, 1] dizisinde artan selection sort ilk turu nasıl sonuçlanır?",
+        "solution": "Sıralanmamış tüm bölüm taranır. Minimum 1 bulunur ve ilk eleman 4 ile yer değiştirir. Sonuç [1, 2, 3, 4] olur. Bu özel örnek ilk turda tamamen sıralanmıştır; algoritma normalde kalan bölüm üzerinde çalışmaya devam eder.",
+        "code": []
+      }
+    ],
+    "bank": [
+      {
+        "id": "4-1",
+        "module": "4.1",
+        "kind": "Bilgi",
+        "q": "Sıralama algoritmasının çıktısı nedir?",
+        "opts": [
+          "Hedefin bulunma indeksi",
+          "Her zaman tek sayı",
+          "Belirli kurala göre düzenlenmiş veri",
+          "Sadece tekrar etmeyen değerler",
+          "Verinin silinmiş hali"
+        ],
+        "correct": 2,
+        "explanation": "Sıralama var olan elemanların düzenini değiştirir; arama ise hedefin bulunmasına odaklanır."
+      },
+      {
+        "id": "4-2",
+        "module": "4.1",
+        "kind": "Kavram",
+        "q": "Kararlı sıralama neyi korur?",
+        "opts": [
+          "Tüm elemanların ilk konumunu",
+          "Dizinin bellek adresini",
+          "Her zaman O(1) zamanı",
+          "En büyük elemanın ilk sırada olmasını",
+          "Eşit anahtarlı elemanların göreli sırasını"
+        ],
+        "correct": 4,
+        "explanation": "Kararlılık eşit anahtarlar arasındaki sıralamayı korur. Farklı anahtarlı elemanlar yer değiştirebilir."
+      },
+      {
+        "id": "4-3",
+        "module": "4.1",
+        "kind": "Senaryo",
+        "q": "Sıralama algoritmalarını adil karşılaştırmak için hangisi uygundur?",
+        "opts": [
+          "Her algoritmaya farklı miktarda veri vermek",
+          "Aynı giriş ve karşılaştırma kuralıyla test etmek",
+          "Yalnız isimlerini karşılaştırmak",
+          "Kodu çalıştırmadan kesin süre belirlemek",
+          "Dizi uzunluklarını gizlemek"
+        ],
+        "correct": 1,
+        "explanation": "Girdi dağılımı ve boyutu sonucu etkiler. Kontrollü test algoritma farkını daha iyi ortaya çıkarır."
+      },
+      {
+        "id": "4-4",
+        "module": "4.2",
+        "kind": "Bilgi",
+        "q": "Bubble Sort hangi elemanları karşılaştırıp değiştirir?",
+        "opts": [
+          "Yalnız kök ve yaprağı",
+          "Rastgele iki anahtarı",
+          "En küçük ve en büyük dışında hiçbirini",
+          "Komşu elemanları",
+          "Sadece ilk elemanı"
+        ],
+        "correct": 3,
+        "explanation": "Bubble her geçişte komşu terslikleri giderir. Artan sıralamada büyük değerler sağa taşınır."
+      },
+      {
+        "id": "4-5",
+        "module": "4.2",
+        "kind": "Uygulama",
+        "q": "[3,1,2] dizisinde soldan sağa bir bubble turu sonucu nedir?",
+        "opts": [
+          "[1,2,3]",
+          "[3,2,1]",
+          "[1,3,2]",
+          "[2,1,3]",
+          "[3,1,2]"
+        ],
+        "correct": 0,
+        "explanation": "Önce 3 ile 1 yer değiştirir: [1,3,2]. Ardından 3 ile 2 yer değiştirir: [1,2,3]."
+      },
+      {
+        "id": "4-6",
+        "module": "4.2",
+        "kind": "Bilgi",
+        "q": "Selection Sort bir turda neyi seçer?",
+        "opts": [
+          "Her zaman orta elemanı",
+          "En son giren elemanı",
+          "Sıralanmamış bölümün minimumunu",
+          "Bir grafın komşusunu",
+          "İlk iki elemanın toplamını"
+        ],
+        "correct": 2,
+        "explanation": "Artan seçim sıralamasında minimum doğru konuma taşınır. Kalan bölüm sonraki turda yeniden taranır."
+      },
+      {
+        "id": "4-7",
+        "module": "4.2",
+        "kind": "Uygulama",
+        "q": "[7,4,2,9] dizisinde artan selection sort ilk takastan sonra nedir?",
+        "opts": [
+          "[4,7,2,9]",
+          "[7,2,4,9]",
+          "[9,4,2,7]",
+          "[2,7,4,9]",
+          "[2,4,7,9]"
+        ],
+        "correct": 4,
+        "explanation": "Minimum 2, başlangıçtaki 7 ile yer değiştirir. Diğer iki elemanın konumu değişmez."
+      },
+      {
+        "id": "4-8",
+        "module": "4.2",
+        "kind": "Kavram",
+        "q": "Insertion Sort'un çalışma mantığı nedir?",
+        "opts": [
+          "Her turda pivotla üçe bölmek",
+          "Yeni elemanı önceden sıralı bölüme yerleştirmek",
+          "Anahtarı hash kovasına göndermek",
+          "Elemanları kuyruğa almak",
+          "Sadece komşuluk matrisi oluşturmak"
+        ],
+        "correct": 1,
+        "explanation": "Insertion, sıralı bir ön bölüm oluşturur ve her yeni elemanı doğru konuma kaydırmalarla yerleştirir."
+      },
+      {
+        "id": "4-9",
+        "module": "4.2",
+        "kind": "Senaryo",
+        "q": "Küçük ve neredeyse sıralanmış dizi için hangi algoritma iyi bir adaydır?",
+        "opts": [
+          "DFS",
+          "Binary Search",
+          "Hash fonksiyonu",
+          "Insertion Sort",
+          "Queue"
+        ],
+        "correct": 3,
+        "explanation": "Insertion az sayıdaki tersliği kaydırmalarla giderebilir; iyi durumda doğrusal zaman davranır. DFS ve arama algoritmaları sıralama değildir."
+      },
+      {
+        "id": "4-10",
+        "module": "4.2",
+        "kind": "Bilgi",
+        "q": "Quick Sort'ta bölümlemeyi belirleyen seçilmiş elemana ne denir?",
+        "opts": [
+          "Pivot",
+          "Head",
+          "Tail",
+          "Root",
+          "Bucket"
+        ],
+        "correct": 0,
+        "explanation": "Pivotun değerine göre alt gruplar oluşturulur. Sonrasında bu gruplar tekrar sıralanır."
+      },
+      {
+        "id": "4-11",
+        "module": "4.2",
+        "kind": "Kavram",
+        "q": "Quick Sort'un en kötü durumu ne zaman ortaya çıkabilir?",
+        "opts": [
+          "Her bölüm tamamen eşit boyutluyken",
+          "Hiç karşılaştırma yapılmadığında",
+          "Sürekli çok dengesiz bölünmelerde",
+          "Yalnız FIFO kullanıldığında",
+          "Her zaman ilk çalıştırmada"
+        ],
+        "correct": 2,
+        "explanation": "Bir tarafta n−1, diğer tarafta çok az eleman kalması tekrar eden dengesiz bölümlemeye yol açabilir; maliyet O(n²)'ye yükselir."
+      },
+      {
+        "id": "4-12",
+        "module": "4.2",
+        "kind": "Bilgi",
+        "q": "Quick Sort'un tipik ortalama zaman karmaşıklığı hangisidir?",
+        "opts": [
+          "O(1)",
+          "O(log n)",
+          "O(n!)",
+          "O(n³)",
+          "O(n log n)"
+        ],
+        "correct": 4,
+        "explanation": "Dengeli bölünmelerde yaklaşık log n seviye, her seviyede yaklaşık n iş oluşur. Kötü durum ayrıca değerlendirilmelidir."
+      },
+      {
+        "id": "4-13",
+        "module": "4.2",
+        "kind": "Bilgi",
+        "q": "Standart Selection Sort'un en iyi durum karşılaştırma büyümesi hangisidir?",
+        "opts": [
+          "O(n)",
+          "O(n²)",
+          "O(1)",
+          "O(log n)",
+          "O(√n)"
+        ],
+        "correct": 1,
+        "explanation": "Girdi zaten sıralı olsa da minimumu belirlemek için kalan bölümler taranır. Takas sayısı azalabilir ama karşılaştırma büyümesi kareseldir."
+      },
+      {
+        "id": "4-14",
+        "module": "4.2",
+        "kind": "Kavram",
+        "q": "Erken durma kontrollü Bubble Sort sıralı dizide ne yapabilir?",
+        "opts": [
+          "Her zaman O(n!) işlem yapar",
+          "Diziyi mutlaka ters çevirir",
+          "Pivot seçer",
+          "Bir turda takas olmadığını görüp bitebilir",
+          "İndeksleri hash'ler"
+        ],
+        "correct": 3,
+        "explanation": "Bir tam geçişte takas olmazsa dizi sıralıdır. Optimizasyon varsa O(n) zamanla bitirebilir."
+      },
+      {
+        "id": "4-15",
+        "module": "4.2",
+        "kind": "Kavram",
+        "q": "Hangi eşleştirme doğrudur?",
+        "opts": [
+          "Quick Sort — pivot ve bölümleme",
+          "Insertion Sort — hash kovası",
+          "Selection Sort — FIFO",
+          "Bubble Sort — DFS",
+          "Quick Sort — her zaman O(1)"
+        ],
+        "correct": 0,
+        "explanation": "Quick sort böl ve yönet yaklaşımıyla pivot etrafında bölümleme yapar. Diğer seçenekler algoritmaların rollerini karıştırır."
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "title": "Arama Algoritmaları",
+    "pages": "106–124",
+    "goal": "Ardışık, ikili ve üçlü arama arasında doğru seçim yap.",
+    "modules": [
+      {
+        "n": "5.1",
+        "title": "Sıralı/ardışık arama (Linear Search)",
+        "pages": "106–111",
+        "everyday": "Üzerinde sıra numarası olmayan anahtarlığın içindeki doğru anahtarı bulmak için anahtarları tek tek kontrol edersin.",
+        "paras": [
+          "Doğrusal arama, hedefi sırayla her elemanla karşılaştırır. Eşleşme bulununca konumu döndürebilir veya bütün elemanlar bittiyse bulunamadı sonucunu verir. Aranan veri önceden sıralanmış olmak zorunda değildir. Tek bir arama için sıralama maliyetinden kaçınmak gerektiğinde yararlıdır.",
+          "İlk eleman hedef ise en iyi zaman O(1), son elemanda veya hiç bulunmadığında en kötü O(n) olur. Hedefin konumu rastgele dağılıyorsa ortalama tarama da O(n) sınıfındadır. İteratif sürümde sayaç dışında ek bellek sabit olabilir. Özyinelemeli sürüm ise çağrı yığını nedeniyle en kötü O(n) yardımcı bellek kullanabilir.",
+          "Bir arama fonksiyonu eşleşmenin indeksini, değeri veya bulundu/bulunmadı bilgisini döndürebilir. Örneğin -1 bulunamadı için kullanılabilir; geçerli indekslerle karışmaması gerekir. Tekrarlı değerlerde ilk eşleşmede durmak ile tüm eşleşmeleri toplamak farklı problemlerdir."
+        ],
+        "note": "Doğrusal arama sıralı giriş istemez. İteratif ek bellek O(1); özyineleme çağrı yığını kullanır.",
+        "question": "[12, 4, 9, 4] içinde 4 aranıyor ve ilk eşleşme isteniyor. Kaç karşılaştırma yapılır?",
+        "solution": "İlk olarak 12, ardından 4 ile karşılaştırılır. İkinci karşılaştırmada eşleşme bulunur. Sıfır tabanlı indeks 1 döndürülür. İkinci 4'e ulaşmak gerekmez; hedef tüm eşleşmeler olsaydı tarama sürerdi.",
+        "code": []
+      },
+      {
+        "n": "5.2",
+        "title": "Aralıklı arama: ikili ve üçlü arama",
+        "pages": "112–120",
+        "everyday": "Alfabetik rehberde M harfini ararken kitabın ortasına açıp yanlış yarıyı elersin. Baştan her sayfayı okumak gerekmez.",
+        "paras": [
+          "Binary Search, sıralı bir dizide alt ve üst sınırlar arasında ortadaki elemanı hedefle karşılaştırır. Hedef ortadakinden küçükse artan sıralı dizinin sol bölümü, büyükse sağ bölümü tutulur. Her adımda arama alanının yarısı elenir. Sınırlar kesiştiğinde hedef bulunamadı denir.",
+          "Orta indeksin güvenli biçimi low + (high-low)/2 şeklindedir. Eşleşmede indeks döndürülür; diğer durumda low=mid+1 veya high=mid-1 ile aralık daraltılır. En iyi O(1), ortalama ve en kötü O(log n) olur. İteratif sürüm O(1) ek alan; özyinelemeli sürüm O(log n) çağrı alanı kullanabilir.",
+          "Ternary Search (üçlü arama) sıralı aralıkta iki bölme noktası kullanır ve üç bölgeden uygun olana devam eder. Logaritmik büyüme sınıfındadır; her turda iki noktanın kontrolü ek karşılaştırma gerektirebilir. Üçe bölmesi her zaman ikili aramadan daha hızlı olduğu anlamına gelmez. Her ikisinde de sıralama ön koşulu korunur."
+        ],
+        "note": "İkili/üçlü aramada sıralı giriş gereklidir. Üçe bölmek otomatik olarak daha hızlı değildir.",
+        "question": "[2, 5, 8, 11, 14, 17, 20] dizisinde 17 ikili aramayla nasıl bulunur?",
+        "solution": "İlk orta indeks 3, değer 11'dir. 17 büyük olduğu için 4–6 aralığına geçilir. İkinci orta indeks 5, değer 17; hedef bulundu. 2 karşılaştırma ile sıfır tabanlı indeks 5 elde edilir.",
+        "code": [
+          "int mid = low + (high - low) / 2;",
+          "if (a[mid] == target) return mid;",
+          "if (a[mid] < target) low = mid + 1;",
+          "else high = mid - 1;"
+        ]
+      }
+    ],
+    "bank": [
+      {
+        "id": "5-1",
+        "module": "5.1",
+        "kind": "Bilgi",
+        "q": "Doğrusal aramanın ön koşulu hangisidir?",
+        "opts": [
+          "Dizinin sıralı olması gerekmez",
+          "Mutlaka artan sıra",
+          "Mutlaka ikili ağaç",
+          "En az üç eleman",
+          "Bütün değerler farklı"
+        ],
+        "correct": 0,
+        "explanation": "Elemanlar tek tek hedefle karşılaştırıldığı için sıralı giriş gerekmez. Tekrarlar da mümkündür."
+      },
+      {
+        "id": "5-2",
+        "module": "5.1",
+        "kind": "Uygulama",
+        "q": "[6,9,4,7] dizisinde 4 için ilk eşleşme indeksi nedir?",
+        "opts": [
+          "3",
+          "4",
+          "2",
+          "1",
+          "0"
+        ],
+        "correct": 2,
+        "explanation": "6 ve 9 eşleşmez; üçüncü eleman 4'tür. Sıfır tabanlı indeks 2 döndürülür."
+      },
+      {
+        "id": "5-3",
+        "module": "5.1",
+        "kind": "Bilgi",
+        "q": "Doğrusal aramanın en iyi zaman büyümesi nedir?",
+        "opts": [
+          "O(n)",
+          "O(n²)",
+          "O(log n)",
+          "O(n log n)",
+          "O(1)"
+        ],
+        "correct": 4,
+        "explanation": "Hedef ilk elemandaysa tek karşılaştırma yeterlidir. Girdinin boyutundan bağımsızdır."
+      },
+      {
+        "id": "5-4",
+        "module": "5.1",
+        "kind": "Senaryo",
+        "q": "Hedef listede yoksa doğrusal arama ne yapar?",
+        "opts": [
+          "İlk elemanda durur",
+          "Tüm elemanları kontrol edip bulunamadı sonucunu verir",
+          "Diziyi sıralar",
+          "Mutlaka sonsuz döngüye girer",
+          "Ortadaki elemanı döndürür"
+        ],
+        "correct": 1,
+        "explanation": "Yokluk kararı için tüm elemanların kontrol edilmesi gerekir. En kötü büyüme O(n)'dir."
+      },
+      {
+        "id": "5-5",
+        "module": "5.1",
+        "kind": "Kavram",
+        "q": "İteratif doğrusal aramada yalnızca bir sayaç kullanılıyorsa ek bellek büyümesi nedir?",
+        "opts": [
+          "O(n)",
+          "O(n²)",
+          "O(n!)",
+          "O(1)",
+          "O(log n)"
+        ],
+        "correct": 3,
+        "explanation": "Sayaç ve birkaç değişken giriş boyutuna göre artmaz. Giriş dizisinin kendi belleği bu yardımcı alan hesabına dahil değildir."
+      },
+      {
+        "id": "5-6",
+        "module": "5.1",
+        "kind": "Kavram",
+        "q": "Özyinelemeli doğrusal arama neden ek bellek kullanabilir?",
+        "opts": [
+          "Her çağrı yığında bir çerçeve oluşturabilir",
+          "Her elemanı zorunlu olarak iki dizide tutar",
+          "Her zaman graf oluşturur",
+          "C# belleği kullanamaz",
+          "Hash çakışması oluşur"
+        ],
+        "correct": 0,
+        "explanation": "Çağrı yığını arama ilerledikçe büyüyebilir. Bu nedenle iteratif ve özyinelemeli sürümlerin yardımcı bellek maliyeti aynı olmayabilir."
+      },
+      {
+        "id": "5-7",
+        "module": "5.1",
+        "kind": "Senaryo",
+        "q": "Sırasız küçük listede yalnız bir kez arama yapılacak. Uygun seçenek hangisidir?",
+        "opts": [
+          "Sıralamadan Binary Search",
+          "DFS zorunlu",
+          "Doğrusal arama",
+          "Pivotlu sıralama zorunlu",
+          "Hiçbir arama mümkün değil"
+        ],
+        "correct": 2,
+        "explanation": "Önce sıralama maliyeti ödemeden doğrudan tarama yapılabilir. Tek aramada bu çoğu küçük giriş için makul bir tercihtir."
+      },
+      {
+        "id": "5-8",
+        "module": "5.2",
+        "kind": "Bilgi",
+        "q": "Binary Search için temel ön koşul nedir?",
+        "opts": [
+          "Tüm elemanların eşit olması",
+          "Kuyrukta bulunması",
+          "Dizinin çift uzunluklu olması",
+          "Verinin metin olması",
+          "Arama sırasına uygun düzenlenmiş dizi"
+        ],
+        "correct": 4,
+        "explanation": "Sıralama, karşılaştırmadan sonra hangi yarının elenebileceğini belirler. Sırasız dizide bu çıkarım geçersizdir."
+      },
+      {
+        "id": "5-9",
+        "module": "5.2",
+        "kind": "Uygulama",
+        "q": "Artan dizide hedef orta değerden küçük. Hangi aralıkta devam edilir?",
+        "opts": [
+          "Sağ yarıda",
+          "Sol yarıda",
+          "Tüm dizide",
+          "Sadece ortada",
+          "Rastgele yarıda"
+        ],
+        "correct": 1,
+        "explanation": "Sağdaki tüm değerler orta değerden büyük veya eşittir; küçük hedef orada bulunamaz."
+      },
+      {
+        "id": "5-10",
+        "module": "5.2",
+        "kind": "Bilgi",
+        "q": "Binary Search ortalama ve en kötü zaman büyümesi nedir?",
+        "opts": [
+          "O(n²)",
+          "O(n!)",
+          "O(n³)",
+          "O(log n)",
+          "O(2ⁿ)"
+        ],
+        "correct": 3,
+        "explanation": "Arama alanı her adımda yaklaşık yarıya düşer. Bu logaritmik sayıda adım gerektirir."
+      },
+      {
+        "id": "5-11",
+        "module": "5.2",
+        "kind": "Uygulama",
+        "q": "[1,3,5,7,9] dizisinde 9 için ilk orta değer ve sonraki aralık nedir?",
+        "opts": [
+          "5; sağ yarı",
+          "7; sol yarı",
+          "3; sol yarı",
+          "1; tüm dizi",
+          "9; sol yarı"
+        ],
+        "correct": 0,
+        "explanation": "0–4 sınırları için orta indeks 2 ve değer 5'tir. 9 daha büyük, dolayısıyla indeks 3–4 arasında aranır."
+      },
+      {
+        "id": "5-12",
+        "module": "5.2",
+        "kind": "Kavram",
+        "q": "low > high olduğunda ikili arama neyi ifade eder?",
+        "opts": [
+          "Hedef kesin ortadadır",
+          "Dizi mutlaka terstir",
+          "Aranacak geçerli aralık kalmamıştır",
+          "Hedef bir sonraki indekstedir",
+          "Pivot değiştirilmelidir"
+        ],
+        "correct": 2,
+        "explanation": "Sınırlar kesiştiğinde hiçbir aday konum kalmamıştır. Algoritma bulunamadı sonucuyla biter."
+      },
+      {
+        "id": "5-13",
+        "module": "5.2",
+        "kind": "Bilgi",
+        "q": "Üçlü aramada kaç bölme noktası kullanılır?",
+        "opts": [
+          "1",
+          "3",
+          "4",
+          "0",
+          "2"
+        ],
+        "correct": 4,
+        "explanation": "İki iç nokta aralığı üç bölgeye ayırır. Hedef karşılaştırmaları uygun bölümü seçer."
+      },
+      {
+        "id": "5-14",
+        "module": "5.2",
+        "kind": "Kavram",
+        "q": "Üçlü aramanın ikili aramadan her durumda hızlı olmamasının nedeni nedir?",
+        "opts": [
+          "Sıralı dizide çalışamaması",
+          "Her turda ek karşılaştırma gerekebilmesi",
+          "Her zaman tüm elemanları taraması",
+          "Yalnızca string araması",
+          "Hiç aralık daraltmaması"
+        ],
+        "correct": 1,
+        "explanation": "Üçlü arama daha az tur yapabilir ancak iki bölme noktasıyla daha çok karşılaştırma yapabilir. Tur sayısı tek performans ölçütü değildir."
+      },
+      {
+        "id": "5-15",
+        "module": "5.2",
+        "kind": "Kavram",
+        "q": "İteratif Binary Search ile özyinelemeli sürüm arasındaki tipik bellek farkı nedir?",
+        "opts": [
+          "İteratif sürüm zorunlu olarak n² bellek kullanır",
+          "Özyineleme bellek kullanamaz",
+          "İkisi her zaman aynı saniyede biter",
+          "Özyinelemeli sürüm çağrı yığını kullanabilir",
+          "Özyineleme sıralama ön koşulunu kaldırır"
+        ],
+        "correct": 3,
+        "explanation": "İteratif sürüm birkaç sınır değişkeniyle çalışır. Özyinelemeli sürüm logaritmik derinlikte çağrılar oluşturabilir."
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "title": "Bağlantılı Listeler",
+    "pages": "126–149",
+    "goal": "Düğümler, referanslar ve tek, çift, dairesel bağlantı yapısını kavra.",
+    "modules": [
+      {
+        "n": "6.1",
+        "title": "Bağlantılı listeler",
+        "pages": "126–132",
+        "everyday": "Bir hazine aramasında her not bir sonraki notun yerini gösterir. Başlangıç notu bilinmeden sıradaki notları takip edemezsin.",
+        "paras": [
+          "Bağlantılı liste, veriyi ve bağlantıyı içeren düğümlerden oluşur. Tek yönlü listenin her düğümünde veri ile sonraki düğüme referans vardır. Başlık (head) ilk düğümü gösterir; son düğümün bağlantısı null olur. Düğümler bellekte yan yana bulunmak zorunda değildir. Dizi gibi indeks hesaplayarak anında erişmek yerine bağlantılar izlenir.",
+          "C# dilinde bir Dugum sınıfı, veri ve Link alanıyla tasarlanabilir. BagliListe sınıfı başlığı ve ekleme, silme, arama, gezinme metotlarını yönetir. Liste başına yeni eleman eklemek için yeni düğümün Link alanı eski başlığı göstermeli, sonra başlık yeni düğüm olmalıdır. Ortaya eklemede bağlantılar koparılmadan güncellenmelidir.",
+          "Başlıkta ekleme ve silme uygun referans varsa O(1) yapılabilir. Belirli bir değeri aramak veya indeksteki düğümü bulmak genellikle O(n) gerektirir. Kuyruk referansı tutulan listede sona ekleme O(1) olabilir. Düğümler bağlantı referansları için ek bellek harcar. Hangi yapı daha uygun sorusu erişim ve değişiklik ihtiyacına bağlıdır."
+        ],
+        "note": "Head ilk düğümdür; tek yönlü listenin son Link alanı null. Konumu bulma ve bağlantı değiştirme ayrı maliyetlerdir.",
+        "question": "A → C listesine B'yi araya eklemek istiyorsun. Referansları hangi sırayla kurarsın?",
+        "solution": "B.Link önce C'yi gösterecek şekilde ayarlanır, ardından A.Link B'ye bağlanır. Sonuç A → B → C olur. Önce eski bağlantıyı kaybetmek C ve devamına erişimi bozabilir.",
+        "code": [
+          "var b = new Dugum(\"B\");",
+          "b.Link = a.Link;",
+          "a.Link = b;"
+        ]
+      },
+      {
+        "n": "6.2",
+        "title": "Bağlantılı listelerde farklı tasarımlar",
+        "pages": "133–142",
+        "everyday": "Müzik listesinin ileri ve geri düğmeleri çift bağlantıya, son şarkıdan ilk şarkıya dönüş ise dairesel bağlantıya benzer.",
+        "paras": [
+          "Tek yönlü listede düğüm yalnızca sonraki düğümü bilir; geriye erişmek için baştan tarama gerekebilir. Çift bağlantılı listede Prev ve Next alanları vardır. Böylece bilinen düğümden önceki ve sonraki düğüme ulaşılır; ek referans nedeniyle bellek kullanımı artar. Ekleme ve silmede her iki yöndeki bağlantının tutarlı tutulması gerekir.",
+          "Dairesel bağlantılı listede son düğümün sonraki referansı başlığı ya da ilk düğümü gösterir. Bu yapı tekrar tekrar dolaşmaya elverişlidir. Normal tek yönlü listeden farklı olarak dolaşmayı bitirmek için null beklemek yeterli değildir; başa dönüldüğü veya belirlenen sayıda düğüm işlendiği kontrol edilir.",
+          "İteratör, koleksiyon içinde mevcut konumu saklayarak gezinme ve uygun durumlarda ekleme/silme işlemlerini kolaylaştırır. Kitaptaki örnek tasarımda SonrakiBaglanti, MevcutDugumuGetir, OnuneEkle, ArkasinaEkle, Kaldir ve Reset benzeri metotlar bu rolü üstlenir. Birden fazla iteratör farklı konumları izleyebilir. Koleksiyon değişirken iteratörün geçerliliği tasarıma göre korunmalı veya denetlenmelidir."
+        ],
+        "note": "Çift bağlantıda iki yön; daireselde son düğüm başa döner; iteratör mevcut konumu izler.",
+        "question": "Dairesel A → B → C → A listesinde tüm düğümleri bir kez göstermek için ne zaman durmalısın?",
+        "solution": "Başlangıç referansı kaydedilir. İlk düğüm dahil her düğüm işlenir; sonraki referans tekrar başlangıcı gösterdiğinde durulur. Null beklenirse dairesel yapı sürekli dönmeye neden olabilir.",
+        "code": []
+      }
+    ],
+    "bank": [
+      {
+        "id": "6-1",
+        "module": "6.1",
+        "kind": "Bilgi",
+        "q": "Tek yönlü bağlı liste düğümü tipik olarak neleri içerir?",
+        "opts": [
+          "Sadece bir indeks",
+          "Tüm listenin kopyası",
+          "Sadece iki çocuk",
+          "Veri ve sonraki düğüme referans",
+          "Hash kovası"
+        ],
+        "correct": 3,
+        "explanation": "Düğüm kendi verisi ve sonraki düğüme bağlantısıyla zincire katılır. Başlık üzerinden gezinilebilir."
+      },
+      {
+        "id": "6-2",
+        "module": "6.1",
+        "kind": "Bilgi",
+        "q": "Head (başlık) neyi gösterir?",
+        "opts": [
+          "Listenin ilk düğümünü",
+          "Her zaman son düğümü",
+          "Listenin orta indeksini",
+          "En küçük değeri",
+          "Yalnız belleğin boyutunu"
+        ],
+        "correct": 0,
+        "explanation": "Başlık listenin başlangıç referansıdır. Boş listeyi null başlık temsil edebilir."
+      },
+      {
+        "id": "6-3",
+        "module": "6.1",
+        "kind": "Bilgi",
+        "q": "Normal tek yönlü listenin son düğümünün Link değeri nedir?",
+        "opts": [
+          "Başlık",
+          "İlk düğümden önceki adres",
+          "null",
+          "Her zaman 1",
+          "Veri alanının kopyası"
+        ],
+        "correct": 2,
+        "explanation": "Son bağlantının null olması zincirin sonunu belirler. Dairesel listede bunun yerine başa bağlantı bulunur."
+      },
+      {
+        "id": "6-4",
+        "module": "6.1",
+        "kind": "Kavram",
+        "q": "Bağlantılı listenin diziden temel farkı hangisidir?",
+        "opts": [
+          "Her zaman O(1) indeks erişimi vardır",
+          "Sadece int saklayabilir",
+          "Uzunluğu hiç değişmez",
+          "Bağlantılar bellekte zorunlu olarak bitişiktir",
+          "Düğümlere referans takip ederek ulaşılır"
+        ],
+        "correct": 4,
+        "explanation": "Dizi indeksi doğrudan konum hesaplamasına elverişlidir. Bağlı liste ardışık referansları izler; düğümler bitişik olmak zorunda değildir."
+      },
+      {
+        "id": "6-5",
+        "module": "6.1",
+        "kind": "Uygulama",
+        "q": "Yeni düğümü listenin başına eklemek için doğru adım hangisidir?",
+        "opts": [
+          "Head=null, sonra tüm listeyi sil",
+          "Yeni.Link=Head, sonra Head=Yeni",
+          "Yeni.Link=null, eski başlığı unut",
+          "Eski başlığı rastgele değiştir",
+          "Her elemanı sırala"
+        ],
+        "correct": 1,
+        "explanation": "Yeni düğüm eski zincirin referansını saklamalıdır. Başlık en son güncellenince liste korunur."
+      },
+      {
+        "id": "6-6",
+        "module": "6.1",
+        "kind": "Kavram",
+        "q": "Tek yönlü listede belirli bir değeri bulmanın en kötü maliyeti nedir?",
+        "opts": [
+          "O(1)",
+          "O(log n) garantili",
+          "O(n!)",
+          "O(n)",
+          "O(n²) zorunlu"
+        ],
+        "correct": 3,
+        "explanation": "Hedef son düğümde veya yoksa tüm zincir izlenir. Doğrudan indeks erişimi yoktur."
+      },
+      {
+        "id": "6-7",
+        "module": "6.1",
+        "kind": "Senaryo",
+        "q": "Sona ekleme işlemini her seferinde tüm listeyi taramadan yapmak için ne tutulabilir?",
+        "opts": [
+          "Son düğüm (tail) referansı",
+          "Sadece düğüm sayısının karesi",
+          "Graf çapı",
+          "Pivot değeri",
+          "Sadece ilk verinin tipi"
+        ],
+        "correct": 0,
+        "explanation": "Tail biliniyorsa yeni düğüm doğrudan sona bağlanır. Tail ekleme ve silmede tutarlı güncellenmelidir."
+      },
+      {
+        "id": "6-8",
+        "module": "6.1",
+        "kind": "Kavram",
+        "q": "Bilinen önceki düğümden sonraki düğümü silmenin bağlantı maliyeti nedir?",
+        "opts": [
+          "O(n!)",
+          "O(n²)",
+          "O(1)",
+          "O(log n)",
+          "O(n) zorunlu"
+        ],
+        "correct": 2,
+        "explanation": "Önceki düğümün Link'i silinecek düğümün Link'ine atanır. Ancak önceki düğümü bulmak gerekiyorsa arama maliyeti eklenir."
+      },
+      {
+        "id": "6-9",
+        "module": "6.2",
+        "kind": "Bilgi",
+        "q": "Çift bağlantılı listede hangi alanlar vardır?",
+        "opts": [
+          "Yalnızca Next",
+          "Yalnızca iki çocuk",
+          "Pivot ve minimum",
+          "Sadece hash değeri",
+          "Önceki ve sonraki düğüm referansları"
+        ],
+        "correct": 4,
+        "explanation": "Prev ve Next iki yönde gezinmeyi sağlar. Ek referans bellek maliyetini artırır."
+      },
+      {
+        "id": "6-10",
+        "module": "6.2",
+        "kind": "Senaryo",
+        "q": "Mevcut şarkıdan hem önceki hem sonraki şarkıya kolay gitmek için hangisi uygundur?",
+        "opts": [
+          "Tek yönlü liste",
+          "Çift bağlantılı liste",
+          "HashSet",
+          "Sabit bool",
+          "Yalnızca Stack"
+        ],
+        "correct": 1,
+        "explanation": "Çift bağlantılı liste mevcut düğümden iki yönde geçiş sağlar. Tek yönlü yapıda önceki düğüm doğrudan bilinmeyebilir."
+      },
+      {
+        "id": "6-11",
+        "module": "6.2",
+        "kind": "Bilgi",
+        "q": "Dairesel listede son düğümün sonraki bağlantısı nereye gider?",
+        "opts": [
+          "Her zaman null",
+          "Rastgele düğüme",
+          "Kendisinden önceki düğüme zorunlu",
+          "İlk düğüme",
+          "Dizinin orta indeksine"
+        ],
+        "correct": 3,
+        "explanation": "Dairesel yapıda son bağlantı başa dönerek bir halka oluşturur. Bu sayede tekrar dolaşılabilir."
+      },
+      {
+        "id": "6-12",
+        "module": "6.2",
+        "kind": "Kavram",
+        "q": "Dairesel listede yalnızca null kontrolüyle döngüyü bitirmek neden sorunlu olabilir?",
+        "opts": [
+          "Son bağlantı başa döndüğü için sonsuz dolaşma olabilir",
+          "Her düğüm null olduğu için",
+          "Veri türü otomatik değiştiği için",
+          "Dizi boyutu artmadığı için",
+          "İndeksler negatif olduğu için"
+        ],
+        "correct": 0,
+        "explanation": "Dairesel yapı doğal bir null sonlandırıcı içermeyebilir. Başlangıca dönme veya sayaç kontrolü gerekir."
+      },
+      {
+        "id": "6-13",
+        "module": "6.2",
+        "kind": "Bilgi",
+        "q": "İteratörün temel amacı nedir?",
+        "opts": [
+          "Tüm elemanları sayıya çevirmek",
+          "Her zaman listeyi sıralamak",
+          "Koleksiyonda gezinme konumunu yönetmek",
+          "Başlığı yok etmek",
+          "Veri türünü C# yerine Python yapmak"
+        ],
+        "correct": 2,
+        "explanation": "İteratör mevcut konumu izleyip bir sonraki düğüme geçişi sağlar. Uygulamaya göre değişiklik işlemleri de sunabilir."
+      },
+      {
+        "id": "6-14",
+        "module": "6.2",
+        "kind": "Senaryo",
+        "q": "İki farklı düğüm konumu aynı anda takip edilecek. Hangi tasarım uygundur?",
+        "opts": [
+          "Tek global konumu sürekli sıfırlamak",
+          "Listeyi silmek",
+          "HashSet kullanmak zorunlu",
+          "Her düğümü kök yapmak",
+          "Bağımsız iki iteratör"
+        ],
+        "correct": 4,
+        "explanation": "Bağımsız iteratörler kendi konumlarını tutar. Koleksiyon değişirse iteratör geçerliliği ayrıca ele alınmalıdır."
+      },
+      {
+        "id": "6-15",
+        "module": "6.2",
+        "kind": "Kavram",
+        "q": "Çift bağlantılı listede düğüm silerken neden iki yöndeki bağlantılar güncellenmelidir?",
+        "opts": [
+          "Düğüm sayısını ikiye katlamak için",
+          "Her iki komşunun referans tutarlılığını korumak için",
+          "Tüm verileri sıralamak için",
+          "Yalnızca anahtarı değiştirmek için",
+          "Her zaman yeni graf oluşturmak için"
+        ],
+        "correct": 1,
+        "explanation": "Bir taraf eski düğümü göstermeye devam ederse ileri veya geri gezinme bozulabilir. Bağlantıların karşılıklı tutarlı olması gerekir."
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "title": "İkili Ağaçlar ve İkili Arama Ağaçları",
+    "pages": "156–186",
+    "goal": "Hiyerarşileri, ağaç türlerini ve BST işlemlerini yorumla.",
+    "modules": [
+      {
+        "n": "7.1",
+        "title": "Ağaç yapıları",
+        "pages": "156–160",
+        "everyday": "Bir klasörün altında alt klasörler, onların altında dosyalar bulunur. Bu hiyerarşi kök, ebeveyn ve çocuk kavramlarını anlaşılır kılar.",
+        "paras": [
+          "Ağaç, düğümler ve aralarındaki kenarlardan oluşan hiyerarşik, doğrusal olmayan veri yapısıdır. Kök en üst düğüm, ebeveyn alt düğümlere sahip düğüm, çocuk doğrudan alt düğüm, yaprak ise çocuğu olmayan düğümdür. Aynı ebeveyne sahip düğümler kardeştir. Alt ağaç, bir düğüm ve onun altındaki düğümlerden oluşur.",
+          "Düğümün derinliği kökten ona kadar olan kenar sayısıdır; yüksekliği ise kendisinden en uzak yaprağa kadar olan kenar sayısıdır. Ağacın yüksekliği kökün yüksekliğidir. Kökün derinliği 0, tek yaprağın yüksekliği 0 kabul edilebilir. Düğüm sayısı, çocuk sayısı ve seviye farklı kavramlardır.",
+          "Genel ağaçta çocuk sayısı ikiden fazla olabilir. İkili ağaçta en fazla iki çocuk vardır. BST arama için değer sırasını korur. AVL ve kırmızı-siyah ağaçlar dengeli arama ağaçlarıdır; Splay son erişilen düğümleri köke yaklaştırır. B-Tree çok dallı yapısıyla disk/veritabanı erişiminde kullanılır. Treap anahtar sırası ve önceliği birlikte kullanır."
+        ],
+        "note": "Derinlik köke, yükseklik en uzak yaprağa göre ölçülür. Yaprak düğümün çocuğu yoktur.",
+        "question": "Kök A'nın altında B, B'nin altında C, C'nin altında D var. B'nin derinliği ve yüksekliği nedir?",
+        "solution": "Kökten B'ye tek kenar vardır, derinlik 1. B'den en uzak yaprak D'ye B→C→D iki kenardır, yükseklik 2. Aynı düğüm için iki ölçü birbirinden farklı olabilir.",
+        "code": []
+      },
+      {
+        "n": "7.2",
+        "title": "İkili ağaçlar",
+        "pages": "161–165",
+        "everyday": "Her düğümün en fazla iki dal oluşturduğu bir karar ağacında dal sayısı sınırlıdır; ama ağacın simetrik veya dolu olması şart değildir.",
+        "paras": [
+          "İkili ağaç, her düğümün en fazla iki çocuğa sahip olduğu ağaçtır. Sol ve sağ çocuk ayrımı vardır. Tam (full) ikili ağaçta her düğüm ya iki çocuğa sahiptir ya da yapraktır. Mükemmel (perfect) ağaçta tüm iç düğümlerin iki çocuğu vardır ve bütün yapraklar aynı seviyededir.",
+          "Eksiksiz (complete) ikili ağaçta son seviye hariç bütün seviyeler doludur; son seviyedeki düğümler soldan sağa boşluk bırakmadan yerleşir. Mükemmel ağaç tam ve eksiksizdir; her eksiksiz ağaç mükemmel değildir. Bir ağacın birden fazla tür özelliğini taşıması mümkündür.",
+          "Dejenere ağaçta iç düğümler tek çocuklu zincire dönüşür. Çarpık (skewed) ağaç bu zincirin aynı yönde ilerlediği özel örnektir. Dengeli ağaçta alt ağaçların yükseklikleri kontrol altında tutulur; belirli denge koşulu ağaç türüne bağlıdır. İkili ağaç, kendiliğinden ikili arama ağacı değildir: değer sıralaması ayrı bir kuraldır."
+        ],
+        "note": "Full: 0 veya 2 çocuk. Perfect: tüm seviyeler dolu. Complete: son seviye soldan doluyor.",
+        "question": "Kökün iki çocuğu var; sol çocuk iki yaprağa, sağ çocuk hiç çocuğa sahip değil. Ağaç hangi türlerdendir?",
+        "solution": "Her düğüm 0 veya 2 çocuklu olduğundan tamdır. Son seviyedeki iki düğüm soldan yerleştiği için eksiksizdir. Yaprakların seviyeleri aynı olmadığından mükemmel değildir.",
+        "code": []
+      },
+      {
+        "n": "7.3",
+        "title": "İkili arama ağaçları (BST)",
+        "pages": "166–181",
+        "everyday": "Dosya dolabında her ayıracın soluna küçük, sağına büyük numaralı kayıtları koyduğunu düşün. Ararken gereksiz tarafı elemek mümkün olur.",
+        "paras": [
+          "BST'de her düğümün sol alt ağacındaki değerler düğümden küçük, sağ alt ağacındaki değerler büyüktür. Eşit değerlerin nasıl işlendiği tasarımda belirlenir. Arama kökten başlayarak karşılaştırmayla uygun tarafa ilerler. Ekleme uygun boş çocuk bağlantısını bulduğunda gerçekleştirilir. Minimum değer en solda, maksimum en sağda yer alır.",
+          "Önce kök (preorder) sırası kök-sol-sağ; ortada kök (inorder) sol-kök-sağ; sonra kök (postorder) sol-sağ-köktür. Geçerli BST'de inorder artan değerleri verir. Gezinme tüm düğümleri ziyaret ederse O(n) zaman gerektirir. Arama ve ekleme O(h) olur; dengeli ağaçta O(log n), zincire dönüşen ağaçta O(n) olabilir.",
+          "Silmede yaprak düğüm doğrudan kaldırılabilir. Tek çocuklu düğümün yerine çocuğu bağlanır. İki çocuklu düğüm silinirken sağ alt ağacın en küçük değeri (ardıl) veya sol alt ağacın en büyük değeri (öncül) kullanılarak BST kuralı korunur; seçilen değer eski yerinden de kaldırılır. Sadece kökler arasındaki yerel karşılaştırma değil, tüm alt ağaç sırası korunmalıdır."
+        ],
+        "note": "Inorder BST'de sıralı çıktı verir. İşlem maliyeti ağacın yüksekliğine bağlıdır.",
+        "question": "Kök 8, sol çocuk 3, sağ çocuk 12, 12'nin sol çocuğu 10. Inorder sonucu nedir ve kök silinirse ardıl hangisidir?",
+        "solution": "Sol alt ağaç 3, kök 8, sağ alt ağaç kendi sol-kök sırasıyla 10 ve 12 verir. Inorder: 3, 8, 10, 12. 8'in ardılı sağ alt ağacın minimumu 10'dur. Kök 10 ile değiştirilip eski 10 kaldırılır; sıralama kuralı korunur.",
+        "code": []
+      }
+    ],
+    "bank": [
+      {
+        "id": "7-1",
+        "module": "7.1",
+        "kind": "Bilgi",
+        "q": "Ağaçta çocuğu olmayan düğüm nasıl adlandırılır?",
+        "opts": [
+          "Kök zorunlu",
+          "Yaprak",
+          "Kova",
+          "Pivot",
+          "Kuyruk"
+        ],
+        "correct": 1,
+        "explanation": "Yaprak düğümün alt çocuğu yoktur. Tek düğümlü ağaçta kök aynı zamanda yaprak olabilir."
+      },
+      {
+        "id": "7-2",
+        "module": "7.1",
+        "kind": "Bilgi",
+        "q": "Bir düğümün derinliği hangi uzaklıktır?",
+        "opts": [
+          "Düğümden en uzak yaprağa kenar sayısı",
+          "Toplam ağaç düğümü",
+          "Kardeş sayısı",
+          "Kökten düğüme kenar sayısı",
+          "Kenar ağırlıkları toplamı"
+        ],
+        "correct": 3,
+        "explanation": "Derinlik kökten aşağıya ölçülür. Yükseklik ise düğümün altındaki en uzun yolu ifade eder."
+      },
+      {
+        "id": "7-3",
+        "module": "7.1",
+        "kind": "Kavram",
+        "q": "Ağaçlar neden doğrusal olmayan yapılardır?",
+        "opts": [
+          "Dallar ve farklı hiyerarşik seviyeler içerir",
+          "Hiçbir bağlantı içermez",
+          "Veri türü yoktur",
+          "Sadece bir sırada tutulur",
+          "Sabit zamanda çalışır"
+        ],
+        "correct": 0,
+        "explanation": "Bir düğüm birden fazla alt düğüme bağlanabilir. Tek doğrusal sıra yerine hiyerarşi oluşur."
+      },
+      {
+        "id": "7-4",
+        "module": "7.1",
+        "kind": "Bilgi",
+        "q": "Hangisi kendini dengeleme amacıyla kullanılan arama ağacı türüdür?",
+        "opts": [
+          "ArrayList",
+          "Queue",
+          "AVL ağacı",
+          "HashSet",
+          "Doğrusal arama"
+        ],
+        "correct": 2,
+        "explanation": "AVL ağacı alt ağaç yüksekliklerini dengeleyen kurallar uygular. Amaç arama yüksekliğini sınırlamaktır."
+      },
+      {
+        "id": "7-5",
+        "module": "7.2",
+        "kind": "Bilgi",
+        "q": "İkili ağaçta bir düğüm en fazla kaç çocuğa sahiptir?",
+        "opts": [
+          "1",
+          "3",
+          "4",
+          "Sınırsız",
+          "2"
+        ],
+        "correct": 4,
+        "explanation": "İkili ağaç sol ve sağ çocukla sınırlıdır. Her düğümün iki çocuğa sahip olması şart değildir."
+      },
+      {
+        "id": "7-6",
+        "module": "7.2",
+        "kind": "Kavram",
+        "q": "Tam (full) ikili ağacın özelliği hangisidir?",
+        "opts": [
+          "Tüm yapraklar mutlaka farklı seviyelerdedir",
+          "Her düğümün 0 veya 2 çocuğu vardır",
+          "Her düğümün tam 1 çocuğu vardır",
+          "Sadece sol düğümler doludur",
+          "Düğüm değerleri zorunlu sıralıdır"
+        ],
+        "correct": 1,
+        "explanation": "Tam olma çocuk sayısıyla ilgilidir. Mükemmel ağaç için yaprak seviyelerinin de aynı olması gerekir."
+      },
+      {
+        "id": "7-7",
+        "module": "7.2",
+        "kind": "Kavram",
+        "q": "Eksiksiz (complete) ikili ağaçta son seviye nasıl doldurulur?",
+        "opts": [
+          "Sağdan sola zorunlu",
+          "Rastgele",
+          "Sadece kökte",
+          "Soldan sağa boşluk bırakmadan",
+          "Her zaman tamamen dolu"
+        ],
+        "correct": 3,
+        "explanation": "Son seviye eksik olabilir ancak yerleşim soldan sağa yapılır. Önceki seviyeler tamamen doludur."
+      },
+      {
+        "id": "7-8",
+        "module": "7.2",
+        "kind": "Bilgi",
+        "q": "Mükemmel (perfect) ikili ağacın özelliği nedir?",
+        "opts": [
+          "İç düğümler iki çocuklu, yapraklar aynı seviyede",
+          "Her düğüm tek çocuklu",
+          "Sadece bir dal içerir",
+          "Anahtarlar hash ile tutulur",
+          "En son seviye sağdan başlar"
+        ],
+        "correct": 0,
+        "explanation": "Mükemmel ağaç tüm seviyeleri doldurur. Bu nedenle tam ve eksiksiz olma özelliklerini de sağlar."
+      },
+      {
+        "id": "7-9",
+        "module": "7.2",
+        "kind": "Senaryo",
+        "q": "BST'ye artan sırada değer eklenip dengeleme yapılmıyor. Ne oluşabilir?",
+        "opts": [
+          "Mükemmel ağaç garantisi",
+          "Hash tablosu",
+          "Sağa çarpık zincir",
+          "FIFO kuyruk",
+          "Yönsüz graf zorunlu"
+        ],
+        "correct": 2,
+        "explanation": "Her yeni değer önceki değerlerden büyükse sağa eklenir. Yükseklik n ile birlikte büyüyebilir."
+      },
+      {
+        "id": "7-10",
+        "module": "7.3",
+        "kind": "Bilgi",
+        "q": "Tekrarsız BST'de kökün sol alt ağacındaki değerler nasıldır?",
+        "opts": [
+          "Kökten büyüktür",
+          "Her zaman köke eşittir",
+          "Rastgele",
+          "Yalnız negatif",
+          "Kökten küçüktür"
+        ],
+        "correct": 4,
+        "explanation": "BST'nin sıralama kuralı bütün sol ve sağ alt ağaçlara uygulanır; sadece doğrudan çocuklarla sınırlı değildir."
+      },
+      {
+        "id": "7-11",
+        "module": "7.3",
+        "kind": "Bilgi",
+        "q": "Inorder gezinme sırası hangisidir?",
+        "opts": [
+          "Kök-sol-sağ",
+          "Sol-kök-sağ",
+          "Sol-sağ-kök",
+          "Sağ-kök-sol zorunlu",
+          "Kök-sağ-sol"
+        ],
+        "correct": 1,
+        "explanation": "Inorder önce sol alt ağacı, sonra kökü ve sağ alt ağacı işler. BST'de artan sıralı çıktı verir."
+      },
+      {
+        "id": "7-12",
+        "module": "7.3",
+        "kind": "Uygulama",
+        "q": "Kök 5, sol 2, sağ 8. Preorder sırası nedir?",
+        "opts": [
+          "2,5,8",
+          "2,8,5",
+          "8,5,2",
+          "5,2,8",
+          "5,8,2"
+        ],
+        "correct": 3,
+        "explanation": "Preorder kökü önce işler; ardından sol, sonra sağ alt ağaç gelir."
+      },
+      {
+        "id": "7-13",
+        "module": "7.3",
+        "kind": "Uygulama",
+        "q": "Kök 5, sol 2, sağ 8. Postorder sırası nedir?",
+        "opts": [
+          "2,8,5",
+          "5,2,8",
+          "2,5,8",
+          "8,2,5",
+          "5,8,2"
+        ],
+        "correct": 0,
+        "explanation": "Postorder sol ve sağ alt ağaçları bitirdikten sonra kökü işler. Silme veya alttan yukarı hesaplama gibi uygulamalarda işe yarar."
+      },
+      {
+        "id": "7-14",
+        "module": "7.3",
+        "kind": "Kavram",
+        "q": "BST arama maliyeti hangi özelliğe bağlıdır?",
+        "opts": [
+          "Yalnız değerlerin toplamına",
+          "Sadece kökün metin uzunluğuna",
+          "Ağacın yüksekliğine",
+          "Dizinin Capacity değerine",
+          "Her zaman sabit 1 adıma"
+        ],
+        "correct": 2,
+        "explanation": "Karşılaştırmalar kökten uygun dala doğru ilerler. Dengeli ağaç logaritmik, çarpık ağaç doğrusal davranabilir."
+      },
+      {
+        "id": "7-15",
+        "module": "7.3",
+        "kind": "Senaryo",
+        "q": "İki çocuklu BST düğümünü silerken uygun ikame hangisidir?",
+        "opts": [
+          "Rastgele bir yaprak",
+          "Her zaman bütün ağacın en büyüğü",
+          "Kökün iki katı",
+          "Her zaman null",
+          "Sağ alt ağacın en küçük değeri"
+        ],
+        "correct": 4,
+        "explanation": "Sağ alt ağacın minimumu inorder ardılıdır. Eski yerinden de silinerek BST sıralaması korunur."
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "title": "Graf Veri Modeli ve Algoritmalar",
+    "pages": "188–223",
+    "goal": "Graf ilişkilerini, graf ölçülerini, DFS ve BFS dolaşmasını öğren.",
+    "modules": [
+      {
+        "n": "8.1",
+        "title": "Graf veri modeli",
+        "pages": "188–206",
+        "everyday": "Şehirler düğüm, aralarındaki yollar kenar, kilometre değerleri ağırlık olabilir. Tek yönlü bir yol, yönlü kenara örnektir.",
+        "paras": [
+          "Graf (graph), düğüm/tepe (vertex) ve bunlar arasındaki kenarlardan (edge) oluşur. G=(V,E) gösteriminde V düğüm, E kenar kümesidir. Yönsüz grafta bir kenarın iki tarafı eşdeğer; yönlü grafta başlangıç ve bitiş yönü önemlidir. Ağırlıklı grafta kenara maliyet, mesafe gibi bir değer atanır; ağırlıksız graf yalnız bağlantıyı temsil eder.",
+          "Komşuluk iki düğüm arasında kenar bulunması; bitişiklik düğüm ile ona bağlı kenar arasındaki ilişkidir. Yönsüz grafta derece bir düğüme bağlı kenar sayısıdır; yönlü grafta giriş ve çıkış dereceleri ayrıdır. Yol, bağlantıları izleyen düğüm dizisidir; basit yolda düğümler tekrarlanmaz. Döngü, başlangıca geri dönen yol biçimidir. Bağlı yönsüz grafta her düğüm çifti arasında yol bulunur.",
+          "Ağırlıksız bağlı bir grafta iki düğüm arası mesafe en kısa yolun kenar sayısıdır. Bir düğümün eksantrikliği diğer düğümlere en büyük en kısa mesafesidir; çap en büyük, yarıçap en küçük eksantrikliktir. Graf merkezi en düşük eksantrikliğe sahip düğümlerdir. Komşuluk matrisi O(V²) alan; komşuluk listesi kenarlarla orantılı O(V+E) alan kullanabilir. Matris doğrudan bağlantı kontrolünü, liste seyrek grafın komşularını dolaşmayı kolaylaştırır."
+        ],
+        "note": "Yön ≠ ağırlık. Çap en büyük, yarıçap en küçük eksantriklik. Komşuluk düğüm-düğüm ilişkisidir.",
+        "question": "A–B–C–D zincirinde ağırlıksız mesafelerle grafın çapı, yarıçapı ve merkezi nedir?",
+        "solution": "A ile D üç kenar uzaklıkta olduğundan çap 3'tür. B ve C'nin en uzak düğüme mesafesi 2, A ve D'ninki 3'tür. En küçük eksantriklik 2: yarıçap 2; merkez B ve C'dir.",
+        "code": []
+      },
+      {
+        "n": "8.2",
+        "title": "Graf algoritmaları: DFS ve BFS",
+        "pages": "208–218",
+        "everyday": "Bir binanın bir koridorundan sonuna kadar gidip geri dönmek DFS; girişe en yakın odaları önce dolaşmak BFS yaklaşımıdır.",
+        "paras": [
+          "DFS (Depth First Search, önce derinlik araması), başlangıç düğümünü ziyaret eder ve ziyaret edilmemiş komşulardan birini seçerek olabildiğince derine ilerler. Uygun komşu kalmayınca geri izleme yapar. Özyineleme veya açık yığın ile gerçekleştirilebilir. Graf döngü içerebildiğinden ziyaret durumu mutlaka tutulmalıdır.",
+          "BFS (Breadth First Search, önce genişlik araması) başlangıçtan bir kenar uzaklıktaki komşuları, sonra iki kenar uzaklıktakileri işler. FIFO kuyruk kullanır. Başlangıç kuyruğa eklenir ve işaretlenir; kuyruktan çıkarılan düğümün henüz ziyaret edilmemiş komşuları işaretlenip sıraya alınır. Kuyruğa eklerken işaretlemek tekrar eklemeleri önler.",
+          "Komşuluk listesiyle her düğüm ve kenar sınırlı sayıda işlenir; BFS ve DFS zaman maliyeti O(V+E)'dir. Matris kullanıldığında tüm olası komşuların taranması O(V²) olabilir. BFS ağırlıksız grafın en az kenarlı yollarını bulabilir; farklı ağırlıklar için bu garanti geçerli değildir. DFS bağlantıları, döngüleri ve derin keşfi anlamaya uygundur. Başlangıçtan erişilemeyen bileşenler için yeni başlangıç seçilmelidir."
+        ],
+        "note": "DFS yığın/özyineleme, BFS kuyruk. Her ikisi ziyaret işareti kullanır. BFS ağırlıksız en kısa yol için uygundur.",
+        "question": "A'nın komşuları B ve C; B'nin komşusu D, C'nin komşusu E. Komşular alfabetik sıradaysa A'dan BFS ve DFS sırası nedir?",
+        "solution": "BFS: A, B, C, D, E; önce aynı uzaklıktakiler işlenir. DFS: A, B, D, C, E; önce B'nin dalına derine gidilir, sonra C'ye dönülür. Komşu işleme sırası değiştirilirse dolaşma sırası da değişebilir.",
+        "code": []
+      }
+    ],
+    "bank": [
+      {
+        "id": "8-1",
+        "module": "8.1",
+        "kind": "Bilgi",
+        "q": "G=(V,E) gösteriminde V neyi temsil eder?",
+        "opts": [
+          "Kenar kümesini",
+          "Kenar ağırlığını",
+          "Graf çapını",
+          "Kuyruk boyutunu",
+          "Düğüm kümesini"
+        ],
+        "correct": 4,
+        "explanation": "V vertex yani düğüm kümesidir, E edge yani kenar kümesidir."
+      },
+      {
+        "id": "8-2",
+        "module": "8.1",
+        "kind": "Senaryo",
+        "q": "Tek yönlü bir sokak haritasında hangi graf türü kullanılır?",
+        "opts": [
+          "Mutlaka yönsüz graf",
+          "Yönlü graf",
+          "Yığın",
+          "Tam ikili ağaç",
+          "Sabit dizi zorunlu"
+        ],
+        "correct": 1,
+        "explanation": "Tek yönlü geçişte A'dan B'ye gidilebilmesi B'den A'ya da gidilebileceğini garanti etmez. Ok yönü bu ilişkiyi gösterir."
+      },
+      {
+        "id": "8-3",
+        "module": "8.1",
+        "kind": "Bilgi",
+        "q": "Kenar üzerinde yolun kilometre değeri tutuluyorsa graf hangi özelliğe sahiptir?",
+        "opts": [
+          "Mutlaka yönsüz",
+          "Mutlaka ağaç",
+          "Ağırlıksız",
+          "Ağırlıklı",
+          "Kenar içermeyen"
+        ],
+        "correct": 3,
+        "explanation": "Sayısal maliyet veya mesafe bir kenar ağırlığıdır. Graf ayrıca yönlü veya yönsüz olabilir."
+      },
+      {
+        "id": "8-4",
+        "module": "8.1",
+        "kind": "Bilgi",
+        "q": "Yönlü grafta giriş derecesi neyi sayar?",
+        "opts": [
+          "Düğüme gelen kenarları",
+          "Düğümden çıkan kenarları",
+          "Tüm düğümleri",
+          "Yalnız ağırlıkları",
+          "Graf çapını"
+        ],
+        "correct": 0,
+        "explanation": "Giriş derecesi düğüme doğru yönelmiş kenar sayısıdır. Çıkış derecesi düğümden ayrılanları sayar."
+      },
+      {
+        "id": "8-5",
+        "module": "8.1",
+        "kind": "Kavram",
+        "q": "Basit yolun ayırt edici özelliği hangisidir?",
+        "opts": [
+          "Her kenarın ağırlığının 1 olması",
+          "Sadece bir düğüm içermesi",
+          "Tekrarlanan düğüm içermemesi",
+          "Her zaman kapalı olması",
+          "Yalnız yönsüz graf olması"
+        ],
+        "correct": 2,
+        "explanation": "Basit yol düğümleri tekrar ziyaret etmez. Ağırlık ve yön ise başka özelliklerdir."
+      },
+      {
+        "id": "8-6",
+        "module": "8.1",
+        "kind": "Uygulama",
+        "q": "A–B–C zincirinde A ile C arasındaki ağırlıksız en kısa mesafe nedir?",
+        "opts": [
+          "1",
+          "3",
+          "0",
+          "4",
+          "2"
+        ],
+        "correct": 4,
+        "explanation": "A→B→C yolu iki kenar içerir. Düğüm sayısı üç olsa da mesafe kenar sayısıyla hesaplanır."
+      },
+      {
+        "id": "8-7",
+        "module": "8.1",
+        "kind": "Bilgi",
+        "q": "Bir düğümün diğer düğümlere olan en büyük en kısa mesafesi hangi ölçüdür?",
+        "opts": [
+          "Giriş derecesi",
+          "Eksantriklik",
+          "Komşuluk",
+          "Kenar ağırlığı",
+          "Pivot"
+        ],
+        "correct": 1,
+        "explanation": "Eksantriklik, başlangıç düğümüne göre en uzaktaki düğümün en kısa yol mesafesidir. Tüm düğümler için ayrı hesaplanır."
+      },
+      {
+        "id": "8-8",
+        "module": "8.1",
+        "kind": "Kavram",
+        "q": "Graf yarıçapı hangi değerdir?",
+        "opts": [
+          "En büyük eksantriklik",
+          "Toplam kenar sayısı",
+          "Ortalama derece",
+          "En küçük eksantriklik",
+          "En uzun kenar ağırlığı"
+        ],
+        "correct": 3,
+        "explanation": "Yarıçap en iyi merkez adayının maksimum uzaklığıdır. Çap tüm düğümlerin eksantrikliklerinin maksimumudur."
+      },
+      {
+        "id": "8-9",
+        "module": "8.1",
+        "kind": "Senaryo",
+        "q": "Az kenarlı büyük bir grafı depolarken hangi temsil çoğunlukla daha az bellek kullanır?",
+        "opts": [
+          "Komşuluk listesi",
+          "Komşuluk matrisi",
+          "Her düğüm için tam matris kopyası",
+          "Bir adet bool",
+          "Her zaman ArrayList yerine Stack"
+        ],
+        "correct": 0,
+        "explanation": "Komşuluk listesi O(V+E) alan kullanır. Seyrek grafta E, V²'den çok küçüktür; matris tüm olası çiftleri saklar."
+      },
+      {
+        "id": "8-10",
+        "module": "8.2",
+        "kind": "Bilgi",
+        "q": "DFS hangi yapıyla doğal olarak ilişkilidir?",
+        "opts": [
+          "FIFO kuyruk",
+          "SortedDictionary zorunlu",
+          "Yığın/özyineleme",
+          "Dizi sıralama",
+          "Sadece tek değişken"
+        ],
+        "correct": 2,
+        "explanation": "DFS derine ilerler ve çıkmazda en son ziyaret ettiği dala geri döner. Yığın LIFO mantığı bu geri izlemeyi sağlar."
+      },
+      {
+        "id": "8-11",
+        "module": "8.2",
+        "kind": "Bilgi",
+        "q": "BFS hangi veri yapısını temel alır?",
+        "opts": [
+          "Yığın",
+          "Hash fonksiyonu",
+          "İkili arama ağacı zorunlu",
+          "Pivot",
+          "Kuyruk"
+        ],
+        "correct": 4,
+        "explanation": "BFS aynı uzaklıktaki düğümleri sırayla işler. FIFO kuyruk bu seviye düzenini sağlar."
+      },
+      {
+        "id": "8-12",
+        "module": "8.2",
+        "kind": "Kavram",
+        "q": "Graf dolaşmasında ziyaret işareti ne işe yarar?",
+        "opts": [
+          "Kenar ağırlıklarını artırır",
+          "Aynı düğümün tekrar işlenmesini engeller",
+          "Tüm yönleri siler",
+          "Her zaman grafı ağaca çevirir",
+          "Tüm düğümleri yeniden sıralar"
+        ],
+        "correct": 1,
+        "explanation": "Graf döngüler içerebilir. Ziyaret kaydı döngüde takılmayı ve gereksiz tekrarları engellemeye yardımcı olur."
+      },
+      {
+        "id": "8-13",
+        "module": "8.2",
+        "kind": "Senaryo",
+        "q": "Ağırlıksız grafta en az kenar içeren yolu bulmak için hangi arama uygundur?",
+        "opts": [
+          "Selection Sort",
+          "Quick Sort",
+          "Doğrusal dizide Binary Search",
+          "BFS",
+          "HashSet tek başına"
+        ],
+        "correct": 3,
+        "explanation": "BFS başlangıçtan uzaklık katmanları halinde ilerler. İlk erişilen katman en az kenarlı yolu verir."
+      },
+      {
+        "id": "8-14",
+        "module": "8.2",
+        "kind": "Uygulama",
+        "q": "A'nın komşuları B,C; B'nin komşusu D. Alfabetik sırayla BFS nedir?",
+        "opts": [
+          "A,B,C,D",
+          "A,B,D,C",
+          "D,B,C,A",
+          "B,A,C,D",
+          "C,D,B,A"
+        ],
+        "correct": 0,
+        "explanation": "A'dan B ve C kuyruğa girer. B işlenirken D sona eklenir, C zaten sırada olduğundan önce C sonra D işlenir."
+      },
+      {
+        "id": "8-15",
+        "module": "8.2",
+        "kind": "Kavram",
+        "q": "Komşuluk listesi ile DFS/BFS için tipik zaman büyümesi nedir?",
+        "opts": [
+          "O(1)",
+          "O(V!)",
+          "O(V+E)",
+          "O(log E)",
+          "O(V³) zorunlu"
+        ],
+        "correct": 2,
+        "explanation": "Düğümler ve bağlantılar sınırlı sayıda incelenir. Matris temsili kullanılırsa maliyet farklı olabilir."
+      }
+    ]
+  }
+]
