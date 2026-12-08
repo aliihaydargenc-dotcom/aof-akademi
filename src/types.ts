@@ -1,0 +1,9 @@
+export type Module = { n:string; title:string; pages:string; paras:string[]; code:string[]; note:string; question:string; solution:string; everyday:string };
+export type Question = { id:string; module:string; kind:string; q:string; opts:string[]; correct:number; explanation:string };
+export type Unit = { n:number; title:string; pages:string; goal:string; modules:Module[]; bank:Question[] };
+export type Course = { id:string; title:string; units:Unit[] | null };
+export type Page = {type:'lesson';m:Module;part:number}|{type:'example'|'note';m:Module}|{type:'question';q:Question};
+export type View = 'home'|'unit'|'learn'|'test'|'notes'|'wrong'|'flags'|'exam'|'examIntro'|'result'|'source';
+export type Route = {view:View;unit:number;index:number;dir:number;ids?:string[]};
+export type Exam = {ids:string[];answers:Record<string,number>;finished:boolean;index:number};
+export type StudyState = {answers:Record<string,number>;wrong:Record<string,boolean>;flags:Record<string,boolean>;read:Record<string,boolean>;resume:Record<number,number>;theme:'light'|'dark';size:number;exam:Exam|null;last:{view:'learn'|'test';unit:number;index:number}|null};

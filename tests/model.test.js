@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {initial,lessonPages,record,makeExam,examScore,readableBlocks} from '../src/model.js';
+import {initial,lessonPages,record,makeExam,examScore,readableBlocks} from '../src/model.ts';
 const units=JSON.parse(readFileSync(new URL('../src/data/python.json',import.meta.url),'utf8'));
 const all=units.flatMap(u=>u.bank);
 test('complete curriculum and unique questions',()=>{assert.equal(units.length,8);assert.equal(units.flatMap(u=>u.modules).length,35);assert.equal(all.length,120);assert.equal(new Set(all.map(q=>q.id)).size,120);for(const u of units){assert.equal(u.bank.length,15);for(const m of u.modules){assert.ok(m.everyday&&m.solution&&m.question);assert.equal(m.paras.length,3);}for(const q of u.bank){assert.equal(q.opts.length,5);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<5&&q.explanation);assert.ok(u.modules.some(m=>m.n===q.module));}}});

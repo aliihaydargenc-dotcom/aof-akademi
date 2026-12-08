@@ -1,5 +1,4 @@
 {
-  "framework": "vite",
-  "buildCommand": "npm test && npm run build",
-  "outputDirectory": "dist"
+  "framework": "nextjs",
+  "buildCommand": "npm test && npm run build"
 }
