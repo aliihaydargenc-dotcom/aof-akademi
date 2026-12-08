@@ -77,6 +77,62 @@
         "question": "İki projede aynı paketin farklı sürümleri kullanılacak ve diğer bilgisayarda aynı bağımlılıklar kurulacak. Hangi işlemleri yaparsın?",
         "solution": "Her proje için ayrı venv oluştur, doğru ortamı etkinleştir ve gereken sürümleri yükle. Gereksinim listesini requirements.txt olarak sakla. Diğer bilgisayarda uyumlu Python ile yeni venv oluşturup python -m pip install -r requirements.txt çalıştır. PyPI paketin kaynağı, pip kurulum aracıdır. Sanal ortamın kendisini taşımak yerine yeniden oluşturmak daha güvenilir bir yaklaşımdır.",
         "everyday": "İki tarifin farklı maya çeşitleri gerektirdiğini düşün. Her tarifi kendi kutusunda saklamak malzemelerin karışmasını önler. Sanal ortamlar projelerin paket sürümlerini birbirinden ayırır."
+      },
+      {
+        "n": "1.5",
+        "title": "Diller, Python felsefesi ve PEP belgeleri",
+        "pages": "2–7",
+        "everyday": "Bir ekipte ortak yazım kuralları, farklı kişilerin aynı kodu kolayca okuyabilmesini sağlar.",
+        "question": "PEP 8 ve PEP 20 aynı görevi mi görür?",
+        "solution": "PEP 8 Python kodunun yazım stilini önerir; PEP 20 Python'un tasarım felsefesini özetler. PEP belgeleri her zaman yeni dil komutu değildir.",
+        "code": [
+          "import this"
+        ],
+        "paras": [
+          "PEP 8: Python kodunda isimlendirme, girinti, satır düzeni ve okunabilirlik için stil önerileri sunar. Sözdizimi ile stil kuralları farklıdır. Örnek: Bir ekip fonksiyon adlarını snake_case yazmayı ve tutarlı boşluk kullanmayı standartlaştırıyor.",
+          "PEP 20: Python'un tasarım felsefesini The Zen of Python adıyla özetler. import this bu ilkeleri gösterir. Örnek: Okunabilirlik ve açık ifade kullanımı, dilin tasarım yaklaşımı olarak vurgulanıyor.",
+          "Guido van Rossum: Python dilinin ilk geliştiricisidir; adının kaynağı Monty Python adlı komedi grubuyla ilişkilidir. Dil genel amaçlı ve yüksek seviyelidir. Örnek: Python'un tarihçesinde dilin tasarımını başlatan kişi araştırılıyor."
+        ],
+        "note": "PEP 8 — Python kodunda isimlendirme, girinti, satır düzeni ve okunabilirlik için stil önerileri sunar. PEP 20 — Python'un tasarım felsefesini The Zen of Python adıyla özetler. Guido van Rossum — Python dilinin ilk geliştiricisidir; adının kaynağı Monty Python adlı komedi grubuyla ilişkilidir."
+      },
+      {
+        "n": "1.6",
+        "title": "Yorumlayıcı, REPL ve IDE ayrıntıları",
+        "pages": "9–22",
+        "everyday": "Bir hesap makinesinde sonucu hemen görmek etkileşimli ortama; not defterinde tüm adımları saklamak kaynak dosyaya benzer.",
+        "question": "PATH ayarlı değilse Python kurulu olsa da komut bulunamayabilir mi?",
+        "solution": "Evet. PATH komut arama dizinlerini belirler. Kurulumun varlığı ve terminalin python komutunu bulabilmesi farklı konulardır.",
+        "code": [
+          "python --version",
+          "python -m pip --version"
+        ],
+        "paras": [
+          "REPL: Read-Eval-Print Loop girdiyi okur, değerlendirir, sonucu gösterir ve tekrar bekler. Kısa denemeler için etkileşimli ortamdır. Örnek: Terminalde tek bir Python ifadesi yazılıp anında değeri görüntüleniyor.",
+          "CPython: Python dilinin yaygın C tabanlı uygulamasıdır. Kaynak kod genellikle bytecode'a çevrilir ve çalışma zamanında yürütülür; Python dilinin tek uygulaması değildir. Örnek: Bir uygulamanın Python kodunu hangi yorumlayıcı gerçekleştirmesinin çalıştırdığı araştırılıyor.",
+          "PATH: İşletim sisteminin çalıştırılabilir komutları aradığı dizinler listesidir. sys.path ise Python modül arama listesi olup farklı amaç taşır. Örnek: Terminal python komutunu bulamıyor, fakat yorumlayıcının tam dosya yolu ile çalıştırılması mümkün."
+        ],
+        "note": "REPL — Read-Eval-Print Loop girdiyi okur, değerlendirir, sonucu gösterir ve tekrar bekler. CPython — Python dilinin yaygın C tabanlı uygulamasıdır. PATH — İşletim sisteminin çalıştırılabilir komutları aradığı dizinler listesidir."
+      },
+      {
+        "n": "1.7",
+        "title": "Sanal ortam, pip ve bağımlılık döngüsü",
+        "pages": "24–29",
+        "everyday": "Her projenin bağımlılıkları ayrı kutuda tutulursa bir projenin sürüm değişikliği diğerini bozmaz.",
+        "question": "Bir proje requests 2.31 ister, diğeri farklı sürüm. Çözüm nedir?",
+        "solution": "Her projeye ayrı venv oluşturup uygun yorumlayıcıyla python -m pip install requests==2.31.0 çalıştırılır. requirements.txt ile bağımlılıklar kaydedilebilir.",
+        "code": [
+          "python -m venv env",
+          "# Windows CMD: env\\Scripts\\activate.bat",
+          "# macOS/Linux: source env/bin/activate",
+          "python -m pip freeze > requirements.txt",
+          "python -m pip install -r requirements.txt"
+        ],
+        "paras": [
+          "venv: Standart kütüphanenin sanal ortam aracıdır. Projeye ayrı yorumlayıcı bağlantısı/kopyası ve paket dizini sağlar; aktivasyon terminalin PATH düzenini geçici değiştirir. Örnek: İki proje farklı paket sürümleriyle birbirinden bağımsız çalıştırılıyor.",
+          "pip: Paket kurma ve yönetme aracıdır. python -m pip seçilen yorumlayıcıya bağlı çalıştırır; == belirli sürümü belirtir. Örnek: Bir projenin bağımlılığı tam belirtilen sürümle kuruluyor.",
+          "PyPI ve requirements.txt: PyPI paketlerin yayımlandığı depodur; requirements.txt projeye kurulacak bağımlılıkları ve sürüm koşullarını taşır. freeze kurulu paketleri listeler; uv/Poetry gibi araçlar farklı iş akışları sunar. Örnek: Bir ekip paket listesini dosyada paylaşarak başka ortamda aynı bağımlılıkları kuruyor."
+        ],
+        "note": "venv — Standart kütüphanenin sanal ortam aracıdır. pip — Paket kurma ve yönetme aracıdır. PyPI ve requirements.txt — PyPI paketlerin yayımlandığı depodur; requirements.txt projeye kurulacak bağımlılıkları ve sürüm koşullarını taşır."
       }
     ],
     "bank": [
@@ -304,6 +360,231 @@
         ],
         "correct": 3,
         "explanation": "install -r listedeki gereksinimleri okur ve kurar. freeze > requirements.txt ise mevcut paket listesini dosyaya yönlendirir; bu iki işlem birbirinin ters yönünde çalışır."
+      },
+      {
+        "id": "1-16",
+        "module": "1.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nPython kodunda isimlendirme, girinti, satır düzeni ve okunabilirlik için stil önerileri sunar. Sözdizimi ile stil kuralları farklıdır.",
+        "opts": [
+          "PEP 20",
+          "PEP 8",
+          "Guido van Rossum",
+          "REPL",
+          "CPython"
+        ],
+        "correct": 1,
+        "explanation": "PEP 8: Python kodunda isimlendirme, girinti, satır düzeni ve okunabilirlik için stil önerileri sunar. Sözdizimi ile stil kuralları farklıdır. Karıştırma: PEP 20 — Python'un tasarım felsefesini The Zen of Python adıyla özetler. import this bu ilkeleri gösterir."
+      },
+      {
+        "id": "1-17",
+        "module": "1.5",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir ekip fonksiyon adlarını snake_case yazmayı ve tutarlı boşluk kullanmayı standartlaştırıyor.",
+        "opts": [
+          "PEP 20",
+          "Guido van Rossum",
+          "REPL",
+          "CPython",
+          "PEP 8"
+        ],
+        "correct": 4,
+        "explanation": "PEP 8: Python kodunda isimlendirme, girinti, satır düzeni ve okunabilirlik için stil önerileri sunar. Sözdizimi ile stil kuralları farklıdır. Karıştırma: PEP 20 — Python'un tasarım felsefesini The Zen of Python adıyla özetler. import this bu ilkeleri gösterir."
+      },
+      {
+        "id": "1-18",
+        "module": "1.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nPython'un tasarım felsefesini The Zen of Python adıyla özetler. import this bu ilkeleri gösterir.",
+        "opts": [
+          "PEP 8",
+          "Guido van Rossum",
+          "PEP 20",
+          "REPL",
+          "CPython"
+        ],
+        "correct": 2,
+        "explanation": "PEP 20: Python'un tasarım felsefesini The Zen of Python adıyla özetler. import this bu ilkeleri gösterir. Karıştırma: PEP 8 — Python kodunda isimlendirme, girinti, satır düzeni ve okunabilirlik için stil önerileri sunar. Sözdizimi ile stil kuralları farklıdır."
+      },
+      {
+        "id": "1-19",
+        "module": "1.5",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nOkunabilirlik ve açık ifade kullanımı, dilin tasarım yaklaşımı olarak vurgulanıyor.",
+        "opts": [
+          "PEP 20",
+          "PEP 8",
+          "Guido van Rossum",
+          "REPL",
+          "CPython"
+        ],
+        "correct": 0,
+        "explanation": "PEP 20: Python'un tasarım felsefesini The Zen of Python adıyla özetler. import this bu ilkeleri gösterir. Karıştırma: PEP 8 — Python kodunda isimlendirme, girinti, satır düzeni ve okunabilirlik için stil önerileri sunar. Sözdizimi ile stil kuralları farklıdır."
+      },
+      {
+        "id": "1-20",
+        "module": "1.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nPython dilinin ilk geliştiricisidir; adının kaynağı Monty Python adlı komedi grubuyla ilişkilidir. Dil genel amaçlı ve yüksek seviyelidir.",
+        "opts": [
+          "PEP 20",
+          "REPL",
+          "PEP 8",
+          "Guido van Rossum",
+          "CPython"
+        ],
+        "correct": 3,
+        "explanation": "Guido van Rossum: Python dilinin ilk geliştiricisidir; adının kaynağı Monty Python adlı komedi grubuyla ilişkilidir. Dil genel amaçlı ve yüksek seviyelidir. Karıştırma: PEP 20 — Python'un tasarım felsefesini The Zen of Python adıyla özetler. import this bu ilkeleri gösterir."
+      },
+      {
+        "id": "1-21",
+        "module": "1.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nRead-Eval-Print Loop girdiyi okur, değerlendirir, sonucu gösterir ve tekrar bekler. Kısa denemeler için etkileşimli ortamdır.",
+        "opts": [
+          "Guido van Rossum",
+          "REPL",
+          "CPython",
+          "PEP 20",
+          "PATH"
+        ],
+        "correct": 1,
+        "explanation": "REPL: Read-Eval-Print Loop girdiyi okur, değerlendirir, sonucu gösterir ve tekrar bekler. Kısa denemeler için etkileşimli ortamdır. Karıştırma: Guido van Rossum — Python dilinin ilk geliştiricisidir; adının kaynağı Monty Python adlı komedi grubuyla ilişkilidir. Dil genel amaçlı ve yüksek seviyelidir."
+      },
+      {
+        "id": "1-22",
+        "module": "1.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nTerminalde tek bir Python ifadesi yazılıp anında değeri görüntüleniyor.",
+        "opts": [
+          "Guido van Rossum",
+          "CPython",
+          "PEP 20",
+          "PATH",
+          "REPL"
+        ],
+        "correct": 4,
+        "explanation": "REPL: Read-Eval-Print Loop girdiyi okur, değerlendirir, sonucu gösterir ve tekrar bekler. Kısa denemeler için etkileşimli ortamdır. Karıştırma: Guido van Rossum — Python dilinin ilk geliştiricisidir; adının kaynağı Monty Python adlı komedi grubuyla ilişkilidir. Dil genel amaçlı ve yüksek seviyelidir."
+      },
+      {
+        "id": "1-23",
+        "module": "1.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nPython dilinin yaygın C tabanlı uygulamasıdır. Kaynak kod genellikle bytecode'a çevrilir ve çalışma zamanında yürütülür; Python dilinin tek uygulaması değildir.",
+        "opts": [
+          "REPL",
+          "PATH",
+          "CPython",
+          "Guido van Rossum",
+          "venv"
+        ],
+        "correct": 2,
+        "explanation": "CPython: Python dilinin yaygın C tabanlı uygulamasıdır. Kaynak kod genellikle bytecode'a çevrilir ve çalışma zamanında yürütülür; Python dilinin tek uygulaması değildir. Karıştırma: REPL — Read-Eval-Print Loop girdiyi okur, değerlendirir, sonucu gösterir ve tekrar bekler. Kısa denemeler için etkileşimli ortamdır."
+      },
+      {
+        "id": "1-24",
+        "module": "1.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir uygulamanın Python kodunu hangi yorumlayıcı gerçekleştirmesinin çalıştırdığı araştırılıyor.",
+        "opts": [
+          "CPython",
+          "REPL",
+          "PATH",
+          "Guido van Rossum",
+          "venv"
+        ],
+        "correct": 0,
+        "explanation": "CPython: Python dilinin yaygın C tabanlı uygulamasıdır. Kaynak kod genellikle bytecode'a çevrilir ve çalışma zamanında yürütülür; Python dilinin tek uygulaması değildir. Karıştırma: REPL — Read-Eval-Print Loop girdiyi okur, değerlendirir, sonucu gösterir ve tekrar bekler. Kısa denemeler için etkileşimli ortamdır."
+      },
+      {
+        "id": "1-25",
+        "module": "1.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nİşletim sisteminin çalıştırılabilir komutları aradığı dizinler listesidir. sys.path ise Python modül arama listesi olup farklı amaç taşır.",
+        "opts": [
+          "CPython",
+          "venv",
+          "REPL",
+          "PATH",
+          "pip"
+        ],
+        "correct": 3,
+        "explanation": "PATH: İşletim sisteminin çalıştırılabilir komutları aradığı dizinler listesidir. sys.path ise Python modül arama listesi olup farklı amaç taşır. Karıştırma: CPython — Python dilinin yaygın C tabanlı uygulamasıdır. Kaynak kod genellikle bytecode'a çevrilir ve çalışma zamanında yürütülür; Python dilinin tek uygulaması değildir."
+      },
+      {
+        "id": "1-26",
+        "module": "1.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nStandart kütüphanenin sanal ortam aracıdır. Projeye ayrı yorumlayıcı bağlantısı/kopyası ve paket dizini sağlar; aktivasyon terminalin PATH düzenini geçici değiştirir.",
+        "opts": [
+          "PATH",
+          "venv",
+          "pip",
+          "CPython",
+          "PyPI ve requirements.txt"
+        ],
+        "correct": 1,
+        "explanation": "venv: Standart kütüphanenin sanal ortam aracıdır. Projeye ayrı yorumlayıcı bağlantısı/kopyası ve paket dizini sağlar; aktivasyon terminalin PATH düzenini geçici değiştirir. Karıştırma: PATH — İşletim sisteminin çalıştırılabilir komutları aradığı dizinler listesidir. sys.path ise Python modül arama listesi olup farklı amaç taşır."
+      },
+      {
+        "id": "1-27",
+        "module": "1.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nİki proje farklı paket sürümleriyle birbirinden bağımsız çalıştırılıyor.",
+        "opts": [
+          "PATH",
+          "pip",
+          "CPython",
+          "PyPI ve requirements.txt",
+          "venv"
+        ],
+        "correct": 4,
+        "explanation": "venv: Standart kütüphanenin sanal ortam aracıdır. Projeye ayrı yorumlayıcı bağlantısı/kopyası ve paket dizini sağlar; aktivasyon terminalin PATH düzenini geçici değiştirir. Karıştırma: PATH — İşletim sisteminin çalıştırılabilir komutları aradığı dizinler listesidir. sys.path ise Python modül arama listesi olup farklı amaç taşır."
+      },
+      {
+        "id": "1-28",
+        "module": "1.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nPaket kurma ve yönetme aracıdır. python -m pip seçilen yorumlayıcıya bağlı çalıştırır; == belirli sürümü belirtir.",
+        "opts": [
+          "venv",
+          "PyPI ve requirements.txt",
+          "pip",
+          "PATH",
+          "CPython"
+        ],
+        "correct": 2,
+        "explanation": "pip: Paket kurma ve yönetme aracıdır. python -m pip seçilen yorumlayıcıya bağlı çalıştırır; == belirli sürümü belirtir. Karıştırma: venv — Standart kütüphanenin sanal ortam aracıdır. Projeye ayrı yorumlayıcı bağlantısı/kopyası ve paket dizini sağlar; aktivasyon terminalin PATH düzenini geçici değiştirir."
+      },
+      {
+        "id": "1-29",
+        "module": "1.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir projenin bağımlılığı tam belirtilen sürümle kuruluyor.",
+        "opts": [
+          "pip",
+          "venv",
+          "PyPI ve requirements.txt",
+          "PATH",
+          "CPython"
+        ],
+        "correct": 0,
+        "explanation": "pip: Paket kurma ve yönetme aracıdır. python -m pip seçilen yorumlayıcıya bağlı çalıştırır; == belirli sürümü belirtir. Karıştırma: venv — Standart kütüphanenin sanal ortam aracıdır. Projeye ayrı yorumlayıcı bağlantısı/kopyası ve paket dizini sağlar; aktivasyon terminalin PATH düzenini geçici değiştirir."
+      },
+      {
+        "id": "1-30",
+        "module": "1.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nPyPI paketlerin yayımlandığı depodur; requirements.txt projeye kurulacak bağımlılıkları ve sürüm koşullarını taşır. freeze kurulu paketleri listeler; uv/Poetry gibi araçlar farklı iş akışları sunar.",
+        "opts": [
+          "pip",
+          "venv",
+          "PATH",
+          "PyPI ve requirements.txt",
+          "CPython"
+        ],
+        "correct": 3,
+        "explanation": "PyPI ve requirements.txt: PyPI paketlerin yayımlandığı depodur; requirements.txt projeye kurulacak bağımlılıkları ve sürüm koşullarını taşır. freeze kurulu paketleri listeler; uv/Poetry gibi araçlar farklı iş akışları sunar. Karıştırma: pip — Paket kurma ve yönetme aracıdır. python -m pip seçilen yorumlayıcıya bağlı çalıştırır; == belirli sürümü belirtir."
       }
     ]
   },
@@ -408,6 +689,66 @@
         "question": "Kullanıcı input ile 3 girince neden input sonucu + 2 çalışmaz? Yukarıdaki örnek nasıl görünür?",
         "solution": "Kullanıcı girişi '3' biçiminde str olur, int ile + işlemi desteklenmez; int(input(...)) gibi bir dönüşüm gerekir. Örnekte 03d üç basamak için sıfır doldurur, 3 sayısı 003 görünür. 3×12.5 = 37.5 ve .2f ile 37.50 yazılır. Sonuç 003 | 37.50 metnidir.",
         "everyday": "Market kasasında barkod okumak girdidir; ekranda toplamı göstermek çıktıdır. input() metin alır, print() sonucu gösterir, f-string onu biçimlendirir."
+      },
+      {
+        "n": "2.6",
+        "title": "Atama, nesne kimliği ve dinamik tip",
+        "pages": "40–47",
+        "everyday": "Bir kutuya iki etiket koyarsan ikisi aynı kutuyu gösterebilir; yeni kutuya etiket taşımak ilkini değiştirmez.",
+        "question": "a=[1]; b=a; b.append(2) sonrası a nedir?",
+        "solution": "a ve b aynı liste nesnesine bağlıdır; a=[1,2]. a==b değer eşitliğini, a is b kimlik eşitliğini sınar.",
+        "code": [
+          "a = [1]",
+          "b = a",
+          "b.append(2)",
+          "print(a, a is b, id(a) == id(b))"
+        ],
+        "paras": [
+          "id(): Bir nesnenin yaşam süresince benzersiz kimliğini gösteren tamsayı döndürür. Kimlik ile değer eşitliği aynı değildir. Örnek: İki değişkenin aynı liste nesnesine bağlı olup olmadığı kontrol ediliyor.",
+          "type(): Bir nesnenin türünü verir. Python'da isimler farklı türde nesnelere yeniden bağlanabilir; bu dinamik tiplemedir. Örnek: Bir girdinin str mi int mi olduğu inceleniyor.",
+          "Çoklu atama ve unpacking: a,b=(1,2) öğeleri ayrı isimlere bağlar; a,b=b,a takas yapabilir. Zincirli a=b=[] aynı değişebilir nesneyi paylaşır. Örnek: İki değişken geçici üçüncü değişken gerektirmeden aynı anda yer değiştiriyor."
+        ],
+        "note": "id() — Bir nesnenin yaşam süresince benzersiz kimliğini gösteren tamsayı döndürür. type() — Bir nesnenin türünü verir. Çoklu atama ve unpacking — a,b=(1,2) öğeleri ayrı isimlere bağlar; a,b=b,a takas yapabilir."
+      },
+      {
+        "n": "2.7",
+        "title": "Sayısal türler, hassasiyet ve operatörler",
+        "pages": "49–57",
+        "everyday": "Para değerlerinde küçük yuvarlama farkları önemlidir; saat ve dakika dönüşümünde bölüm ve kalan kullanılır.",
+        "question": "125 dakikayı saat ve dakika olarak ayır. −7//3 neden −2 değil?",
+        "solution": "125//60=2, 125%60=5. // negatif sonuçlarda sıfıra doğru kesmez, aşağı yuvarlar: −7//3=−3. −7%3=2.",
+        "code": [
+          "from decimal import Decimal",
+          "import math",
+          "print(divmod(125, 60))",
+          "print(Decimal('0.1') + Decimal('0.2'))"
+        ],
+        "paras": [
+          "Taban bölmesi (//): Bölümün aşağı yuvarlanmış sonucudur. Modulo ile a=(a//b)*b+a%b ilişkisi geçerlidir (b≠0; kayan noktalıda yuvarlama olabilir). Örnek: 125 dakikanın tam saat sayısı, kalan dakika ile ayrı hesaplanıyor.",
+          "Decimal: Ondalık aritmetik için standart kütüphane türüdür; para gibi ondalık hassasiyet gerektiren bağlamlarda str'den kurmak yaygın yöntemdir. Örnek: 0,1 ve 0,2 ondalıklarının ikili float temsilinden kaynaklanan farkından kaçınılmak isteniyor.",
+          "math.isclose: Kayan noktalı sayıların belirtilen göreli ve mutlak toleranslar içinde yakın olup olmadığını kontrol eder. Örnek: Hesaplanan iki ondalık sonucun küçük sayısal hatalara rağmen yeterince yakın olduğu sınanıyor."
+        ],
+        "note": "Taban bölmesi (//) — Bölümün aşağı yuvarlanmış sonucudur. Decimal — Ondalık aritmetik için standart kütüphane türüdür; para gibi ondalık hassasiyet gerektiren bağlamlarda str'den kurmak yaygın yöntemdir.. math.isclose — Kayan noktalı sayıların belirtilen göreli ve mutlak toleranslar içinde yakın olup olmadığını kontrol eder.."
+      },
+      {
+        "n": "2.8",
+        "title": "String metotları, dilimleme ve girdi-çıktı",
+        "pages": "58–82",
+        "everyday": "Bir müşteri adındaki fazla boşlukları silip raporda aynı biçimde yazdırabilirsin.",
+        "question": "'  Ali,Ayşe  '.strip().split(',') ne verir?",
+        "solution": "strip dış boşlukları kaldırır; split virgülden ayırır: ['Ali','Ayşe']. Orijinal string değişmez.",
+        "code": [
+          "s = '  Ali,Ayşe  '",
+          "names = s.strip().split(',')",
+          "print(' | '.join(names))",
+          "print(f'{12.345:.2f}')"
+        ],
+        "paras": [
+          "isnumeric(): String içindeki bütün karakterler sayısal karakterse ve string boş değilse True döndürür. Negatif işaretli veya ondalıklı sayı girişini doğrulamak için tek başına yeterli değildir. Örnek: Bir metnin sayısal karakterlerden oluşup oluşmadığı kontrol ediliyor.",
+          "join(): Ayraç string'i, bir iterable içindeki string öğelerini birleştirir. split ters yönde parçalama yapar; strip uçlardaki karakterleri temizler. Örnek: İsim listesi aralarına virgül konularak tek metne dönüştürülüyor.",
+          "f-string biçim belirteci: f'{x:.2f}' sayı gösterimini iki ondalığa biçimler; değeri otomatik değiştirmez. input() str döndürür, print() sep ve end seçenekleriyle çıktıyı düzenler. Örnek: Rapor ekranında 12,345 değeri 12.35 olarak görüntüleniyor; temel sayı aynı kalıyor."
+        ],
+        "note": "isnumeric() — String içindeki bütün karakterler sayısal karakterse ve string boş değilse True döndürür. join() — Ayraç string'i, bir iterable içindeki string öğelerini birleştirir. f-string biçim belirteci — f'{x:.2f}' sayı gösterimini iki ondalığa biçimler; değeri otomatik değiştirmez."
       }
     ],
     "bank": [
@@ -635,6 +976,231 @@
         ],
         "correct": 1,
         "explanation": "f-string bir str üretir ve örnekte 12.35 görünür. Biçimlendirme gösterimi düzenler, sayısal nesneyi değiştirmez. Ondalık yuvarlama davranışında float temsili dikkate alınır."
+      },
+      {
+        "id": "2-16",
+        "module": "2.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nBir nesnenin yaşam süresince benzersiz kimliğini gösteren tamsayı döndürür. Kimlik ile değer eşitliği aynı değildir.",
+        "opts": [
+          "type()",
+          "Çoklu atama ve unpacking",
+          "id()",
+          "Taban bölmesi (//)",
+          "Decimal"
+        ],
+        "correct": 2,
+        "explanation": "id(): Bir nesnenin yaşam süresince benzersiz kimliğini gösteren tamsayı döndürür. Kimlik ile değer eşitliği aynı değildir. Karıştırma: type() — Bir nesnenin türünü verir. Python'da isimler farklı türde nesnelere yeniden bağlanabilir; bu dinamik tiplemedir."
+      },
+      {
+        "id": "2-17",
+        "module": "2.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nİki değişkenin aynı liste nesnesine bağlı olup olmadığı kontrol ediliyor.",
+        "opts": [
+          "id()",
+          "type()",
+          "Çoklu atama ve unpacking",
+          "Taban bölmesi (//)",
+          "Decimal"
+        ],
+        "correct": 0,
+        "explanation": "id(): Bir nesnenin yaşam süresince benzersiz kimliğini gösteren tamsayı döndürür. Kimlik ile değer eşitliği aynı değildir. Karıştırma: type() — Bir nesnenin türünü verir. Python'da isimler farklı türde nesnelere yeniden bağlanabilir; bu dinamik tiplemedir."
+      },
+      {
+        "id": "2-18",
+        "module": "2.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nBir nesnenin türünü verir. Python'da isimler farklı türde nesnelere yeniden bağlanabilir; bu dinamik tiplemedir.",
+        "opts": [
+          "id()",
+          "Çoklu atama ve unpacking",
+          "Taban bölmesi (//)",
+          "type()",
+          "Decimal"
+        ],
+        "correct": 3,
+        "explanation": "type(): Bir nesnenin türünü verir. Python'da isimler farklı türde nesnelere yeniden bağlanabilir; bu dinamik tiplemedir. Karıştırma: id() — Bir nesnenin yaşam süresince benzersiz kimliğini gösteren tamsayı döndürür. Kimlik ile değer eşitliği aynı değildir."
+      },
+      {
+        "id": "2-19",
+        "module": "2.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir girdinin str mi int mi olduğu inceleniyor.",
+        "opts": [
+          "id()",
+          "type()",
+          "Çoklu atama ve unpacking",
+          "Taban bölmesi (//)",
+          "Decimal"
+        ],
+        "correct": 1,
+        "explanation": "type(): Bir nesnenin türünü verir. Python'da isimler farklı türde nesnelere yeniden bağlanabilir; bu dinamik tiplemedir. Karıştırma: id() — Bir nesnenin yaşam süresince benzersiz kimliğini gösteren tamsayı döndürür. Kimlik ile değer eşitliği aynı değildir."
+      },
+      {
+        "id": "2-20",
+        "module": "2.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\na,b=(1,2) öğeleri ayrı isimlere bağlar; a,b=b,a takas yapabilir. Zincirli a=b=[] aynı değişebilir nesneyi paylaşır.",
+        "opts": [
+          "type()",
+          "Taban bölmesi (//)",
+          "id()",
+          "Decimal",
+          "Çoklu atama ve unpacking"
+        ],
+        "correct": 4,
+        "explanation": "Çoklu atama ve unpacking: a,b=(1,2) öğeleri ayrı isimlere bağlar; a,b=b,a takas yapabilir. Zincirli a=b=[] aynı değişebilir nesneyi paylaşır. Karıştırma: type() — Bir nesnenin türünü verir. Python'da isimler farklı türde nesnelere yeniden bağlanabilir; bu dinamik tiplemedir."
+      },
+      {
+        "id": "2-21",
+        "module": "2.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nBölümün aşağı yuvarlanmış sonucudur. Modulo ile a=(a//b)*b+a%b ilişkisi geçerlidir (b≠0; kayan noktalıda yuvarlama olabilir).",
+        "opts": [
+          "Çoklu atama ve unpacking",
+          "Decimal",
+          "Taban bölmesi (//)",
+          "type()",
+          "math.isclose"
+        ],
+        "correct": 2,
+        "explanation": "Taban bölmesi (//): Bölümün aşağı yuvarlanmış sonucudur. Modulo ile a=(a//b)*b+a%b ilişkisi geçerlidir (b≠0; kayan noktalıda yuvarlama olabilir). Karıştırma: Çoklu atama ve unpacking — a,b=(1,2) öğeleri ayrı isimlere bağlar; a,b=b,a takas yapabilir. Zincirli a=b=[] aynı değişebilir nesneyi paylaşır."
+      },
+      {
+        "id": "2-22",
+        "module": "2.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\n125 dakikanın tam saat sayısı, kalan dakika ile ayrı hesaplanıyor.",
+        "opts": [
+          "Taban bölmesi (//)",
+          "Çoklu atama ve unpacking",
+          "Decimal",
+          "type()",
+          "math.isclose"
+        ],
+        "correct": 0,
+        "explanation": "Taban bölmesi (//): Bölümün aşağı yuvarlanmış sonucudur. Modulo ile a=(a//b)*b+a%b ilişkisi geçerlidir (b≠0; kayan noktalıda yuvarlama olabilir). Karıştırma: Çoklu atama ve unpacking — a,b=(1,2) öğeleri ayrı isimlere bağlar; a,b=b,a takas yapabilir. Zincirli a=b=[] aynı değişebilir nesneyi paylaşır."
+      },
+      {
+        "id": "2-23",
+        "module": "2.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nOndalık aritmetik için standart kütüphane türüdür; para gibi ondalık hassasiyet gerektiren bağlamlarda str'den kurmak yaygın yöntemdir.",
+        "opts": [
+          "Taban bölmesi (//)",
+          "math.isclose",
+          "Çoklu atama ve unpacking",
+          "Decimal",
+          "isnumeric()"
+        ],
+        "correct": 3,
+        "explanation": "Decimal: Ondalık aritmetik için standart kütüphane türüdür; para gibi ondalık hassasiyet gerektiren bağlamlarda str'den kurmak yaygın yöntemdir. Karıştırma: Taban bölmesi (//) — Bölümün aşağı yuvarlanmış sonucudur. Modulo ile a=(a//b)*b+a%b ilişkisi geçerlidir (b≠0; kayan noktalıda yuvarlama olabilir)."
+      },
+      {
+        "id": "2-24",
+        "module": "2.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\n0,1 ve 0,2 ondalıklarının ikili float temsilinden kaynaklanan farkından kaçınılmak isteniyor.",
+        "opts": [
+          "Taban bölmesi (//)",
+          "Decimal",
+          "math.isclose",
+          "Çoklu atama ve unpacking",
+          "isnumeric()"
+        ],
+        "correct": 1,
+        "explanation": "Decimal: Ondalık aritmetik için standart kütüphane türüdür; para gibi ondalık hassasiyet gerektiren bağlamlarda str'den kurmak yaygın yöntemdir. Karıştırma: Taban bölmesi (//) — Bölümün aşağı yuvarlanmış sonucudur. Modulo ile a=(a//b)*b+a%b ilişkisi geçerlidir (b≠0; kayan noktalıda yuvarlama olabilir)."
+      },
+      {
+        "id": "2-25",
+        "module": "2.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nKayan noktalı sayıların belirtilen göreli ve mutlak toleranslar içinde yakın olup olmadığını kontrol eder.",
+        "opts": [
+          "Decimal",
+          "isnumeric()",
+          "Taban bölmesi (//)",
+          "join()",
+          "math.isclose"
+        ],
+        "correct": 4,
+        "explanation": "math.isclose: Kayan noktalı sayıların belirtilen göreli ve mutlak toleranslar içinde yakın olup olmadığını kontrol eder. Karıştırma: Decimal — Ondalık aritmetik için standart kütüphane türüdür; para gibi ondalık hassasiyet gerektiren bağlamlarda str'den kurmak yaygın yöntemdir."
+      },
+      {
+        "id": "2-26",
+        "module": "2.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nString içindeki bütün karakterler sayısal karakterse ve string boş değilse True döndürür. Negatif işaretli veya ondalıklı sayı girişini doğrulamak için tek başına yeterli değildir.",
+        "opts": [
+          "math.isclose",
+          "join()",
+          "isnumeric()",
+          "Decimal",
+          "f-string biçim belirteci"
+        ],
+        "correct": 2,
+        "explanation": "isnumeric(): String içindeki bütün karakterler sayısal karakterse ve string boş değilse True döndürür. Negatif işaretli veya ondalıklı sayı girişini doğrulamak için tek başına yeterli değildir. Karıştırma: math.isclose — Kayan noktalı sayıların belirtilen göreli ve mutlak toleranslar içinde yakın olup olmadığını kontrol eder."
+      },
+      {
+        "id": "2-27",
+        "module": "2.8",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir metnin sayısal karakterlerden oluşup oluşmadığı kontrol ediliyor.",
+        "opts": [
+          "isnumeric()",
+          "math.isclose",
+          "join()",
+          "Decimal",
+          "f-string biçim belirteci"
+        ],
+        "correct": 0,
+        "explanation": "isnumeric(): String içindeki bütün karakterler sayısal karakterse ve string boş değilse True döndürür. Negatif işaretli veya ondalıklı sayı girişini doğrulamak için tek başına yeterli değildir. Karıştırma: math.isclose — Kayan noktalı sayıların belirtilen göreli ve mutlak toleranslar içinde yakın olup olmadığını kontrol eder."
+      },
+      {
+        "id": "2-28",
+        "module": "2.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nAyraç string'i, bir iterable içindeki string öğelerini birleştirir. split ters yönde parçalama yapar; strip uçlardaki karakterleri temizler.",
+        "opts": [
+          "isnumeric()",
+          "f-string biçim belirteci",
+          "math.isclose",
+          "join()",
+          "Decimal"
+        ],
+        "correct": 3,
+        "explanation": "join(): Ayraç string'i, bir iterable içindeki string öğelerini birleştirir. split ters yönde parçalama yapar; strip uçlardaki karakterleri temizler. Karıştırma: isnumeric() — String içindeki bütün karakterler sayısal karakterse ve string boş değilse True döndürür. Negatif işaretli veya ondalıklı sayı girişini doğrulamak için tek başına yeterli değildir."
+      },
+      {
+        "id": "2-29",
+        "module": "2.8",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nİsim listesi aralarına virgül konularak tek metne dönüştürülüyor.",
+        "opts": [
+          "isnumeric()",
+          "join()",
+          "f-string biçim belirteci",
+          "math.isclose",
+          "Decimal"
+        ],
+        "correct": 1,
+        "explanation": "join(): Ayraç string'i, bir iterable içindeki string öğelerini birleştirir. split ters yönde parçalama yapar; strip uçlardaki karakterleri temizler. Karıştırma: isnumeric() — String içindeki bütün karakterler sayısal karakterse ve string boş değilse True döndürür. Negatif işaretli veya ondalıklı sayı girişini doğrulamak için tek başına yeterli değildir."
+      },
+      {
+        "id": "2-30",
+        "module": "2.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nf'{x:.2f}' sayı gösterimini iki ondalığa biçimler; değeri otomatik değiştirmez. input() str döndürür, print() sep ve end seçenekleriyle çıktıyı düzenler.",
+        "opts": [
+          "join()",
+          "isnumeric()",
+          "math.isclose",
+          "Decimal",
+          "f-string biçim belirteci"
+        ],
+        "correct": 4,
+        "explanation": "f-string biçim belirteci: f'{x:.2f}' sayı gösterimini iki ondalığa biçimler; değeri otomatik değiştirmez. input() str döndürür, print() sep ve end seçenekleriyle çıktıyı düzenler. Karıştırma: join() — Ayraç string'i, bir iterable içindeki string öğelerini birleştirir. split ters yönde parçalama yapar; strip uçlardaki karakterleri temizler."
       }
     ]
   },
@@ -727,6 +1293,65 @@
         "question": "Yukarıdaki kodda hata türü nedir, düzeltme için hangi bilgiye ihtiyaç var?",
         "solution": "TypeError oluşur; str ile int arasında bu toplama tanımlı değildir. Eğer amaç sayısal toplama ise int(deger)+2 = 17 olur. Ama metin birleştirmekse deger+str(2) = '152' olur. Doğru çözüm, beklenen iş kuralına bağlıdır; yalnızca hata mesajını susturmak yeterli değildir.",
         "everyday": "Faturada yanlış toplam varsa önce hangi satırdan geldiğini kontrol edersin. Traceback hatanın izini, debugger ise çalışırken değişkenlerin durumunu gösterir."
+      },
+      {
+        "n": "3.5",
+        "title": "Koşul çeşitleri, ternary ve match-case",
+        "pages": "90–96",
+        "everyday": "Bir üyelik kuralında en uygun durum seçilir; kısa iki seçenekli ifade ve birçok örüntü farklı biçimlerde yazılabilir.",
+        "question": "x=8 için 'çift' if x%2==0 else 'tek' nedir?",
+        "solution": "8%2=0 doğru; koşullu ifade 'çift' üretir. match-case ise bir değer veya yapısal örüntüye göre dal seçebilir.",
+        "code": [
+          "x = 8",
+          "etiket = 'çift' if x % 2 == 0 else 'tek'",
+          "print(etiket)"
+        ],
+        "paras": [
+          "Koşullu ifade (ternary): değer_if_true if koşul else değer_if_false biçiminde tek bir ifade sonucu üretir. Uzun koşullarda normal if daha okunabilir olabilir. Örnek: Geçme sınırına göre tek satırda 'Geçti' veya 'Kaldı' değeri atanıyor.",
+          "match/case: Python 3.10 ve sonrası yapısal örüntü eşleştirmesidir. case dalları değer, yapı ve koşul örüntülerini sınayabilir; case _ genel durum olabilir. Örnek: Bir mesajın türü ve içerdiği veri yapısına göre farklı işlem dalları seçiliyor.",
+          "elif zinciri: İlk doğru koşulun bloğunu yürütür, sonraki dallar atlanır. Bağımsız if bloklarında birden çok doğru blok çalışabilir. Örnek: Notu önce 90, ardından 80, ardından 70 sınırıyla karşılaştırıp tek bir derece atanıyor."
+        ],
+        "note": "Koşullu ifade (ternary) — değer_if_true if koşul else değer_if_false biçiminde tek bir ifade sonucu üretir. match/case — Python 3.10 ve sonrası yapısal örüntü eşleştirmesidir. elif zinciri — İlk doğru koşulun bloğunu yürütür, sonraki dallar atlanır."
+      },
+      {
+        "n": "3.6",
+        "title": "range, enumerate ve döngü izleme",
+        "pages": "97–105",
+        "everyday": "Sıralı odaları birer birer kontrol ederken oda değerine ek olarak kaçıncı kontrol olduğunu da tutabilirsin.",
+        "question": "range(2,9,3) hangi değerleri verir?",
+        "solution": "2,5,8. Başlangıç dahil, stop 9 hariçtir. enumerate ile öğenin yanında sıra numarası da alınır.",
+        "code": [
+          "for i, value in enumerate(['A', 'B'], start=1):",
+          "    print(i, value)",
+          "print(list(range(2, 9, 3)))"
+        ],
+        "paras": [
+          "range(): Başlangıç, hariç üst sınır ve adım ile tamsayı dizisini temsil eder; tüm değerleri liste halinde saklamak zorunda değildir. Adım sıfır olamaz. Örnek: 2'den 8'e kadar 3'er artan indeksler üretiliyor.",
+          "enumerate(): Yinelenebilir nesneden (sayaç, öğe) çiftleri üretir; start ile başlangıç sayacı seçilebilir. Örnek: Ürün adları aynı anda 1, 2, 3 sıra numarasıyla yazdırılıyor.",
+          "Birikimli toplam: Toplama değişkeni döngüden önce sıfırlanır; her tur önceki toplam üzerine yeni değer eklenir. Döngü içinde tekrar sıfırlamak birikimi bozar. Örnek: Bir sepetin her fiyatı daha önce hesaplanan toplamın üzerine ekleniyor."
+        ],
+        "note": "range() — Başlangıç, hariç üst sınır ve adım ile tamsayı dizisini temsil eder; tüm değerleri liste halinde saklamak zorunda değildir. enumerate() — Yinelenebilir nesneden (sayaç, öğe) çiftleri üretir; start ile başlangıç sayacı seçilebilir.. Birikimli toplam — Toplama değişkeni döngüden önce sıfırlanır; her tur önceki toplam üzerine yeni değer eklenir."
+      },
+      {
+        "n": "3.7",
+        "title": "break, continue, döngü else ve hata ayıklama",
+        "pages": "107–124",
+        "everyday": "Aranan belge bulununca bütün arama biter; uygunsuz belge atlanınca diğerleri işlenmeye devam eder.",
+        "question": "for döngüsündeki else ne zaman çalışır?",
+        "solution": "Döngü break ile çıkmadıysa normal tamamlanmada çalışır; boş iterable da normal tamamlanmadır. return veya istisna ile akış kesilirse else çalışmayabilir.",
+        "code": [
+          "for x in [2, 4, 6]:",
+          "    if x == 5:",
+          "        break",
+          "else:",
+          "    print('Bulunamadı')"
+        ],
+        "paras": [
+          "Döngü else: for veya while normal biçimde tamamlanırsa çalışır; break ile erken çıkıldığında atlanır. if-else ile karıştırılmamalıdır. Örnek: Arama hiçbir eşleşme bulmadan tüm listeyi bitirince 'bulunamadı' yazılıyor.",
+          "Continue tuzağı: Continue mevcut turun kalanını atlar. while'da sayaç güncellemesi atlanan bölümdeyse koşul değişmeyip sonsuz döngü oluşabilir. Örnek: Geçersiz kayıtta continue çalışıyor fakat sayaç hiç ilerlemiyor.",
+          "pdb ve breakpoint(): Programı durdurup değişken ve akışı incelemeye yarar. n sonraki satır, s çağrı içine adım, c devam; traceback hata zincirini gösterir. Örnek: Hatalı hesaplama sırasında kod belirli satırda durdurulup toplam ve sayaç değerleri inceleniyor."
+        ],
+        "note": "Döngü else — for veya while normal biçimde tamamlanırsa çalışır; break ile erken çıkıldığında atlanır. Continue tuzağı — Continue mevcut turun kalanını atlar. pdb ve breakpoint() — Programı durdurup değişken ve akışı incelemeye yarar."
       }
     ],
     "bank": [
@@ -954,6 +1579,231 @@
         ],
         "correct": 0,
         "explanation": "Debugger adım adım yürütmeyi denetler. step into çağrı ayrıntısına, next/step over aynı çağrı çerçevesindeki akışa odaklanır. c devam, q çıkış için kullanılabilir."
+      },
+      {
+        "id": "3-16",
+        "module": "3.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\ndeğer_if_true if koşul else değer_if_false biçiminde tek bir ifade sonucu üretir. Uzun koşullarda normal if daha okunabilir olabilir.",
+        "opts": [
+          "match/case",
+          "elif zinciri",
+          "range()",
+          "Koşullu ifade (ternary)",
+          "enumerate()"
+        ],
+        "correct": 3,
+        "explanation": "Koşullu ifade (ternary): değer_if_true if koşul else değer_if_false biçiminde tek bir ifade sonucu üretir. Uzun koşullarda normal if daha okunabilir olabilir. Karıştırma: match/case — Python 3.10 ve sonrası yapısal örüntü eşleştirmesidir. case dalları değer, yapı ve koşul örüntülerini sınayabilir; case _ genel durum olabilir."
+      },
+      {
+        "id": "3-17",
+        "module": "3.5",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nGeçme sınırına göre tek satırda 'Geçti' veya 'Kaldı' değeri atanıyor.",
+        "opts": [
+          "match/case",
+          "Koşullu ifade (ternary)",
+          "elif zinciri",
+          "range()",
+          "enumerate()"
+        ],
+        "correct": 1,
+        "explanation": "Koşullu ifade (ternary): değer_if_true if koşul else değer_if_false biçiminde tek bir ifade sonucu üretir. Uzun koşullarda normal if daha okunabilir olabilir. Karıştırma: match/case — Python 3.10 ve sonrası yapısal örüntü eşleştirmesidir. case dalları değer, yapı ve koşul örüntülerini sınayabilir; case _ genel durum olabilir."
+      },
+      {
+        "id": "3-18",
+        "module": "3.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nPython 3.10 ve sonrası yapısal örüntü eşleştirmesidir. case dalları değer, yapı ve koşul örüntülerini sınayabilir; case _ genel durum olabilir.",
+        "opts": [
+          "Koşullu ifade (ternary)",
+          "elif zinciri",
+          "range()",
+          "enumerate()",
+          "match/case"
+        ],
+        "correct": 4,
+        "explanation": "match/case: Python 3.10 ve sonrası yapısal örüntü eşleştirmesidir. case dalları değer, yapı ve koşul örüntülerini sınayabilir; case _ genel durum olabilir. Karıştırma: Koşullu ifade (ternary) — değer_if_true if koşul else değer_if_false biçiminde tek bir ifade sonucu üretir. Uzun koşullarda normal if daha okunabilir olabilir."
+      },
+      {
+        "id": "3-19",
+        "module": "3.5",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir mesajın türü ve içerdiği veri yapısına göre farklı işlem dalları seçiliyor.",
+        "opts": [
+          "Koşullu ifade (ternary)",
+          "elif zinciri",
+          "match/case",
+          "range()",
+          "enumerate()"
+        ],
+        "correct": 2,
+        "explanation": "match/case: Python 3.10 ve sonrası yapısal örüntü eşleştirmesidir. case dalları değer, yapı ve koşul örüntülerini sınayabilir; case _ genel durum olabilir. Karıştırma: Koşullu ifade (ternary) — değer_if_true if koşul else değer_if_false biçiminde tek bir ifade sonucu üretir. Uzun koşullarda normal if daha okunabilir olabilir."
+      },
+      {
+        "id": "3-20",
+        "module": "3.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nİlk doğru koşulun bloğunu yürütür, sonraki dallar atlanır. Bağımsız if bloklarında birden çok doğru blok çalışabilir.",
+        "opts": [
+          "elif zinciri",
+          "match/case",
+          "range()",
+          "Koşullu ifade (ternary)",
+          "enumerate()"
+        ],
+        "correct": 0,
+        "explanation": "elif zinciri: İlk doğru koşulun bloğunu yürütür, sonraki dallar atlanır. Bağımsız if bloklarında birden çok doğru blok çalışabilir. Karıştırma: match/case — Python 3.10 ve sonrası yapısal örüntü eşleştirmesidir. case dalları değer, yapı ve koşul örüntülerini sınayabilir; case _ genel durum olabilir."
+      },
+      {
+        "id": "3-21",
+        "module": "3.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nBaşlangıç, hariç üst sınır ve adım ile tamsayı dizisini temsil eder; tüm değerleri liste halinde saklamak zorunda değildir. Adım sıfır olamaz.",
+        "opts": [
+          "elif zinciri",
+          "enumerate()",
+          "match/case",
+          "range()",
+          "Birikimli toplam"
+        ],
+        "correct": 3,
+        "explanation": "range(): Başlangıç, hariç üst sınır ve adım ile tamsayı dizisini temsil eder; tüm değerleri liste halinde saklamak zorunda değildir. Adım sıfır olamaz. Karıştırma: elif zinciri — İlk doğru koşulun bloğunu yürütür, sonraki dallar atlanır. Bağımsız if bloklarında birden çok doğru blok çalışabilir."
+      },
+      {
+        "id": "3-22",
+        "module": "3.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\n2'den 8'e kadar 3'er artan indeksler üretiliyor.",
+        "opts": [
+          "elif zinciri",
+          "range()",
+          "enumerate()",
+          "match/case",
+          "Birikimli toplam"
+        ],
+        "correct": 1,
+        "explanation": "range(): Başlangıç, hariç üst sınır ve adım ile tamsayı dizisini temsil eder; tüm değerleri liste halinde saklamak zorunda değildir. Adım sıfır olamaz. Karıştırma: elif zinciri — İlk doğru koşulun bloğunu yürütür, sonraki dallar atlanır. Bağımsız if bloklarında birden çok doğru blok çalışabilir."
+      },
+      {
+        "id": "3-23",
+        "module": "3.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nYinelenebilir nesneden (sayaç, öğe) çiftleri üretir; start ile başlangıç sayacı seçilebilir.",
+        "opts": [
+          "range()",
+          "Birikimli toplam",
+          "elif zinciri",
+          "Döngü else",
+          "enumerate()"
+        ],
+        "correct": 4,
+        "explanation": "enumerate(): Yinelenebilir nesneden (sayaç, öğe) çiftleri üretir; start ile başlangıç sayacı seçilebilir. Karıştırma: range() — Başlangıç, hariç üst sınır ve adım ile tamsayı dizisini temsil eder; tüm değerleri liste halinde saklamak zorunda değildir. Adım sıfır olamaz."
+      },
+      {
+        "id": "3-24",
+        "module": "3.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nÜrün adları aynı anda 1, 2, 3 sıra numarasıyla yazdırılıyor.",
+        "opts": [
+          "range()",
+          "Birikimli toplam",
+          "enumerate()",
+          "elif zinciri",
+          "Döngü else"
+        ],
+        "correct": 2,
+        "explanation": "enumerate(): Yinelenebilir nesneden (sayaç, öğe) çiftleri üretir; start ile başlangıç sayacı seçilebilir. Karıştırma: range() — Başlangıç, hariç üst sınır ve adım ile tamsayı dizisini temsil eder; tüm değerleri liste halinde saklamak zorunda değildir. Adım sıfır olamaz."
+      },
+      {
+        "id": "3-25",
+        "module": "3.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nToplama değişkeni döngüden önce sıfırlanır; her tur önceki toplam üzerine yeni değer eklenir. Döngü içinde tekrar sıfırlamak birikimi bozar.",
+        "opts": [
+          "Birikimli toplam",
+          "enumerate()",
+          "Döngü else",
+          "range()",
+          "Continue tuzağı"
+        ],
+        "correct": 0,
+        "explanation": "Birikimli toplam: Toplama değişkeni döngüden önce sıfırlanır; her tur önceki toplam üzerine yeni değer eklenir. Döngü içinde tekrar sıfırlamak birikimi bozar. Karıştırma: enumerate() — Yinelenebilir nesneden (sayaç, öğe) çiftleri üretir; start ile başlangıç sayacı seçilebilir."
+      },
+      {
+        "id": "3-26",
+        "module": "3.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nfor veya while normal biçimde tamamlanırsa çalışır; break ile erken çıkıldığında atlanır. if-else ile karıştırılmamalıdır.",
+        "opts": [
+          "Birikimli toplam",
+          "Continue tuzağı",
+          "enumerate()",
+          "Döngü else",
+          "pdb ve breakpoint()"
+        ],
+        "correct": 3,
+        "explanation": "Döngü else: for veya while normal biçimde tamamlanırsa çalışır; break ile erken çıkıldığında atlanır. if-else ile karıştırılmamalıdır. Karıştırma: Birikimli toplam — Toplama değişkeni döngüden önce sıfırlanır; her tur önceki toplam üzerine yeni değer eklenir. Döngü içinde tekrar sıfırlamak birikimi bozar."
+      },
+      {
+        "id": "3-27",
+        "module": "3.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nArama hiçbir eşleşme bulmadan tüm listeyi bitirince 'bulunamadı' yazılıyor.",
+        "opts": [
+          "Birikimli toplam",
+          "Döngü else",
+          "Continue tuzağı",
+          "enumerate()",
+          "pdb ve breakpoint()"
+        ],
+        "correct": 1,
+        "explanation": "Döngü else: for veya while normal biçimde tamamlanırsa çalışır; break ile erken çıkıldığında atlanır. if-else ile karıştırılmamalıdır. Karıştırma: Birikimli toplam — Toplama değişkeni döngüden önce sıfırlanır; her tur önceki toplam üzerine yeni değer eklenir. Döngü içinde tekrar sıfırlamak birikimi bozar."
+      },
+      {
+        "id": "3-28",
+        "module": "3.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nContinue mevcut turun kalanını atlar. while'da sayaç güncellemesi atlanan bölümdeyse koşul değişmeyip sonsuz döngü oluşabilir.",
+        "opts": [
+          "Döngü else",
+          "pdb ve breakpoint()",
+          "Birikimli toplam",
+          "enumerate()",
+          "Continue tuzağı"
+        ],
+        "correct": 4,
+        "explanation": "Continue tuzağı: Continue mevcut turun kalanını atlar. while'da sayaç güncellemesi atlanan bölümdeyse koşul değişmeyip sonsuz döngü oluşabilir. Karıştırma: Döngü else — for veya while normal biçimde tamamlanırsa çalışır; break ile erken çıkıldığında atlanır. if-else ile karıştırılmamalıdır."
+      },
+      {
+        "id": "3-29",
+        "module": "3.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nGeçersiz kayıtta continue çalışıyor fakat sayaç hiç ilerlemiyor.",
+        "opts": [
+          "Döngü else",
+          "pdb ve breakpoint()",
+          "Continue tuzağı",
+          "Birikimli toplam",
+          "enumerate()"
+        ],
+        "correct": 2,
+        "explanation": "Continue tuzağı: Continue mevcut turun kalanını atlar. while'da sayaç güncellemesi atlanan bölümdeyse koşul değişmeyip sonsuz döngü oluşabilir. Karıştırma: Döngü else — for veya while normal biçimde tamamlanırsa çalışır; break ile erken çıkıldığında atlanır. if-else ile karıştırılmamalıdır."
+      },
+      {
+        "id": "3-30",
+        "module": "3.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nProgramı durdurup değişken ve akışı incelemeye yarar. n sonraki satır, s çağrı içine adım, c devam; traceback hata zincirini gösterir.",
+        "opts": [
+          "pdb ve breakpoint()",
+          "Continue tuzağı",
+          "Döngü else",
+          "Birikimli toplam",
+          "enumerate()"
+        ],
+        "correct": 0,
+        "explanation": "pdb ve breakpoint(): Programı durdurup değişken ve akışı incelemeye yarar. n sonraki satır, s çağrı içine adım, c devam; traceback hata zincirini gösterir. Karıştırma: Continue tuzağı — Continue mevcut turun kalanını atlar. while'da sayaç güncellemesi atlanan bölümdeyse koşul değişmeyip sonsuz döngü oluşabilir."
       }
     ]
   },
@@ -1068,6 +1918,70 @@
         "question": "Başka dosyada import rapor yazılırsa ekrana 30 gelir mi? Fonksiyon kullanılabilir mi?",
         "solution": "Hayır, normal import sırasında rapor modülünün __name__ değeri 'rapor' olur, korumalı blok çalışmaz. Fonksiyon tanımı yürütülür ve rapor.toplam([10,20]) şeklinde çağrılabilir. rapor.py doğrudan çalıştırılırsa korumalı blok çalışır ve 30 yazılır.",
         "everyday": "Bir evde tamir aletleri, mutfak gereçleri ve temizlik malzemeleri farklı dolaplarda bulunur. Modüller de kodu işlevine göre düzenler; import gerekli dolabı açmak gibidir."
+      },
+      {
+        "n": "4.6",
+        "title": "Docstring, help ve fonksiyon sözleşmesi",
+        "pages": "134–141",
+        "everyday": "Bir mutfak cihazının kullanım kılavuzu, cihazın ne beklediğini ve ne ürettiğini açıklar.",
+        "question": "Bir fonksiyonun açıklamasını çalışırken nasıl görürsün?",
+        "solution": "Fonksiyon gövdesinin ilk string'i docstring olabilir. help(fonksiyon) bunu gösterir; fonksiyon.__doc__ doğrudan dokümana erişir.",
+        "code": [
+          "def iki_kat(x):",
+          "    \"\"\"Girdinin iki katını döndürür.\"\"\"",
+          "    return 2 * x",
+          "help(iki_kat)"
+        ],
+        "paras": [
+          "Docstring: Fonksiyon, sınıf veya modülün ilk ifadesi olan dokümantasyon string'idir; __doc__ ile erişilebilir. Yorum satırından farklıdır. Örnek: Fonksiyonun girdisi, sonucu ve olası hataları üç tırnaklı açıklamada belgeleniyor.",
+          "help(): Python nesnesi veya adı hakkında etkileşimli yardım ve mevcut dokümantasyonu gösterir. Örnek: Bir metot kullanımını öğrenmek için terminalde o metodun açıklaması açılıyor.",
+          "DRY ve soyutlama: Don't Repeat Yourself tekrar eden mantığı tek yerde tutmayı önerir. Soyutlama uygulama ayrıntısını işlevin arkasında gizler. Örnek: Aynı hesaplama beş raporda kopyalanmak yerine tek yardımcı fonksiyona taşınıyor."
+        ],
+        "note": "Docstring — Fonksiyon, sınıf veya modülün ilk ifadesi olan dokümantasyon string'idir; __doc__ ile erişilebilir. help() — Python nesnesi veya adı hakkında etkileşimli yardım ve mevcut dokümantasyonu gösterir.. DRY ve soyutlama — Don't Repeat Yourself tekrar eden mantığı tek yerde tutmayı önerir."
+      },
+      {
+        "n": "4.7",
+        "title": "Parametre sırası, args ve değişebilir varsayılan",
+        "pages": "143–151",
+        "everyday": "Bir siparişte zorunlu ürün adı, isteğe bağlı boyut ve ek seçenekler ayrı biçimde alınabilir.",
+        "question": "def ekle(x, items=[]): ... neden riskli?",
+        "solution": "Varsayılan liste fonksiyon tanımlanırken bir kez oluşturulur. Çağrılar aynı listeyi paylaşabilir. items=None kullanıp gövdede yeni liste oluşturmak daha güvenlidir.",
+        "code": [
+          "def ekle(x, items=None):",
+          "    if items is None:",
+          "        items = []",
+          "    items.append(x)",
+          "    return items"
+        ],
+        "paras": [
+          "*args: Değişken sayıda ek konumsal argümanı tuple olarak toplar. Adı args olmak zorunda değildir; yıldız sözdizimi önemlidir. Örnek: Fonksiyona değişken sayıda ürün tutarı konumsal olarak aktarılıyor.",
+          "**kwargs: Ek anahtar sözcüklü argümanları dict olarak toplar. Çağrıda **sözlük anahtar-değer çiftlerini açabilir. Örnek: Fonksiyona oda=101, para='EUR' gibi değişken sayıda adlandırılmış seçenek veriliyor.",
+          "Değişebilir varsayılan tuzağı: Varsayılan parametre ifadesi tanım anında değerlendirilir. Liste veya dict gibi nesneler çağrılar arasında paylaşılabilir; None ile yeni nesne oluşturmak yaygın çözümdür. Örnek: Bir fonksiyonun önceki çağrıdaki öğeleri sonraki bağımsız çağrıya yanlışlıkla taşınmış."
+        ],
+        "note": "*args — Değişken sayıda ek konumsal argümanı tuple olarak toplar. **kwargs — Ek anahtar sözcüklü argümanları dict olarak toplar. Değişebilir varsayılan tuzağı — Varsayılan parametre ifadesi tanım anında değerlendirilir."
+      },
+      {
+        "n": "4.8",
+        "title": "Kapsam, closure ve modül arama",
+        "pages": "153–175",
+        "everyday": "Evdeki ortak dosya ile kişisel çekmece ayrıdır; başka dosyadan alınan araçların aranacağı dizinler de farklıdır.",
+        "question": "İç fonksiyon dış fonksiyondaki sayacı değiştirecek. global mi nonlocal mı?",
+        "solution": "nonlocal en yakın kapsayan fonksiyondaki isme atama yapar. global modül kapsamındaki isme bağlanır. Yalnız okuma için çoğu zaman deklarasyon gerekmez.",
+        "code": [
+          "def sayac():",
+          "    n = 0",
+          "    def artir():",
+          "        nonlocal n",
+          "        n += 1",
+          "        return n",
+          "    return artir"
+        ],
+        "paras": [
+          "LEGB kuralı: İsim arama sırası Local, Enclosing, Global, Builtins biçimindedir. Atama çoğu zaman yerel bağ oluşturur. Örnek: Bir iç fonksiyon önce kendi, sonra dış fonksiyon, sonra modül ve yerleşik isimlere bakıyor.",
+          "Closure: İç fonksiyonun dış fonksiyon kapsamındaki bağlara erişimi korumasıdır; dış çağrı bittikten sonra da kullanılabilir. Örnek: Fonksiyon çağrıları arasında kendi sayacını saklayan iç fonksiyon döndürülüyor.",
+          "sys.path ve __name__: sys.path modül arama yollarını taşır. __name__ doğrudan çalıştırılan modülde '__main__', import edilende modül adıdır; ana blok koruması yan etkileri önleyebilir. Örnek: Bir dosyanın örnek kodu yalnız doğrudan çalıştırılınca yürütülüyor, import edilince çalışmıyor."
+        ],
+        "note": "LEGB kuralı — İsim arama sırası Local, Enclosing, Global, Builtins biçimindedir. Closure — İç fonksiyonun dış fonksiyon kapsamındaki bağlara erişimi korumasıdır; dış çağrı bittikten sonra da kullanılabilir.. sys.path ve __name__ — sys.path modül arama yollarını taşır."
       }
     ],
     "bank": [
@@ -1295,6 +2209,231 @@
         ],
         "correct": 4,
         "explanation": "Doğrudan başlatılan modülde __name__ genellikle '__main__' olur. Import sırasında normal modül adı kullanılır; koruma başlatma kodunu yalnız doğrudan çalıştırmaya ayırır."
+      },
+      {
+        "id": "4-16",
+        "module": "4.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nFonksiyon, sınıf veya modülün ilk ifadesi olan dokümantasyon string'idir; __doc__ ile erişilebilir. Yorum satırından farklıdır.",
+        "opts": [
+          "help()",
+          "DRY ve soyutlama",
+          "*args",
+          "**kwargs",
+          "Docstring"
+        ],
+        "correct": 4,
+        "explanation": "Docstring: Fonksiyon, sınıf veya modülün ilk ifadesi olan dokümantasyon string'idir; __doc__ ile erişilebilir. Yorum satırından farklıdır. Karıştırma: help() — Python nesnesi veya adı hakkında etkileşimli yardım ve mevcut dokümantasyonu gösterir."
+      },
+      {
+        "id": "4-17",
+        "module": "4.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nFonksiyonun girdisi, sonucu ve olası hataları üç tırnaklı açıklamada belgeleniyor.",
+        "opts": [
+          "help()",
+          "DRY ve soyutlama",
+          "Docstring",
+          "*args",
+          "**kwargs"
+        ],
+        "correct": 2,
+        "explanation": "Docstring: Fonksiyon, sınıf veya modülün ilk ifadesi olan dokümantasyon string'idir; __doc__ ile erişilebilir. Yorum satırından farklıdır. Karıştırma: help() — Python nesnesi veya adı hakkında etkileşimli yardım ve mevcut dokümantasyonu gösterir."
+      },
+      {
+        "id": "4-18",
+        "module": "4.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nPython nesnesi veya adı hakkında etkileşimli yardım ve mevcut dokümantasyonu gösterir.",
+        "opts": [
+          "help()",
+          "Docstring",
+          "DRY ve soyutlama",
+          "*args",
+          "**kwargs"
+        ],
+        "correct": 0,
+        "explanation": "help(): Python nesnesi veya adı hakkında etkileşimli yardım ve mevcut dokümantasyonu gösterir. Karıştırma: Docstring — Fonksiyon, sınıf veya modülün ilk ifadesi olan dokümantasyon string'idir; __doc__ ile erişilebilir. Yorum satırından farklıdır."
+      },
+      {
+        "id": "4-19",
+        "module": "4.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir metot kullanımını öğrenmek için terminalde o metodun açıklaması açılıyor.",
+        "opts": [
+          "Docstring",
+          "DRY ve soyutlama",
+          "*args",
+          "help()",
+          "**kwargs"
+        ],
+        "correct": 3,
+        "explanation": "help(): Python nesnesi veya adı hakkında etkileşimli yardım ve mevcut dokümantasyonu gösterir. Karıştırma: Docstring — Fonksiyon, sınıf veya modülün ilk ifadesi olan dokümantasyon string'idir; __doc__ ile erişilebilir. Yorum satırından farklıdır."
+      },
+      {
+        "id": "4-20",
+        "module": "4.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nDon't Repeat Yourself tekrar eden mantığı tek yerde tutmayı önerir. Soyutlama uygulama ayrıntısını işlevin arkasında gizler.",
+        "opts": [
+          "help()",
+          "DRY ve soyutlama",
+          "*args",
+          "Docstring",
+          "**kwargs"
+        ],
+        "correct": 1,
+        "explanation": "DRY ve soyutlama: Don't Repeat Yourself tekrar eden mantığı tek yerde tutmayı önerir. Soyutlama uygulama ayrıntısını işlevin arkasında gizler. Karıştırma: help() — Python nesnesi veya adı hakkında etkileşimli yardım ve mevcut dokümantasyonu gösterir."
+      },
+      {
+        "id": "4-21",
+        "module": "4.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nDeğişken sayıda ek konumsal argümanı tuple olarak toplar. Adı args olmak zorunda değildir; yıldız sözdizimi önemlidir.",
+        "opts": [
+          "DRY ve soyutlama",
+          "**kwargs",
+          "help()",
+          "Değişebilir varsayılan tuzağı",
+          "*args"
+        ],
+        "correct": 4,
+        "explanation": "*args: Değişken sayıda ek konumsal argümanı tuple olarak toplar. Adı args olmak zorunda değildir; yıldız sözdizimi önemlidir. Karıştırma: DRY ve soyutlama — Don't Repeat Yourself tekrar eden mantığı tek yerde tutmayı önerir. Soyutlama uygulama ayrıntısını işlevin arkasında gizler."
+      },
+      {
+        "id": "4-22",
+        "module": "4.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nFonksiyona değişken sayıda ürün tutarı konumsal olarak aktarılıyor.",
+        "opts": [
+          "DRY ve soyutlama",
+          "**kwargs",
+          "*args",
+          "help()",
+          "Değişebilir varsayılan tuzağı"
+        ],
+        "correct": 2,
+        "explanation": "*args: Değişken sayıda ek konumsal argümanı tuple olarak toplar. Adı args olmak zorunda değildir; yıldız sözdizimi önemlidir. Karıştırma: DRY ve soyutlama — Don't Repeat Yourself tekrar eden mantığı tek yerde tutmayı önerir. Soyutlama uygulama ayrıntısını işlevin arkasında gizler."
+      },
+      {
+        "id": "4-23",
+        "module": "4.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nEk anahtar sözcüklü argümanları dict olarak toplar. Çağrıda **sözlük anahtar-değer çiftlerini açabilir.",
+        "opts": [
+          "**kwargs",
+          "*args",
+          "Değişebilir varsayılan tuzağı",
+          "DRY ve soyutlama",
+          "LEGB kuralı"
+        ],
+        "correct": 0,
+        "explanation": "**kwargs: Ek anahtar sözcüklü argümanları dict olarak toplar. Çağrıda **sözlük anahtar-değer çiftlerini açabilir. Karıştırma: *args — Değişken sayıda ek konumsal argümanı tuple olarak toplar. Adı args olmak zorunda değildir; yıldız sözdizimi önemlidir."
+      },
+      {
+        "id": "4-24",
+        "module": "4.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nFonksiyona oda=101, para='EUR' gibi değişken sayıda adlandırılmış seçenek veriliyor.",
+        "opts": [
+          "*args",
+          "Değişebilir varsayılan tuzağı",
+          "DRY ve soyutlama",
+          "**kwargs",
+          "LEGB kuralı"
+        ],
+        "correct": 3,
+        "explanation": "**kwargs: Ek anahtar sözcüklü argümanları dict olarak toplar. Çağrıda **sözlük anahtar-değer çiftlerini açabilir. Karıştırma: *args — Değişken sayıda ek konumsal argümanı tuple olarak toplar. Adı args olmak zorunda değildir; yıldız sözdizimi önemlidir."
+      },
+      {
+        "id": "4-25",
+        "module": "4.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nVarsayılan parametre ifadesi tanım anında değerlendirilir. Liste veya dict gibi nesneler çağrılar arasında paylaşılabilir; None ile yeni nesne oluşturmak yaygın çözümdür.",
+        "opts": [
+          "**kwargs",
+          "Değişebilir varsayılan tuzağı",
+          "LEGB kuralı",
+          "*args",
+          "Closure"
+        ],
+        "correct": 1,
+        "explanation": "Değişebilir varsayılan tuzağı: Varsayılan parametre ifadesi tanım anında değerlendirilir. Liste veya dict gibi nesneler çağrılar arasında paylaşılabilir; None ile yeni nesne oluşturmak yaygın çözümdür. Karıştırma: **kwargs — Ek anahtar sözcüklü argümanları dict olarak toplar. Çağrıda **sözlük anahtar-değer çiftlerini açabilir."
+      },
+      {
+        "id": "4-26",
+        "module": "4.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nİsim arama sırası Local, Enclosing, Global, Builtins biçimindedir. Atama çoğu zaman yerel bağ oluşturur.",
+        "opts": [
+          "Değişebilir varsayılan tuzağı",
+          "Closure",
+          "**kwargs",
+          "sys.path ve __name__",
+          "LEGB kuralı"
+        ],
+        "correct": 4,
+        "explanation": "LEGB kuralı: İsim arama sırası Local, Enclosing, Global, Builtins biçimindedir. Atama çoğu zaman yerel bağ oluşturur. Karıştırma: Değişebilir varsayılan tuzağı — Varsayılan parametre ifadesi tanım anında değerlendirilir. Liste veya dict gibi nesneler çağrılar arasında paylaşılabilir; None ile yeni nesne oluşturmak yaygın çözümdür."
+      },
+      {
+        "id": "4-27",
+        "module": "4.8",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir iç fonksiyon önce kendi, sonra dış fonksiyon, sonra modül ve yerleşik isimlere bakıyor.",
+        "opts": [
+          "Değişebilir varsayılan tuzağı",
+          "Closure",
+          "LEGB kuralı",
+          "**kwargs",
+          "sys.path ve __name__"
+        ],
+        "correct": 2,
+        "explanation": "LEGB kuralı: İsim arama sırası Local, Enclosing, Global, Builtins biçimindedir. Atama çoğu zaman yerel bağ oluşturur. Karıştırma: Değişebilir varsayılan tuzağı — Varsayılan parametre ifadesi tanım anında değerlendirilir. Liste veya dict gibi nesneler çağrılar arasında paylaşılabilir; None ile yeni nesne oluşturmak yaygın çözümdür."
+      },
+      {
+        "id": "4-28",
+        "module": "4.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nİç fonksiyonun dış fonksiyon kapsamındaki bağlara erişimi korumasıdır; dış çağrı bittikten sonra da kullanılabilir.",
+        "opts": [
+          "Closure",
+          "LEGB kuralı",
+          "sys.path ve __name__",
+          "Değişebilir varsayılan tuzağı",
+          "**kwargs"
+        ],
+        "correct": 0,
+        "explanation": "Closure: İç fonksiyonun dış fonksiyon kapsamındaki bağlara erişimi korumasıdır; dış çağrı bittikten sonra da kullanılabilir. Karıştırma: LEGB kuralı — İsim arama sırası Local, Enclosing, Global, Builtins biçimindedir. Atama çoğu zaman yerel bağ oluşturur."
+      },
+      {
+        "id": "4-29",
+        "module": "4.8",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nFonksiyon çağrıları arasında kendi sayacını saklayan iç fonksiyon döndürülüyor.",
+        "opts": [
+          "LEGB kuralı",
+          "sys.path ve __name__",
+          "Değişebilir varsayılan tuzağı",
+          "Closure",
+          "**kwargs"
+        ],
+        "correct": 3,
+        "explanation": "Closure: İç fonksiyonun dış fonksiyon kapsamındaki bağlara erişimi korumasıdır; dış çağrı bittikten sonra da kullanılabilir. Karıştırma: LEGB kuralı — İsim arama sırası Local, Enclosing, Global, Builtins biçimindedir. Atama çoğu zaman yerel bağ oluşturur."
+      },
+      {
+        "id": "4-30",
+        "module": "4.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nsys.path modül arama yollarını taşır. __name__ doğrudan çalıştırılan modülde '__main__', import edilende modül adıdır; ana blok koruması yan etkileri önleyebilir.",
+        "opts": [
+          "Closure",
+          "sys.path ve __name__",
+          "LEGB kuralı",
+          "Değişebilir varsayılan tuzağı",
+          "**kwargs"
+        ],
+        "correct": 1,
+        "explanation": "sys.path ve __name__: sys.path modül arama yollarını taşır. __name__ doğrudan çalıştırılan modülde '__main__', import edilende modül adıdır; ana blok koruması yan etkileri önleyebilir. Karıştırma: Closure — İç fonksiyonun dış fonksiyon kapsamındaki bağlara erişimi korumasıdır; dış çağrı bittikten sonra da kullanılabilir."
       }
     ]
   },
@@ -1382,6 +2521,66 @@
         "question": "Kod hangi kayıtları üretir, C neden görünmez ve raporlama açısından risk nedir?",
         "solution": "zip yalnız iki ikili üretir: ('A',20), ('B',30). C eşleşecek değer olmadığından atlanır. Sonuç {'A':20,'B':30} olur. Sessiz eksik veri riski vardır. strict=True ile eşit olmayan uzunluklar hata olarak saptanabilir; kayıtların anahtar üzerinden gerçekten uyumlu olduğu da ayrıca doğrulanmalıdır.",
         "everyday": "Ürün adları bir listede, fiyatları başka listede duruyorsa zip onları sıra sıra eşler. Sonuçtan bir sözlük oluşturup ürünü adıyla arayabilirsin."
+      },
+      {
+        "n": "5.5",
+        "title": "Liste metotları, referans ve kopya",
+        "pages": "184–192",
+        "everyday": "Bir alışveriş listesine yeni satır eklemekle başka bir listeyi tamamen kopyalamak aynı işlem değildir.",
+        "question": "a=[[1]]; b=a.copy(); b[0].append(2) sonrası a nedir?",
+        "solution": "Sığ kopya dış listeyi ayırır fakat iç listeyi paylaşır. a=[[1,2]]. İç nesneleri de ayırmak için uygun durumda copy.deepcopy kullanılır.",
+        "code": [
+          "import copy",
+          "a = [[1]]",
+          "b = a.copy()",
+          "b[0].append(2)",
+          "print(a)"
+        ],
+        "paras": [
+          "append ve extend: append tek nesneyi sona ekler; extend iterable içindeki öğeleri ayrı ayrı sona ekler. İkisi listeyi yerinde değiştirir. Örnek: Bir listeye diğer listeyi tek alt liste olarak eklemek yerine her ürününü ayrı öğe olarak eklemek isteniyor.",
+          "sort() ve sorted(): list.sort mevcut listeyi yerinde sıralar ve None döndürür; sorted yeni liste oluşturur. key ve reverse seçenekleri vardır. Örnek: Sıralı bir rapor hazırlanırken özgün kayıt listesinin sırası korunmak isteniyor.",
+          "Sığ ve derin kopya: Sığ kopya dış koleksiyonu yeniden oluşturur, iç referansları paylaşabilir. deepcopy iç içe nesneleri de kopyalamaya çalışır. Örnek: Bir alt liste değişince kopya ve özgün listenin ikisi de değişiyor."
+        ],
+        "note": "append ve extend — append tek nesneyi sona ekler; extend iterable içindeki öğeleri ayrı ayrı sona ekler. sort() ve sorted() — list.sort mevcut listeyi yerinde sıralar ve None döndürür; sorted yeni liste oluşturur. Sığ ve derin kopya — Sığ kopya dış koleksiyonu yeniden oluşturur, iç referansları paylaşabilir."
+      },
+      {
+        "n": "5.6",
+        "title": "Sözlük ve küme metotları",
+        "pages": "194–201",
+        "everyday": "Bir telefon rehberinde isim anahtar, numara değerdir; benzersiz müşteri kimlikleri kümede tutulabilir.",
+        "question": "d={'a':1,'b':2}; d.popitem() ne yapar?",
+        "solution": "Python 3.7+ sözlükte son eklenen çift ('b',2) kaldırılır ve döner. get olmayan anahtar için varsayılan verebilir; pop anahtarla siler.",
+        "code": [
+          "d = {'a': 1, 'b': 2}",
+          "print(d.get('c', 0))",
+          "print(d.popitem())"
+        ],
+        "paras": [
+          "dict.get(): Anahtar varsa değeri, yoksa belirtilen varsayılanı (belirtilmezse None) döndürür. İndeksleyici gibi KeyError oluşturmaz ve ekleme yapmaz. Örnek: Eksik ürün kodunda hata yerine varsayılan 0 görüntüleniyor.",
+          "dict.popitem(): Sözlükteki son eklenen anahtar-değer çiftini kaldırıp döndürür (Python 3.7+); boş sözlükte KeyError verir. Örnek: Sözlüğe en son eklenen kayıt anahtarı ve değeriyle birlikte çıkarılıyor.",
+          "set.remove ve discard: remove öğe yoksa KeyError verir; discard öğe yoksa işlem yapmadan döner. Küme üyeleri hashlenebilir olmalıdır. Örnek: Bulunmayan bir ülke kodunu silme denemesinde hata oluşturmayan metot tercih ediliyor."
+        ],
+        "note": "dict.get() — Anahtar varsa değeri, yoksa belirtilen varsayılanı (belirtilmezse None) döndürür. dict.popitem() — Sözlükteki son eklenen anahtar-değer çiftini kaldırıp döndürür (Python 3.7+); boş sözlükte KeyError verir.. set.remove ve discard — remove öğe yoksa KeyError verir; discard öğe yoksa işlem yapmadan döner."
+      },
+      {
+        "n": "5.7",
+        "title": "Comprehension, generator ve zip",
+        "pages": "203–219",
+        "everyday": "Bir raporun filtrelenmiş kayıtlarını hemen listelemekle gerektiğinde sırayla üretmek farklı bellek kullanabilir.",
+        "question": "[x*x for x in range(5) if x%2==0] sonucu nedir?",
+        "solution": "0,2,4 seçilir; kareleri [0,4,16]. Sondaki if filtredir; x if koşul else y başta olursa koşullu dönüşüm olur.",
+        "code": [
+          "print([x*x for x in range(5) if x % 2 == 0])",
+          "keys = ['a', 'b']",
+          "values = [10, 20]",
+          "print(dict(zip(keys, values)))"
+        ],
+        "paras": [
+          "Comprehension filtresi: [ifade for x in iterable if koşul] yalnız koşulu sağlayan öğelerden sonuç oluşturur. Sözlük ve küme comprehension biçimleri de vardır. Örnek: Sadece pozitif fiyatların yüzde artışlı karşılıkları yeni listeye alınıyor.",
+          "Generator expression: (ifade for x in iterable) sonuçları talep edildikçe üretir; genel olarak tek geçişlidir ve tüm listeyi baştan kurmaz. Örnek: Büyük dosyadaki kayıtlar gerektiğinde birer birer dönüştürülüyor.",
+          "zip(): Yinelenebilirleri paralel eşleyip tuple'lar üretir. Varsayılan olarak en kısa girdide biter; strict=True uzunluk uyuşmazlığında hata verir. Örnek: Ürün isimleri ile fiyatlar eşleştirilerek sözlük oluşturuluyor."
+        ],
+        "note": "Comprehension filtresi — [ifade for x in iterable if koşul] yalnız koşulu sağlayan öğelerden sonuç oluşturur. Generator expression — (ifade for x in iterable) sonuçları talep edildikçe üretir; genel olarak tek geçişlidir ve tüm listeyi baştan kurmaz.. zip() — Yinelenebilirleri paralel eşleyip tuple'lar üretir."
       }
     ],
     "bank": [
@@ -1609,6 +2808,231 @@
         ],
         "correct": 0,
         "explanation": "Dict anahtar-değer ilişkisini açık biçimde temsil eder. Set yalnızca üyeliği, list/tuple konum temelli sıralı kayıtları sağlar. Tekil kimlik üzerinden değer bulma dict'in doğal kullanım alanıdır."
+      },
+      {
+        "id": "5-16",
+        "module": "5.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nappend tek nesneyi sona ekler; extend iterable içindeki öğeleri ayrı ayrı sona ekler. İkisi listeyi yerinde değiştirir.",
+        "opts": [
+          "append ve extend",
+          "sort() ve sorted()",
+          "Sığ ve derin kopya",
+          "dict.get()",
+          "dict.popitem()"
+        ],
+        "correct": 0,
+        "explanation": "append ve extend: append tek nesneyi sona ekler; extend iterable içindeki öğeleri ayrı ayrı sona ekler. İkisi listeyi yerinde değiştirir. Karıştırma: sort() ve sorted() — list.sort mevcut listeyi yerinde sıralar ve None döndürür; sorted yeni liste oluşturur. key ve reverse seçenekleri vardır."
+      },
+      {
+        "id": "5-17",
+        "module": "5.5",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir listeye diğer listeyi tek alt liste olarak eklemek yerine her ürününü ayrı öğe olarak eklemek isteniyor.",
+        "opts": [
+          "sort() ve sorted()",
+          "Sığ ve derin kopya",
+          "dict.get()",
+          "append ve extend",
+          "dict.popitem()"
+        ],
+        "correct": 3,
+        "explanation": "append ve extend: append tek nesneyi sona ekler; extend iterable içindeki öğeleri ayrı ayrı sona ekler. İkisi listeyi yerinde değiştirir. Karıştırma: sort() ve sorted() — list.sort mevcut listeyi yerinde sıralar ve None döndürür; sorted yeni liste oluşturur. key ve reverse seçenekleri vardır."
+      },
+      {
+        "id": "5-18",
+        "module": "5.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nlist.sort mevcut listeyi yerinde sıralar ve None döndürür; sorted yeni liste oluşturur. key ve reverse seçenekleri vardır.",
+        "opts": [
+          "append ve extend",
+          "sort() ve sorted()",
+          "Sığ ve derin kopya",
+          "dict.get()",
+          "dict.popitem()"
+        ],
+        "correct": 1,
+        "explanation": "sort() ve sorted(): list.sort mevcut listeyi yerinde sıralar ve None döndürür; sorted yeni liste oluşturur. key ve reverse seçenekleri vardır. Karıştırma: append ve extend — append tek nesneyi sona ekler; extend iterable içindeki öğeleri ayrı ayrı sona ekler. İkisi listeyi yerinde değiştirir."
+      },
+      {
+        "id": "5-19",
+        "module": "5.5",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nSıralı bir rapor hazırlanırken özgün kayıt listesinin sırası korunmak isteniyor.",
+        "opts": [
+          "append ve extend",
+          "Sığ ve derin kopya",
+          "dict.get()",
+          "dict.popitem()",
+          "sort() ve sorted()"
+        ],
+        "correct": 4,
+        "explanation": "sort() ve sorted(): list.sort mevcut listeyi yerinde sıralar ve None döndürür; sorted yeni liste oluşturur. key ve reverse seçenekleri vardır. Karıştırma: append ve extend — append tek nesneyi sona ekler; extend iterable içindeki öğeleri ayrı ayrı sona ekler. İkisi listeyi yerinde değiştirir."
+      },
+      {
+        "id": "5-20",
+        "module": "5.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nSığ kopya dış koleksiyonu yeniden oluşturur, iç referansları paylaşabilir. deepcopy iç içe nesneleri de kopyalamaya çalışır.",
+        "opts": [
+          "sort() ve sorted()",
+          "dict.get()",
+          "Sığ ve derin kopya",
+          "append ve extend",
+          "dict.popitem()"
+        ],
+        "correct": 2,
+        "explanation": "Sığ ve derin kopya: Sığ kopya dış koleksiyonu yeniden oluşturur, iç referansları paylaşabilir. deepcopy iç içe nesneleri de kopyalamaya çalışır. Karıştırma: sort() ve sorted() — list.sort mevcut listeyi yerinde sıralar ve None döndürür; sorted yeni liste oluşturur. key ve reverse seçenekleri vardır."
+      },
+      {
+        "id": "5-21",
+        "module": "5.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nAnahtar varsa değeri, yoksa belirtilen varsayılanı (belirtilmezse None) döndürür. İndeksleyici gibi KeyError oluşturmaz ve ekleme yapmaz.",
+        "opts": [
+          "dict.get()",
+          "Sığ ve derin kopya",
+          "dict.popitem()",
+          "sort() ve sorted()",
+          "set.remove ve discard"
+        ],
+        "correct": 0,
+        "explanation": "dict.get(): Anahtar varsa değeri, yoksa belirtilen varsayılanı (belirtilmezse None) döndürür. İndeksleyici gibi KeyError oluşturmaz ve ekleme yapmaz. Karıştırma: Sığ ve derin kopya — Sığ kopya dış koleksiyonu yeniden oluşturur, iç referansları paylaşabilir. deepcopy iç içe nesneleri de kopyalamaya çalışır."
+      },
+      {
+        "id": "5-22",
+        "module": "5.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nEksik ürün kodunda hata yerine varsayılan 0 görüntüleniyor.",
+        "opts": [
+          "Sığ ve derin kopya",
+          "dict.popitem()",
+          "sort() ve sorted()",
+          "dict.get()",
+          "set.remove ve discard"
+        ],
+        "correct": 3,
+        "explanation": "dict.get(): Anahtar varsa değeri, yoksa belirtilen varsayılanı (belirtilmezse None) döndürür. İndeksleyici gibi KeyError oluşturmaz ve ekleme yapmaz. Karıştırma: Sığ ve derin kopya — Sığ kopya dış koleksiyonu yeniden oluşturur, iç referansları paylaşabilir. deepcopy iç içe nesneleri de kopyalamaya çalışır."
+      },
+      {
+        "id": "5-23",
+        "module": "5.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nSözlükteki son eklenen anahtar-değer çiftini kaldırıp döndürür (Python 3.7+); boş sözlükte KeyError verir.",
+        "opts": [
+          "dict.get()",
+          "dict.popitem()",
+          "set.remove ve discard",
+          "Sığ ve derin kopya",
+          "Comprehension filtresi"
+        ],
+        "correct": 1,
+        "explanation": "dict.popitem(): Sözlükteki son eklenen anahtar-değer çiftini kaldırıp döndürür (Python 3.7+); boş sözlükte KeyError verir. Karıştırma: dict.get() — Anahtar varsa değeri, yoksa belirtilen varsayılanı (belirtilmezse None) döndürür. İndeksleyici gibi KeyError oluşturmaz ve ekleme yapmaz."
+      },
+      {
+        "id": "5-24",
+        "module": "5.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nSözlüğe en son eklenen kayıt anahtarı ve değeriyle birlikte çıkarılıyor.",
+        "opts": [
+          "dict.get()",
+          "set.remove ve discard",
+          "Sığ ve derin kopya",
+          "Comprehension filtresi",
+          "dict.popitem()"
+        ],
+        "correct": 4,
+        "explanation": "dict.popitem(): Sözlükteki son eklenen anahtar-değer çiftini kaldırıp döndürür (Python 3.7+); boş sözlükte KeyError verir. Karıştırma: dict.get() — Anahtar varsa değeri, yoksa belirtilen varsayılanı (belirtilmezse None) döndürür. İndeksleyici gibi KeyError oluşturmaz ve ekleme yapmaz."
+      },
+      {
+        "id": "5-25",
+        "module": "5.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nremove öğe yoksa KeyError verir; discard öğe yoksa işlem yapmadan döner. Küme üyeleri hashlenebilir olmalıdır.",
+        "opts": [
+          "dict.popitem()",
+          "Comprehension filtresi",
+          "set.remove ve discard",
+          "dict.get()",
+          "Generator expression"
+        ],
+        "correct": 2,
+        "explanation": "set.remove ve discard: remove öğe yoksa KeyError verir; discard öğe yoksa işlem yapmadan döner. Küme üyeleri hashlenebilir olmalıdır. Karıştırma: dict.popitem() — Sözlükteki son eklenen anahtar-değer çiftini kaldırıp döndürür (Python 3.7+); boş sözlükte KeyError verir."
+      },
+      {
+        "id": "5-26",
+        "module": "5.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\n[ifade for x in iterable if koşul] yalnız koşulu sağlayan öğelerden sonuç oluşturur. Sözlük ve küme comprehension biçimleri de vardır.",
+        "opts": [
+          "Comprehension filtresi",
+          "set.remove ve discard",
+          "Generator expression",
+          "dict.popitem()",
+          "zip()"
+        ],
+        "correct": 0,
+        "explanation": "Comprehension filtresi: [ifade for x in iterable if koşul] yalnız koşulu sağlayan öğelerden sonuç oluşturur. Sözlük ve küme comprehension biçimleri de vardır. Karıştırma: set.remove ve discard — remove öğe yoksa KeyError verir; discard öğe yoksa işlem yapmadan döner. Küme üyeleri hashlenebilir olmalıdır."
+      },
+      {
+        "id": "5-27",
+        "module": "5.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nSadece pozitif fiyatların yüzde artışlı karşılıkları yeni listeye alınıyor.",
+        "opts": [
+          "set.remove ve discard",
+          "Generator expression",
+          "dict.popitem()",
+          "Comprehension filtresi",
+          "zip()"
+        ],
+        "correct": 3,
+        "explanation": "Comprehension filtresi: [ifade for x in iterable if koşul] yalnız koşulu sağlayan öğelerden sonuç oluşturur. Sözlük ve küme comprehension biçimleri de vardır. Karıştırma: set.remove ve discard — remove öğe yoksa KeyError verir; discard öğe yoksa işlem yapmadan döner. Küme üyeleri hashlenebilir olmalıdır."
+      },
+      {
+        "id": "5-28",
+        "module": "5.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\n(ifade for x in iterable) sonuçları talep edildikçe üretir; genel olarak tek geçişlidir ve tüm listeyi baştan kurmaz.",
+        "opts": [
+          "Comprehension filtresi",
+          "Generator expression",
+          "zip()",
+          "set.remove ve discard",
+          "dict.popitem()"
+        ],
+        "correct": 1,
+        "explanation": "Generator expression: (ifade for x in iterable) sonuçları talep edildikçe üretir; genel olarak tek geçişlidir ve tüm listeyi baştan kurmaz. Karıştırma: Comprehension filtresi — [ifade for x in iterable if koşul] yalnız koşulu sağlayan öğelerden sonuç oluşturur. Sözlük ve küme comprehension biçimleri de vardır."
+      },
+      {
+        "id": "5-29",
+        "module": "5.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBüyük dosyadaki kayıtlar gerektiğinde birer birer dönüştürülüyor.",
+        "opts": [
+          "Comprehension filtresi",
+          "zip()",
+          "set.remove ve discard",
+          "dict.popitem()",
+          "Generator expression"
+        ],
+        "correct": 4,
+        "explanation": "Generator expression: (ifade for x in iterable) sonuçları talep edildikçe üretir; genel olarak tek geçişlidir ve tüm listeyi baştan kurmaz. Karıştırma: Comprehension filtresi — [ifade for x in iterable if koşul] yalnız koşulu sağlayan öğelerden sonuç oluşturur. Sözlük ve küme comprehension biçimleri de vardır."
+      },
+      {
+        "id": "5-30",
+        "module": "5.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nYinelenebilirleri paralel eşleyip tuple'lar üretir. Varsayılan olarak en kısa girdide biter; strict=True uzunluk uyuşmazlığında hata verir.",
+        "opts": [
+          "Generator expression",
+          "Comprehension filtresi",
+          "zip()",
+          "set.remove ve discard",
+          "dict.popitem()"
+        ],
+        "correct": 2,
+        "explanation": "zip(): Yinelenebilirleri paralel eşleyip tuple'lar üretir. Varsayılan olarak en kısa girdide biter; strict=True uzunluk uyuşmazlığında hata verir. Karıştırma: Generator expression — (ifade for x in iterable) sonuçları talep edildikçe üretir; genel olarak tek geçişlidir ve tüm listeyi baştan kurmaz."
       }
     ]
   },
@@ -1717,6 +3141,63 @@
         "question": "Ortalama ve medyan nedir? Tipik geliri anlamak için neden medyan daha açıklayıcı olabilir?",
         "solution": "Toplam 1460, beş gözlem olduğundan ortalama 292'dir. Sıralı veri ortasında 120 bulunur, medyan 120'dir. 1000 değeri ortalamayı yükseltir fakat orta konumu değiştirmez. Tipik işlem için medyan daha temsil edici olabilir; toplam gelir gibi başka bir amaç için ortalama yine önemli olabilir.",
         "everyday": "Bir sokaktaki çoğu kiralık ev benzer fiyatlı, tek bir lüks villa çok pahalıysa ortalama yükselir. Medyan tipik değeri bu durumda daha iyi temsil edebilir."
+      },
+      {
+        "n": "6.6",
+        "title": "Dosya modları, encoding ve CSV ayrıntıları",
+        "pages": "228–242",
+        "everyday": "Bir defteri okumak, üzerine yazmak veya sonuna yeni not eklemek farklı işlemlerdir.",
+        "question": "open('rapor.txt','w') mevcut dosyaya ne yapar?",
+        "solution": "Başarıyla açılırsa mevcut içeriği kesip sıfırlar. 'a' sona ekler; 'x' yalnız yoksa oluşturur. with bloktan çıkarken dosyayı kapatır.",
+        "code": [
+          "with open('rapor.txt', 'a', encoding='utf-8') as f:",
+          "    f.write('Yeni satır\\n')"
+        ],
+        "paras": [
+          "Dosya açma modları: r okuma, w keserek yazma, a sona ekleme, x yalnız yeni dosya oluşturma; b ikili, + okuma/yazma ekler. Örnek: Var olan bir günlük dosyasındaki eski kayıtlar korunarak yeni kayıt sona yazılıyor.",
+          "encoding ve newline: Metin dosyasında karakterlerin byte dönüşümünü encoding belirler. CSV'de newline='' kullanmak satır sonu işleme çakışmasını azaltır. Örnek: Türkçe karakterler doğru okunuyor ve CSV'de fazladan boş satırlar önleniyor.",
+          "CSV DictReader ve DictWriter: DictReader satırları başlıklarla eşleyip sözlük üretir; DictWriter fieldnames üzerinden sözlükleri satıra yazar. CSV değerleri okunduğunda çoğu zaman metindir. Örnek: Satırdaki fiyat alanına sıra numarası yerine sütun adıyla erişiliyor."
+        ],
+        "note": "Dosya açma modları — r okuma, w keserek yazma, a sona ekleme, x yalnız yeni dosya oluşturma; b ikili, + okuma/yazma ekler.. encoding ve newline — Metin dosyasında karakterlerin byte dönüşümünü encoding belirler. CSV DictReader ve DictWriter — DictReader satırları başlıklarla eşleyip sözlük üretir; DictWriter fieldnames üzerinden sözlükleri satıra yazar."
+      },
+      {
+        "n": "6.7",
+        "title": "JSON ve istisna akışının ayrıntıları",
+        "pages": "239–251",
+        "everyday": "Bir ayarı metin olarak göndermekle dosyaya kaydetmek farklı arayüz gerektirir. Hata olursa kontrollü alternatif yol seçilebilir.",
+        "question": "json.dumps ile json.dump farkı nedir?",
+        "solution": "dumps JSON string üretir; dump açık dosya benzeri nesneye yazar. loads string'i, load dosyayı çözer.",
+        "code": [
+          "import json",
+          "s = json.dumps({'oda': 101}, ensure_ascii=False)",
+          "print(json.loads(s))"
+        ],
+        "paras": [
+          "JSON dump/dumps ve load/loads: dump ve load dosya akışıyla; dumps ve loads string/uygun byte girdileriyle çalışır. JSON null ↔ None, true ↔ True, array ↔ list dönüşür. Örnek: Python sözlüğü dosya oluşturmadan ağdan gönderilecek JSON metnine dönüştürülüyor.",
+          "EAFP ve LBYL: EAFP işlemi deneyip uygun istisnayı yakalamaya, LBYL ön koşulu işlemden önce kontrol etmeye dayanır. Seçim bağlama bağlıdır. Örnek: Dosya doğrudan açılmaya çalışılıyor, FileNotFoundError özel olarak yakalanıyor.",
+          "raise ve exception chaining: raise istisna fırlatır; except içinde çıplak raise aynı istisnayı yeniden fırlatabilir. raise YeniHata from eski_hata neden ilişkisini belirtir. Örnek: Alt seviye hata iş bağlamına uygun yeni istisnaya dönüştürülürken özgün neden korunuyor."
+        ],
+        "note": "JSON dump/dumps ve load/loads — dump ve load dosya akışıyla; dumps ve loads string/uygun byte girdileriyle çalışır. EAFP ve LBYL — EAFP işlemi deneyip uygun istisnayı yakalamaya, LBYL ön koşulu işlemden önce kontrol etmeye dayanır. raise ve exception chaining — raise istisna fırlatır; except içinde çıplak raise aynı istisnayı yeniden fırlatabilir."
+      },
+      {
+        "n": "6.8",
+        "title": "Standart kütüphane ve statistics ayrımları",
+        "pages": "253–268",
+        "everyday": "Bir raporda tarihleri çevirmek, rastgele örnek seçmek ve dağılımı hesaplamak ayrı araçlarla yapılır.",
+        "question": "strftime ve strptime farkı? stdev ve pstdev farkı?",
+        "solution": "strftime tarihi metne, strptime metni datetime'a çevirir. stdev örneklem, pstdev anakütle standart sapmasıdır; payda farklıdır.",
+        "code": [
+          "from datetime import datetime",
+          "from statistics import mean, stdev, pstdev",
+          "d = datetime.strptime('2026-12-08', '%Y-%m-%d')",
+          "print(d.strftime('%d.%m.%Y'))"
+        ],
+        "paras": [
+          "datetime.strftime / strptime: strftime tarih/saat nesnesini belirli biçimde metne dönüştürür; strptime biçim kurallarına göre metni datetime nesnesine çözümler. timedelta süreyi temsil eder. Örnek: '2026-12-08' metni tarih nesnesine çevrilip başka biçimde raporlanıyor.",
+          "random.seed(): Sözde rastgele üreticinin başlangıç durumunu belirleyerek aynı koşullarda deneylerin tekrarlanmasına yardım eder. Güvenlik amaçlı rastgelelik için random kullanılmaz. Örnek: Testte aynı örneklerin yeniden seçilebilmesi için sabit başlangıç değeri veriliyor.",
+          "statistics stdev / pstdev: stdev örneklem standart sapmasını, pstdev anakütle standart sapmasını hesaplar. variance/pvariance kareli karşılıkları; quantiles bölme noktalarını verir. Örnek: Verinin tamamı değil bir örneklem üzerinden dağılım ölçüsü hesaplanıyor."
+        ],
+        "note": "datetime.strftime / strptime — strftime tarih/saat nesnesini belirli biçimde metne dönüştürür; strptime biçim kurallarına göre metni datetime nesnesine çözümler. random.seed() — Sözde rastgele üreticinin başlangıç durumunu belirleyerek aynı koşullarda deneylerin tekrarlanmasına yardım eder. statistics stdev / pstdev — stdev örneklem standart sapmasını, pstdev anakütle standart sapmasını hesaplar."
       }
     ],
     "bank": [
@@ -1944,6 +3425,231 @@
         ],
         "correct": 3,
         "explanation": "multimode en yüksek sıklığı paylaşan bütün değerleri döndürür. mode güncel Python'da eşitlik halinde ilk karşılaşılan modu döndürebilir. Ortalama ve yayılım farklı ölçülerdir."
+      },
+      {
+        "id": "6-16",
+        "module": "6.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nr okuma, w keserek yazma, a sona ekleme, x yalnız yeni dosya oluşturma; b ikili, + okuma/yazma ekler.",
+        "opts": [
+          "encoding ve newline",
+          "Dosya açma modları",
+          "CSV DictReader ve DictWriter",
+          "JSON dump/dumps ve load/loads",
+          "EAFP ve LBYL"
+        ],
+        "correct": 1,
+        "explanation": "Dosya açma modları: r okuma, w keserek yazma, a sona ekleme, x yalnız yeni dosya oluşturma; b ikili, + okuma/yazma ekler. Karıştırma: encoding ve newline — Metin dosyasında karakterlerin byte dönüşümünü encoding belirler. CSV'de newline='' kullanmak satır sonu işleme çakışmasını azaltır."
+      },
+      {
+        "id": "6-17",
+        "module": "6.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nVar olan bir günlük dosyasındaki eski kayıtlar korunarak yeni kayıt sona yazılıyor.",
+        "opts": [
+          "encoding ve newline",
+          "CSV DictReader ve DictWriter",
+          "JSON dump/dumps ve load/loads",
+          "EAFP ve LBYL",
+          "Dosya açma modları"
+        ],
+        "correct": 4,
+        "explanation": "Dosya açma modları: r okuma, w keserek yazma, a sona ekleme, x yalnız yeni dosya oluşturma; b ikili, + okuma/yazma ekler. Karıştırma: encoding ve newline — Metin dosyasında karakterlerin byte dönüşümünü encoding belirler. CSV'de newline='' kullanmak satır sonu işleme çakışmasını azaltır."
+      },
+      {
+        "id": "6-18",
+        "module": "6.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nMetin dosyasında karakterlerin byte dönüşümünü encoding belirler. CSV'de newline='' kullanmak satır sonu işleme çakışmasını azaltır.",
+        "opts": [
+          "Dosya açma modları",
+          "CSV DictReader ve DictWriter",
+          "encoding ve newline",
+          "JSON dump/dumps ve load/loads",
+          "EAFP ve LBYL"
+        ],
+        "correct": 2,
+        "explanation": "encoding ve newline: Metin dosyasında karakterlerin byte dönüşümünü encoding belirler. CSV'de newline='' kullanmak satır sonu işleme çakışmasını azaltır. Karıştırma: Dosya açma modları — r okuma, w keserek yazma, a sona ekleme, x yalnız yeni dosya oluşturma; b ikili, + okuma/yazma ekler."
+      },
+      {
+        "id": "6-19",
+        "module": "6.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nTürkçe karakterler doğru okunuyor ve CSV'de fazladan boş satırlar önleniyor.",
+        "opts": [
+          "encoding ve newline",
+          "Dosya açma modları",
+          "CSV DictReader ve DictWriter",
+          "JSON dump/dumps ve load/loads",
+          "EAFP ve LBYL"
+        ],
+        "correct": 0,
+        "explanation": "encoding ve newline: Metin dosyasında karakterlerin byte dönüşümünü encoding belirler. CSV'de newline='' kullanmak satır sonu işleme çakışmasını azaltır. Karıştırma: Dosya açma modları — r okuma, w keserek yazma, a sona ekleme, x yalnız yeni dosya oluşturma; b ikili, + okuma/yazma ekler."
+      },
+      {
+        "id": "6-20",
+        "module": "6.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nDictReader satırları başlıklarla eşleyip sözlük üretir; DictWriter fieldnames üzerinden sözlükleri satıra yazar. CSV değerleri okunduğunda çoğu zaman metindir.",
+        "opts": [
+          "encoding ve newline",
+          "JSON dump/dumps ve load/loads",
+          "Dosya açma modları",
+          "CSV DictReader ve DictWriter",
+          "EAFP ve LBYL"
+        ],
+        "correct": 3,
+        "explanation": "CSV DictReader ve DictWriter: DictReader satırları başlıklarla eşleyip sözlük üretir; DictWriter fieldnames üzerinden sözlükleri satıra yazar. CSV değerleri okunduğunda çoğu zaman metindir. Karıştırma: encoding ve newline — Metin dosyasında karakterlerin byte dönüşümünü encoding belirler. CSV'de newline='' kullanmak satır sonu işleme çakışmasını azaltır."
+      },
+      {
+        "id": "6-21",
+        "module": "6.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\ndump ve load dosya akışıyla; dumps ve loads string/uygun byte girdileriyle çalışır. JSON null ↔ None, true ↔ True, array ↔ list dönüşür.",
+        "opts": [
+          "CSV DictReader ve DictWriter",
+          "JSON dump/dumps ve load/loads",
+          "EAFP ve LBYL",
+          "encoding ve newline",
+          "raise ve exception chaining"
+        ],
+        "correct": 1,
+        "explanation": "JSON dump/dumps ve load/loads: dump ve load dosya akışıyla; dumps ve loads string/uygun byte girdileriyle çalışır. JSON null ↔ None, true ↔ True, array ↔ list dönüşür. Karıştırma: CSV DictReader ve DictWriter — DictReader satırları başlıklarla eşleyip sözlük üretir; DictWriter fieldnames üzerinden sözlükleri satıra yazar. CSV değerleri okunduğunda çoğu zaman metindir."
+      },
+      {
+        "id": "6-22",
+        "module": "6.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nPython sözlüğü dosya oluşturmadan ağdan gönderilecek JSON metnine dönüştürülüyor.",
+        "opts": [
+          "CSV DictReader ve DictWriter",
+          "EAFP ve LBYL",
+          "encoding ve newline",
+          "raise ve exception chaining",
+          "JSON dump/dumps ve load/loads"
+        ],
+        "correct": 4,
+        "explanation": "JSON dump/dumps ve load/loads: dump ve load dosya akışıyla; dumps ve loads string/uygun byte girdileriyle çalışır. JSON null ↔ None, true ↔ True, array ↔ list dönüşür. Karıştırma: CSV DictReader ve DictWriter — DictReader satırları başlıklarla eşleyip sözlük üretir; DictWriter fieldnames üzerinden sözlükleri satıra yazar. CSV değerleri okunduğunda çoğu zaman metindir."
+      },
+      {
+        "id": "6-23",
+        "module": "6.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nEAFP işlemi deneyip uygun istisnayı yakalamaya, LBYL ön koşulu işlemden önce kontrol etmeye dayanır. Seçim bağlama bağlıdır.",
+        "opts": [
+          "JSON dump/dumps ve load/loads",
+          "raise ve exception chaining",
+          "EAFP ve LBYL",
+          "CSV DictReader ve DictWriter",
+          "datetime.strftime / strptime"
+        ],
+        "correct": 2,
+        "explanation": "EAFP ve LBYL: EAFP işlemi deneyip uygun istisnayı yakalamaya, LBYL ön koşulu işlemden önce kontrol etmeye dayanır. Seçim bağlama bağlıdır. Karıştırma: JSON dump/dumps ve load/loads — dump ve load dosya akışıyla; dumps ve loads string/uygun byte girdileriyle çalışır. JSON null ↔ None, true ↔ True, array ↔ list dönüşür."
+      },
+      {
+        "id": "6-24",
+        "module": "6.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nDosya doğrudan açılmaya çalışılıyor, FileNotFoundError özel olarak yakalanıyor.",
+        "opts": [
+          "EAFP ve LBYL",
+          "JSON dump/dumps ve load/loads",
+          "raise ve exception chaining",
+          "CSV DictReader ve DictWriter",
+          "datetime.strftime / strptime"
+        ],
+        "correct": 0,
+        "explanation": "EAFP ve LBYL: EAFP işlemi deneyip uygun istisnayı yakalamaya, LBYL ön koşulu işlemden önce kontrol etmeye dayanır. Seçim bağlama bağlıdır. Karıştırma: JSON dump/dumps ve load/loads — dump ve load dosya akışıyla; dumps ve loads string/uygun byte girdileriyle çalışır. JSON null ↔ None, true ↔ True, array ↔ list dönüşür."
+      },
+      {
+        "id": "6-25",
+        "module": "6.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nraise istisna fırlatır; except içinde çıplak raise aynı istisnayı yeniden fırlatabilir. raise YeniHata from eski_hata neden ilişkisini belirtir.",
+        "opts": [
+          "EAFP ve LBYL",
+          "datetime.strftime / strptime",
+          "JSON dump/dumps ve load/loads",
+          "raise ve exception chaining",
+          "random.seed()"
+        ],
+        "correct": 3,
+        "explanation": "raise ve exception chaining: raise istisna fırlatır; except içinde çıplak raise aynı istisnayı yeniden fırlatabilir. raise YeniHata from eski_hata neden ilişkisini belirtir. Karıştırma: EAFP ve LBYL — EAFP işlemi deneyip uygun istisnayı yakalamaya, LBYL ön koşulu işlemden önce kontrol etmeye dayanır. Seçim bağlama bağlıdır."
+      },
+      {
+        "id": "6-26",
+        "module": "6.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nstrftime tarih/saat nesnesini belirli biçimde metne dönüştürür; strptime biçim kurallarına göre metni datetime nesnesine çözümler. timedelta süreyi temsil eder.",
+        "opts": [
+          "raise ve exception chaining",
+          "datetime.strftime / strptime",
+          "random.seed()",
+          "EAFP ve LBYL",
+          "statistics stdev / pstdev"
+        ],
+        "correct": 1,
+        "explanation": "datetime.strftime / strptime: strftime tarih/saat nesnesini belirli biçimde metne dönüştürür; strptime biçim kurallarına göre metni datetime nesnesine çözümler. timedelta süreyi temsil eder. Karıştırma: raise ve exception chaining — raise istisna fırlatır; except içinde çıplak raise aynı istisnayı yeniden fırlatabilir. raise YeniHata from eski_hata neden ilişkisini belirtir."
+      },
+      {
+        "id": "6-27",
+        "module": "6.8",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\n'2026-12-08' metni tarih nesnesine çevrilip başka biçimde raporlanıyor.",
+        "opts": [
+          "raise ve exception chaining",
+          "random.seed()",
+          "EAFP ve LBYL",
+          "statistics stdev / pstdev",
+          "datetime.strftime / strptime"
+        ],
+        "correct": 4,
+        "explanation": "datetime.strftime / strptime: strftime tarih/saat nesnesini belirli biçimde metne dönüştürür; strptime biçim kurallarına göre metni datetime nesnesine çözümler. timedelta süreyi temsil eder. Karıştırma: raise ve exception chaining — raise istisna fırlatır; except içinde çıplak raise aynı istisnayı yeniden fırlatabilir. raise YeniHata from eski_hata neden ilişkisini belirtir."
+      },
+      {
+        "id": "6-28",
+        "module": "6.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nSözde rastgele üreticinin başlangıç durumunu belirleyerek aynı koşullarda deneylerin tekrarlanmasına yardım eder. Güvenlik amaçlı rastgelelik için random kullanılmaz.",
+        "opts": [
+          "datetime.strftime / strptime",
+          "statistics stdev / pstdev",
+          "random.seed()",
+          "raise ve exception chaining",
+          "EAFP ve LBYL"
+        ],
+        "correct": 2,
+        "explanation": "random.seed(): Sözde rastgele üreticinin başlangıç durumunu belirleyerek aynı koşullarda deneylerin tekrarlanmasına yardım eder. Güvenlik amaçlı rastgelelik için random kullanılmaz. Karıştırma: datetime.strftime / strptime — strftime tarih/saat nesnesini belirli biçimde metne dönüştürür; strptime biçim kurallarına göre metni datetime nesnesine çözümler. timedelta süreyi temsil eder."
+      },
+      {
+        "id": "6-29",
+        "module": "6.8",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nTestte aynı örneklerin yeniden seçilebilmesi için sabit başlangıç değeri veriliyor.",
+        "opts": [
+          "random.seed()",
+          "datetime.strftime / strptime",
+          "statistics stdev / pstdev",
+          "raise ve exception chaining",
+          "EAFP ve LBYL"
+        ],
+        "correct": 0,
+        "explanation": "random.seed(): Sözde rastgele üreticinin başlangıç durumunu belirleyerek aynı koşullarda deneylerin tekrarlanmasına yardım eder. Güvenlik amaçlı rastgelelik için random kullanılmaz. Karıştırma: datetime.strftime / strptime — strftime tarih/saat nesnesini belirli biçimde metne dönüştürür; strptime biçim kurallarına göre metni datetime nesnesine çözümler. timedelta süreyi temsil eder."
+      },
+      {
+        "id": "6-30",
+        "module": "6.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nstdev örneklem standart sapmasını, pstdev anakütle standart sapmasını hesaplar. variance/pvariance kareli karşılıkları; quantiles bölme noktalarını verir.",
+        "opts": [
+          "random.seed()",
+          "datetime.strftime / strptime",
+          "raise ve exception chaining",
+          "statistics stdev / pstdev",
+          "EAFP ve LBYL"
+        ],
+        "correct": 3,
+        "explanation": "statistics stdev / pstdev: stdev örneklem standart sapmasını, pstdev anakütle standart sapmasını hesaplar. variance/pvariance kareli karşılıkları; quantiles bölme noktalarını verir. Karıştırma: random.seed() — Sözde rastgele üreticinin başlangıç durumunu belirleyerek aynı koşullarda deneylerin tekrarlanmasına yardım eder. Güvenlik amaçlı rastgelelik için random kullanılmaz."
       }
     ]
   },
@@ -2024,6 +3730,78 @@
         "question": "Kayit.from_text('A;25') ne yapar ve Kayit.from_text('A;-5') neden reddedilir?",
         "solution": "classmethod metni A ve 25 olarak ayırır, tutarı float(25)=25.0 yapar, cls('A',25.0) ile nesne başlatır. Negatif değerli metinde float dönüşümü başarılı olsa da __init__ iş kuralı ValueError yükseltir. Alternatif yapıcı aynı doğrulamayı kullandığı için geçersiz bir nesne yaratılmaz.",
         "everyday": "Yeni bir müşteri kartı oluştururken ad ve müşteri numarasının girilmesi gerekir. __init__ de oluşturulan nesnenin başlangıç durumunu hazırlar."
+      },
+      {
+        "n": "7.4",
+        "title": "OOP ilkeleri, sınıf ve nesne kimliği",
+        "pages": "278–284",
+        "everyday": "Oda tipi genel şablondur; ayrı iki oda aynı özelliklere sahip olsa bile farklı gerçek nesnelerdir.",
+        "question": "a=Oda(101), b=Oda(101) için a is b her zaman doğru mudur?",
+        "solution": "Hayır. Ayrı sınıf çağrıları genellikle farklı örnekler oluşturur. Değer eşitliği __eq__ tanımına bağlıdır, kimlik farklı olabilir.",
+        "code": [
+          "class Oda:",
+          "    def __init__(self, no):",
+          "        self.no = no",
+          "a = Oda(101)",
+          "b = Oda(101)",
+          "print(a is b, id(a) == id(b))"
+        ],
+        "paras": [
+          "Kapsülleme: Veri ve ilgili davranışları birlikte düzenler, erişim kuralları oluşturabilir. Python'da alt çizgiler ve property ile sözleşme/denetim sağlanır. Örnek: Bir bakiye yalnız doğrulama yapan metotlar üzerinden değiştirilmek üzere düzenleniyor.",
+          "Soyutlama: Kullanıcıya gerekli arayüzü sunarken ayrıntılı gerçekleştirim bilgisini gizler; kalıtım ve polimorfizm OOP'nin diğer temel ilkeleridir. Örnek: Bir hesaplama için kullanıcı yalnız alan() metodunu çağırıyor; formülü bilmek zorunda değil.",
+          "Örnek kimliği ve id(): Her nesne kendi kimliğine sahiptir; id nesne yaşam süresince sabittir. is aynı nesne olup olmadığını, == tanımlı değer eşitliğini sınar. Örnek: Aynı oda numarası değerine sahip iki ayrı sınıf örneğinin fiziksel olarak aynı nesne olup olmadığı kontrol ediliyor."
+        ],
+        "note": "Kapsülleme — Veri ve ilgili davranışları birlikte düzenler, erişim kuralları oluşturabilir. Soyutlama — Kullanıcıya gerekli arayüzü sunarken ayrıntılı gerçekleştirim bilgisini gizler; kalıtım ve polimorfizm OOP'nin diğer temel ilkeleridir.. Örnek kimliği ve id() — Her nesne kendi kimliğine sahiptir; id nesne yaşam süresince sabittir."
+      },
+      {
+        "n": "7.5",
+        "title": "Sınıf özellikleri, self, classmethod ve staticmethod",
+        "pages": "282–294",
+        "everyday": "Otel adı tüm oda örnekleri için ortak olabilir; her odanın numarası ve doluluk durumu ayrı bilgidir.",
+        "question": "Bir sınıfın classmethod'u ilk parametre olarak ne alır? staticmethod ne alır?",
+        "solution": "classmethod cls ile çağrıldığı sınıfa erişir; staticmethod otomatik self/cls almaz. Örnek metodunda self mevcut örnektir.",
+        "code": [
+          "class Oda:",
+          "    otel = 'Örnek Otel'",
+          "    def __init__(self, no):",
+          "        self.no = no",
+          "    @classmethod",
+          "    def otel_adi(cls):",
+          "        return cls.otel"
+        ],
+        "paras": [
+          "Sınıf değişkeni: Sınıf düzeyinde tanımlanır ve örnekler üzerinden bulunabilir. Değişebilir sınıf nesneleri paylaşılır; örneğe atama aynı adlı sınıf özelliğini gölgeleyebilir. Örnek: Tüm örneklerin ortak ayar listesine bir örnek üzerinden ekleme yapıldığında diğerleri de etkileniyor.",
+          "classmethod: Dekoratörle tanımlanır; sınıfı cls olarak alır. Alternatif yapıcılar ve sınıf düzeyi işlemleri için kullanılabilir. Örnek: Bir sınıf farklı veri biçiminden kendi türünün yeni örneğini üretmek için sınıfı kullanıyor.",
+          "staticmethod: Otomatik örnek veya sınıf parametresi almayan, sınıf ad alanında düzenlenmiş yardımcı işlevdir. Örnek: Sınıfla ilgili bir doğrulama işlemi örneğin özelliklerine erişmeden yürütülüyor."
+        ],
+        "note": "Sınıf değişkeni — Sınıf düzeyinde tanımlanır ve örnekler üzerinden bulunabilir. classmethod — Dekoratörle tanımlanır; sınıfı cls olarak alır. staticmethod — Otomatik örnek veya sınıf parametresi almayan, sınıf ad alanında düzenlenmiş yardımcı işlevdir.."
+      },
+      {
+        "n": "7.6",
+        "title": "Yapıcı, property ve alternatif yapıcı",
+        "pages": "297–306",
+        "everyday": "Yeni ürün oluşturulurken başlangıç fiyatının geçerli olup olmadığı denetlenebilir; daha sonra aynı doğrulama setter'da kullanılabilir.",
+        "question": "__init__ bir nesne döndürmeli mi?",
+        "solution": "Hayır. __new__ nesne oluşturma, __init__ oluşturulan örneği başlatma aşamasıdır; __init__ None dışında değer döndürürse TypeError oluşur.",
+        "code": [
+          "class Urun:",
+          "    def __init__(self, fiyat):",
+          "        self.fiyat = fiyat",
+          "    @property",
+          "    def fiyat(self):",
+          "        return self._fiyat",
+          "    @fiyat.setter",
+          "    def fiyat(self, deger):",
+          "        if deger < 0:",
+          "            raise ValueError('Negatif fiyat')",
+          "        self._fiyat = deger"
+        ],
+        "paras": [
+          "__init__: Örnek oluşturulduktan sonra başlangıç özelliklerini düzenler; açıkça nesne döndürmez. __new__ oluşturma aşamasıyla ilgilidir. Örnek: Yeni ürün örneği çağrıldığında fiyat ve kod bilgileri başlangıçta atanıyor.",
+          "@property ve setter: Metot mantığını özellik erişimi biçiminde sunar. Setter atama sırasında doğrulama yapabilir; setter yoksa normal özellik ataması engellenir. Örnek: Fiyat alanına negatif değer atanmak istendiğinde doğrulama hatası üretiliyor.",
+          "Alternatif yapıcı (fabrika metodu): Genellikle @classmethod ile farklı bir giriş biçimini işleyerek cls(...) üzerinden örnek üretir. Mutable default parametre riskine dikkat edilir. Örnek: CSV satırındaki metin alanlarından dönüştürülmüş yeni ürün nesnesi oluşturuluyor."
+        ],
+        "note": "__init__ — Örnek oluşturulduktan sonra başlangıç özelliklerini düzenler; açıkça nesne döndürmez. @property ve setter — Metot mantığını özellik erişimi biçiminde sunar. Alternatif yapıcı (fabrika metodu) — Genellikle @classmethod ile farklı bir giriş biçimini işleyerek cls(...) üzerinden örnek üretir."
       }
     ],
     "bank": [
@@ -2251,6 +4029,231 @@
         ],
         "correct": 3,
         "explanation": "Property erişildiği anda temel değerlerden yeniden hesaplayabilir. Böylece önceden saklanan türetilmiş değerin eski kalması önlenebilir. Büyük maliyetli hesaplarda ayrı önbellek ve geçersizleştirme tasarımı gerekebilir."
+      },
+      {
+        "id": "7-16",
+        "module": "7.4",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nVeri ve ilgili davranışları birlikte düzenler, erişim kuralları oluşturabilir. Python'da alt çizgiler ve property ile sözleşme/denetim sağlanır.",
+        "opts": [
+          "Soyutlama",
+          "Örnek kimliği ve id()",
+          "Kapsülleme",
+          "Sınıf değişkeni",
+          "classmethod"
+        ],
+        "correct": 2,
+        "explanation": "Kapsülleme: Veri ve ilgili davranışları birlikte düzenler, erişim kuralları oluşturabilir. Python'da alt çizgiler ve property ile sözleşme/denetim sağlanır. Karıştırma: Soyutlama — Kullanıcıya gerekli arayüzü sunarken ayrıntılı gerçekleştirim bilgisini gizler; kalıtım ve polimorfizm OOP'nin diğer temel ilkeleridir."
+      },
+      {
+        "id": "7-17",
+        "module": "7.4",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir bakiye yalnız doğrulama yapan metotlar üzerinden değiştirilmek üzere düzenleniyor.",
+        "opts": [
+          "Kapsülleme",
+          "Soyutlama",
+          "Örnek kimliği ve id()",
+          "Sınıf değişkeni",
+          "classmethod"
+        ],
+        "correct": 0,
+        "explanation": "Kapsülleme: Veri ve ilgili davranışları birlikte düzenler, erişim kuralları oluşturabilir. Python'da alt çizgiler ve property ile sözleşme/denetim sağlanır. Karıştırma: Soyutlama — Kullanıcıya gerekli arayüzü sunarken ayrıntılı gerçekleştirim bilgisini gizler; kalıtım ve polimorfizm OOP'nin diğer temel ilkeleridir."
+      },
+      {
+        "id": "7-18",
+        "module": "7.4",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nKullanıcıya gerekli arayüzü sunarken ayrıntılı gerçekleştirim bilgisini gizler; kalıtım ve polimorfizm OOP'nin diğer temel ilkeleridir.",
+        "opts": [
+          "Kapsülleme",
+          "Örnek kimliği ve id()",
+          "Sınıf değişkeni",
+          "Soyutlama",
+          "classmethod"
+        ],
+        "correct": 3,
+        "explanation": "Soyutlama: Kullanıcıya gerekli arayüzü sunarken ayrıntılı gerçekleştirim bilgisini gizler; kalıtım ve polimorfizm OOP'nin diğer temel ilkeleridir. Karıştırma: Kapsülleme — Veri ve ilgili davranışları birlikte düzenler, erişim kuralları oluşturabilir. Python'da alt çizgiler ve property ile sözleşme/denetim sağlanır."
+      },
+      {
+        "id": "7-19",
+        "module": "7.4",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir hesaplama için kullanıcı yalnız alan() metodunu çağırıyor; formülü bilmek zorunda değil.",
+        "opts": [
+          "Kapsülleme",
+          "Soyutlama",
+          "Örnek kimliği ve id()",
+          "Sınıf değişkeni",
+          "classmethod"
+        ],
+        "correct": 1,
+        "explanation": "Soyutlama: Kullanıcıya gerekli arayüzü sunarken ayrıntılı gerçekleştirim bilgisini gizler; kalıtım ve polimorfizm OOP'nin diğer temel ilkeleridir. Karıştırma: Kapsülleme — Veri ve ilgili davranışları birlikte düzenler, erişim kuralları oluşturabilir. Python'da alt çizgiler ve property ile sözleşme/denetim sağlanır."
+      },
+      {
+        "id": "7-20",
+        "module": "7.4",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nHer nesne kendi kimliğine sahiptir; id nesne yaşam süresince sabittir. is aynı nesne olup olmadığını, == tanımlı değer eşitliğini sınar.",
+        "opts": [
+          "Soyutlama",
+          "Sınıf değişkeni",
+          "Kapsülleme",
+          "classmethod",
+          "Örnek kimliği ve id()"
+        ],
+        "correct": 4,
+        "explanation": "Örnek kimliği ve id(): Her nesne kendi kimliğine sahiptir; id nesne yaşam süresince sabittir. is aynı nesne olup olmadığını, == tanımlı değer eşitliğini sınar. Karıştırma: Soyutlama — Kullanıcıya gerekli arayüzü sunarken ayrıntılı gerçekleştirim bilgisini gizler; kalıtım ve polimorfizm OOP'nin diğer temel ilkeleridir."
+      },
+      {
+        "id": "7-21",
+        "module": "7.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nSınıf düzeyinde tanımlanır ve örnekler üzerinden bulunabilir. Değişebilir sınıf nesneleri paylaşılır; örneğe atama aynı adlı sınıf özelliğini gölgeleyebilir.",
+        "opts": [
+          "Örnek kimliği ve id()",
+          "classmethod",
+          "Sınıf değişkeni",
+          "Soyutlama",
+          "staticmethod"
+        ],
+        "correct": 2,
+        "explanation": "Sınıf değişkeni: Sınıf düzeyinde tanımlanır ve örnekler üzerinden bulunabilir. Değişebilir sınıf nesneleri paylaşılır; örneğe atama aynı adlı sınıf özelliğini gölgeleyebilir. Karıştırma: Örnek kimliği ve id() — Her nesne kendi kimliğine sahiptir; id nesne yaşam süresince sabittir. is aynı nesne olup olmadığını, == tanımlı değer eşitliğini sınar."
+      },
+      {
+        "id": "7-22",
+        "module": "7.5",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nTüm örneklerin ortak ayar listesine bir örnek üzerinden ekleme yapıldığında diğerleri de etkileniyor.",
+        "opts": [
+          "Sınıf değişkeni",
+          "Örnek kimliği ve id()",
+          "classmethod",
+          "Soyutlama",
+          "staticmethod"
+        ],
+        "correct": 0,
+        "explanation": "Sınıf değişkeni: Sınıf düzeyinde tanımlanır ve örnekler üzerinden bulunabilir. Değişebilir sınıf nesneleri paylaşılır; örneğe atama aynı adlı sınıf özelliğini gölgeleyebilir. Karıştırma: Örnek kimliği ve id() — Her nesne kendi kimliğine sahiptir; id nesne yaşam süresince sabittir. is aynı nesne olup olmadığını, == tanımlı değer eşitliğini sınar."
+      },
+      {
+        "id": "7-23",
+        "module": "7.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nDekoratörle tanımlanır; sınıfı cls olarak alır. Alternatif yapıcılar ve sınıf düzeyi işlemleri için kullanılabilir.",
+        "opts": [
+          "Sınıf değişkeni",
+          "staticmethod",
+          "Örnek kimliği ve id()",
+          "classmethod",
+          "__init__"
+        ],
+        "correct": 3,
+        "explanation": "classmethod: Dekoratörle tanımlanır; sınıfı cls olarak alır. Alternatif yapıcılar ve sınıf düzeyi işlemleri için kullanılabilir. Karıştırma: Sınıf değişkeni — Sınıf düzeyinde tanımlanır ve örnekler üzerinden bulunabilir. Değişebilir sınıf nesneleri paylaşılır; örneğe atama aynı adlı sınıf özelliğini gölgeleyebilir."
+      },
+      {
+        "id": "7-24",
+        "module": "7.5",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir sınıf farklı veri biçiminden kendi türünün yeni örneğini üretmek için sınıfı kullanıyor.",
+        "opts": [
+          "Sınıf değişkeni",
+          "classmethod",
+          "staticmethod",
+          "Örnek kimliği ve id()",
+          "__init__"
+        ],
+        "correct": 1,
+        "explanation": "classmethod: Dekoratörle tanımlanır; sınıfı cls olarak alır. Alternatif yapıcılar ve sınıf düzeyi işlemleri için kullanılabilir. Karıştırma: Sınıf değişkeni — Sınıf düzeyinde tanımlanır ve örnekler üzerinden bulunabilir. Değişebilir sınıf nesneleri paylaşılır; örneğe atama aynı adlı sınıf özelliğini gölgeleyebilir."
+      },
+      {
+        "id": "7-25",
+        "module": "7.5",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nOtomatik örnek veya sınıf parametresi almayan, sınıf ad alanında düzenlenmiş yardımcı işlevdir.",
+        "opts": [
+          "classmethod",
+          "__init__",
+          "Sınıf değişkeni",
+          "@property ve setter",
+          "staticmethod"
+        ],
+        "correct": 4,
+        "explanation": "staticmethod: Otomatik örnek veya sınıf parametresi almayan, sınıf ad alanında düzenlenmiş yardımcı işlevdir. Karıştırma: classmethod — Dekoratörle tanımlanır; sınıfı cls olarak alır. Alternatif yapıcılar ve sınıf düzeyi işlemleri için kullanılabilir."
+      },
+      {
+        "id": "7-26",
+        "module": "7.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nÖrnek oluşturulduktan sonra başlangıç özelliklerini düzenler; açıkça nesne döndürmez. __new__ oluşturma aşamasıyla ilgilidir.",
+        "opts": [
+          "staticmethod",
+          "@property ve setter",
+          "__init__",
+          "classmethod",
+          "Alternatif yapıcı (fabrika metodu)"
+        ],
+        "correct": 2,
+        "explanation": "__init__: Örnek oluşturulduktan sonra başlangıç özelliklerini düzenler; açıkça nesne döndürmez. __new__ oluşturma aşamasıyla ilgilidir. Karıştırma: staticmethod — Otomatik örnek veya sınıf parametresi almayan, sınıf ad alanında düzenlenmiş yardımcı işlevdir."
+      },
+      {
+        "id": "7-27",
+        "module": "7.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nYeni ürün örneği çağrıldığında fiyat ve kod bilgileri başlangıçta atanıyor.",
+        "opts": [
+          "__init__",
+          "staticmethod",
+          "@property ve setter",
+          "classmethod",
+          "Alternatif yapıcı (fabrika metodu)"
+        ],
+        "correct": 0,
+        "explanation": "__init__: Örnek oluşturulduktan sonra başlangıç özelliklerini düzenler; açıkça nesne döndürmez. __new__ oluşturma aşamasıyla ilgilidir. Karıştırma: staticmethod — Otomatik örnek veya sınıf parametresi almayan, sınıf ad alanında düzenlenmiş yardımcı işlevdir."
+      },
+      {
+        "id": "7-28",
+        "module": "7.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nMetot mantığını özellik erişimi biçiminde sunar. Setter atama sırasında doğrulama yapabilir; setter yoksa normal özellik ataması engellenir.",
+        "opts": [
+          "__init__",
+          "Alternatif yapıcı (fabrika metodu)",
+          "staticmethod",
+          "@property ve setter",
+          "classmethod"
+        ],
+        "correct": 3,
+        "explanation": "@property ve setter: Metot mantığını özellik erişimi biçiminde sunar. Setter atama sırasında doğrulama yapabilir; setter yoksa normal özellik ataması engellenir. Karıştırma: __init__ — Örnek oluşturulduktan sonra başlangıç özelliklerini düzenler; açıkça nesne döndürmez. __new__ oluşturma aşamasıyla ilgilidir."
+      },
+      {
+        "id": "7-29",
+        "module": "7.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nFiyat alanına negatif değer atanmak istendiğinde doğrulama hatası üretiliyor.",
+        "opts": [
+          "__init__",
+          "@property ve setter",
+          "Alternatif yapıcı (fabrika metodu)",
+          "staticmethod",
+          "classmethod"
+        ],
+        "correct": 1,
+        "explanation": "@property ve setter: Metot mantığını özellik erişimi biçiminde sunar. Setter atama sırasında doğrulama yapabilir; setter yoksa normal özellik ataması engellenir. Karıştırma: __init__ — Örnek oluşturulduktan sonra başlangıç özelliklerini düzenler; açıkça nesne döndürmez. __new__ oluşturma aşamasıyla ilgilidir."
+      },
+      {
+        "id": "7-30",
+        "module": "7.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nGenellikle @classmethod ile farklı bir giriş biçimini işleyerek cls(...) üzerinden örnek üretir. Mutable default parametre riskine dikkat edilir.",
+        "opts": [
+          "@property ve setter",
+          "__init__",
+          "staticmethod",
+          "classmethod",
+          "Alternatif yapıcı (fabrika metodu)"
+        ],
+        "correct": 4,
+        "explanation": "Alternatif yapıcı (fabrika metodu): Genellikle @classmethod ile farklı bir giriş biçimini işleyerek cls(...) üzerinden örnek üretir. Mutable default parametre riskine dikkat edilir. Karıştırma: @property ve setter — Metot mantığını özellik erişimi biçiminde sunar. Setter atama sırasında doğrulama yapabilir; setter yoksa normal özellik ataması engellenir."
       }
     ]
   },
@@ -2380,6 +4383,76 @@
         "question": "Örnek neden [4, 9] üretir? Dikdörtgen eklenirse sıralama kodu değişmek zorunda mı?",
         "solution": "Kare(3).alan() 9, Kare(2).alan() 4 döndürür. sorted alan değerine göre küçükten büyüğe sıralar; comprehension sıralanan nesnelerin alanını listeler. Dikdörtgen de aynı alan() sözleşmesini sağlıyorsa sıralama kodunun değiştirilmesi gerekmez. Bu ortak çağrıyla farklı sınıfların işlenmesi polimorfizmin yararıdır. Kare(0) ise __post_init__ sırasında reddedilir.",
         "everyday": "Ev için halı, boya ve perde alırken şekle göre alan hesabı değişir. Her şekle ortak alan() arayüzü vererek farklı hesaplamaları aynı raporda kullanabilirsin."
+      },
+      {
+        "n": "8.6",
+        "title": "Kalıtım, kompozisyon ve MRO",
+        "pages": "318–323",
+        "everyday": "Bir aile odası bir oda türüdür; oda bir televizyona sahiptir. Bunlar farklı ilişkiler taşır.",
+        "question": "Oda ve televizyon arasında kalıtım mı kompozisyon mu?",
+        "solution": "Kompozisyon (has-a), çünkü oda televizyon değildir; televizyonu içerir. Alt sınıf üst sınıfın bir türüyse kalıtım (is-a) uygundur.",
+        "code": [
+          "class Oda:",
+          "    def __init__(self, no):",
+          "        self.no = no",
+          "class AileOdasi(Oda):",
+          "    def __init__(self, no, yatak):",
+          "        super().__init__(no)",
+          "        self.yatak = yatak"
+        ],
+        "paras": [
+          "Kalıtım (is-a): Alt sınıf üst sınıfın davranışlarını devralabilir ve uzmanlaştırabilir. isinstance nesne-sınıf, issubclass sınıf-sınıf ilişkisini kontrol eder. Örnek: Aile odası, genel oda sınıfının özelliklerini devralarak ek yatak bilgisi taşıyor.",
+          "Kompozisyon (has-a): Bir nesnenin başka nesneleri bileşen olarak içermesiyle kurulan ilişkidir. Her paylaşım ihtiyacı kalıtım gerektirmez. Örnek: Bir rapor nesnesi veri okuyucu ve biçimlendirici nesnelerini bileşen olarak kullanıyor.",
+          "super() ve MRO: super mevcut yöntemin MRO'daki sonraki uygun gerçekleştirimine erişir. MRO çoklu kalıtımda metot çözüm sırasını belirler; yalnız doğrudan ebeveyn çağrısı olarak düşünülmemelidir. Örnek: Çoklu kalıtımlı yapıda bir metot aynı zincirdeki sonraki sınıfın yöntemine iş devrediyor."
+        ],
+        "note": "Kalıtım (is-a) — Alt sınıf üst sınıfın davranışlarını devralabilir ve uzmanlaştırabilir. Kompozisyon (has-a) — Bir nesnenin başka nesneleri bileşen olarak içermesiyle kurulan ilişkidir. super() ve MRO — super mevcut yöntemin MRO'daki sonraki uygun gerçekleştirimine erişir."
+      },
+      {
+        "n": "8.7",
+        "title": "Polimorfizm, Protocol ve özel metot sözleşmeleri",
+        "pages": "325–338",
+        "everyday": "Farklı ödeme yöntemlerinin hepsi aynı öde() çağrısına yanıt verebilir; davranış içeride değişir.",
+        "question": "__str__ ve __repr__ hangi amaçlara hizmet eder?",
+        "solution": "__str__ kullanıcı için okunabilir, __repr__ geliştirici için bilgilendirici temsil hedefler. Eşitlik ve hash sözleşmesi koleksiyon davranışı için önemlidir.",
+        "code": [
+          "class Nokta:",
+          "    def __init__(self, x):",
+          "        self.x = x",
+          "    def __repr__(self):",
+          "        return f'Nokta({self.x!r})'",
+          "    def __str__(self):",
+          "        return str(self.x)"
+        ],
+        "paras": [
+          "Duck typing ve Protocol: Bir nesnenin gerekli davranışı sağlaması kullanım için yeterli olabilir. typing.Protocol statik yapısal tür kontrolüne yardımcı olur; kalıtım zorunlu değildir. Örnek: Farklı sınıflardaki nesneler aynı alan() arayüzüyle hesaplamaya katılıyor.",
+          "ABC ve abstractmethod: abc.ABC ve @abstractmethod ile alt sınıfların sağlaması gereken arayüz açıkça tanımlanabilir. Soyut metotları tamamlanmamış sınıf örneklenemez. Örnek: Temel şekil sınıfı alan hesabını zorunlu kılıyor, alt sınıflar kendi formüllerini tanımlıyor.",
+          "__eq__ ve __hash__ sözleşmesi: Eşit kabul edilen hashlenebilir nesnelerin hash değerleri aynı olmalıdır. Değişebilir eşitlik alanlarıyla hash tasarımı dikkat ister; __repr__/__str__ gösterim içindir. Örnek: İki eşit anahtarın sözlük veya kümede tutarlı biçimde davranması için eşitlik ve özet değeri uyumlu tutuluyor."
+        ],
+        "note": "Duck typing ve Protocol — Bir nesnenin gerekli davranışı sağlaması kullanım için yeterli olabilir. ABC ve abstractmethod — abc.ABC ve @abstractmethod ile alt sınıfların sağlaması gereken arayüz açıkça tanımlanabilir. __eq__ ve __hash__ sözleşmesi — Eşit kabul edilen hashlenebilir nesnelerin hash değerleri aynı olmalıdır."
+      },
+      {
+        "n": "8.8",
+        "title": "Dataclass, field ve geometri uygulaması",
+        "pages": "340–354",
+        "everyday": "Ürün kartlarının ortak alanları ve karşılaştırma mantığı otomatik üretilebilir; değişebilir listeler her ürün için ayrı olmalıdır.",
+        "question": "field(default_factory=list) neden kullanılır?",
+        "solution": "Her örnek için yeni liste üretir. @dataclass tipik olarak __init__, __repr__, __eq__ üretir; __post_init__ doğrulama ve türetilmiş alanlar için kullanılabilir.",
+        "code": [
+          "from dataclasses import dataclass, field",
+          "@dataclass",
+          "class Sepet:",
+          "    urunler: list[str] = field(default_factory=list)",
+          "a = Sepet()",
+          "b = Sepet()",
+          "a.urunler.append('Elma')",
+          "print(b.urunler)"
+        ],
+        "paras": [
+          "@dataclass ve PEP 557: Veri ağırlıklı sınıflarda tekrarlı metotları alan tanımları üzerinden üretir. frozen=True normal alan atamalarını kısıtlar; order=True karşılaştırma metotları üretebilir. Örnek: Bir veri sınıfında kurucu ve değer eşitliği için tekrar eden kod otomatik oluşturuluyor.",
+          "field(default_factory=...): Her örnek için yeni varsayılan değer üretmek üzere çağrılabilir bir fabrika kullanır. Değişebilir koleksiyonların paylaşılması önlenir. Örnek: Her yeni sepetin kendi bağımsız boş ürün listesiyle başlaması sağlanıyor.",
+          "__post_init__: Dataclass tarafından üretilen __init__ sonrasında çağrılır. Alan doğrulama ve türetilmiş değer hesaplama için kullanılabilir. Örnek: Daire örneği kurulduktan sonra yarıçapın uygunluğu kontrol edilip gerekli ek alanlar hesaplanıyor."
+        ],
+        "note": "@dataclass ve PEP 557 — Veri ağırlıklı sınıflarda tekrarlı metotları alan tanımları üzerinden üretir. field(default_factory=...) — Her örnek için yeni varsayılan değer üretmek üzere çağrılabilir bir fabrika kullanır. __post_init__ — Dataclass tarafından üretilen __init__ sonrasında çağrılır."
       }
     ],
     "bank": [
@@ -2607,6 +4680,231 @@
         ],
         "correct": 4,
         "explanation": "NotImplementedError bir istisnadır; metot çağrıldığında yükseltilir. ABC ile @abstractmethod eksik uygulamalı sınıfın örneklenmesini önleyebilir. İkisi farklı mekanizmalardır."
+      },
+      {
+        "id": "8-16",
+        "module": "8.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nAlt sınıf üst sınıfın davranışlarını devralabilir ve uzmanlaştırabilir. isinstance nesne-sınıf, issubclass sınıf-sınıf ilişkisini kontrol eder.",
+        "opts": [
+          "Kompozisyon (has-a)",
+          "super() ve MRO",
+          "Duck typing ve Protocol",
+          "Kalıtım (is-a)",
+          "ABC ve abstractmethod"
+        ],
+        "correct": 3,
+        "explanation": "Kalıtım (is-a): Alt sınıf üst sınıfın davranışlarını devralabilir ve uzmanlaştırabilir. isinstance nesne-sınıf, issubclass sınıf-sınıf ilişkisini kontrol eder. Karıştırma: Kompozisyon (has-a) — Bir nesnenin başka nesneleri bileşen olarak içermesiyle kurulan ilişkidir. Her paylaşım ihtiyacı kalıtım gerektirmez."
+      },
+      {
+        "id": "8-17",
+        "module": "8.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nAile odası, genel oda sınıfının özelliklerini devralarak ek yatak bilgisi taşıyor.",
+        "opts": [
+          "Kompozisyon (has-a)",
+          "Kalıtım (is-a)",
+          "super() ve MRO",
+          "Duck typing ve Protocol",
+          "ABC ve abstractmethod"
+        ],
+        "correct": 1,
+        "explanation": "Kalıtım (is-a): Alt sınıf üst sınıfın davranışlarını devralabilir ve uzmanlaştırabilir. isinstance nesne-sınıf, issubclass sınıf-sınıf ilişkisini kontrol eder. Karıştırma: Kompozisyon (has-a) — Bir nesnenin başka nesneleri bileşen olarak içermesiyle kurulan ilişkidir. Her paylaşım ihtiyacı kalıtım gerektirmez."
+      },
+      {
+        "id": "8-18",
+        "module": "8.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nBir nesnenin başka nesneleri bileşen olarak içermesiyle kurulan ilişkidir. Her paylaşım ihtiyacı kalıtım gerektirmez.",
+        "opts": [
+          "Kalıtım (is-a)",
+          "super() ve MRO",
+          "Duck typing ve Protocol",
+          "ABC ve abstractmethod",
+          "Kompozisyon (has-a)"
+        ],
+        "correct": 4,
+        "explanation": "Kompozisyon (has-a): Bir nesnenin başka nesneleri bileşen olarak içermesiyle kurulan ilişkidir. Her paylaşım ihtiyacı kalıtım gerektirmez. Karıştırma: Kalıtım (is-a) — Alt sınıf üst sınıfın davranışlarını devralabilir ve uzmanlaştırabilir. isinstance nesne-sınıf, issubclass sınıf-sınıf ilişkisini kontrol eder."
+      },
+      {
+        "id": "8-19",
+        "module": "8.6",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir rapor nesnesi veri okuyucu ve biçimlendirici nesnelerini bileşen olarak kullanıyor.",
+        "opts": [
+          "Kalıtım (is-a)",
+          "super() ve MRO",
+          "Kompozisyon (has-a)",
+          "Duck typing ve Protocol",
+          "ABC ve abstractmethod"
+        ],
+        "correct": 2,
+        "explanation": "Kompozisyon (has-a): Bir nesnenin başka nesneleri bileşen olarak içermesiyle kurulan ilişkidir. Her paylaşım ihtiyacı kalıtım gerektirmez. Karıştırma: Kalıtım (is-a) — Alt sınıf üst sınıfın davranışlarını devralabilir ve uzmanlaştırabilir. isinstance nesne-sınıf, issubclass sınıf-sınıf ilişkisini kontrol eder."
+      },
+      {
+        "id": "8-20",
+        "module": "8.6",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nsuper mevcut yöntemin MRO'daki sonraki uygun gerçekleştirimine erişir. MRO çoklu kalıtımda metot çözüm sırasını belirler; yalnız doğrudan ebeveyn çağrısı olarak düşünülmemelidir.",
+        "opts": [
+          "super() ve MRO",
+          "Kompozisyon (has-a)",
+          "Duck typing ve Protocol",
+          "Kalıtım (is-a)",
+          "ABC ve abstractmethod"
+        ],
+        "correct": 0,
+        "explanation": "super() ve MRO: super mevcut yöntemin MRO'daki sonraki uygun gerçekleştirimine erişir. MRO çoklu kalıtımda metot çözüm sırasını belirler; yalnız doğrudan ebeveyn çağrısı olarak düşünülmemelidir. Karıştırma: Kompozisyon (has-a) — Bir nesnenin başka nesneleri bileşen olarak içermesiyle kurulan ilişkidir. Her paylaşım ihtiyacı kalıtım gerektirmez."
+      },
+      {
+        "id": "8-21",
+        "module": "8.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nBir nesnenin gerekli davranışı sağlaması kullanım için yeterli olabilir. typing.Protocol statik yapısal tür kontrolüne yardımcı olur; kalıtım zorunlu değildir.",
+        "opts": [
+          "super() ve MRO",
+          "ABC ve abstractmethod",
+          "Kompozisyon (has-a)",
+          "Duck typing ve Protocol",
+          "__eq__ ve __hash__ sözleşmesi"
+        ],
+        "correct": 3,
+        "explanation": "Duck typing ve Protocol: Bir nesnenin gerekli davranışı sağlaması kullanım için yeterli olabilir. typing.Protocol statik yapısal tür kontrolüne yardımcı olur; kalıtım zorunlu değildir. Karıştırma: super() ve MRO — super mevcut yöntemin MRO'daki sonraki uygun gerçekleştirimine erişir. MRO çoklu kalıtımda metot çözüm sırasını belirler; yalnız doğrudan ebeveyn çağrısı olarak düşünülmemelidir."
+      },
+      {
+        "id": "8-22",
+        "module": "8.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nFarklı sınıflardaki nesneler aynı alan() arayüzüyle hesaplamaya katılıyor.",
+        "opts": [
+          "super() ve MRO",
+          "Duck typing ve Protocol",
+          "ABC ve abstractmethod",
+          "Kompozisyon (has-a)",
+          "__eq__ ve __hash__ sözleşmesi"
+        ],
+        "correct": 1,
+        "explanation": "Duck typing ve Protocol: Bir nesnenin gerekli davranışı sağlaması kullanım için yeterli olabilir. typing.Protocol statik yapısal tür kontrolüne yardımcı olur; kalıtım zorunlu değildir. Karıştırma: super() ve MRO — super mevcut yöntemin MRO'daki sonraki uygun gerçekleştirimine erişir. MRO çoklu kalıtımda metot çözüm sırasını belirler; yalnız doğrudan ebeveyn çağrısı olarak düşünülmemelidir."
+      },
+      {
+        "id": "8-23",
+        "module": "8.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nabc.ABC ve @abstractmethod ile alt sınıfların sağlaması gereken arayüz açıkça tanımlanabilir. Soyut metotları tamamlanmamış sınıf örneklenemez.",
+        "opts": [
+          "Duck typing ve Protocol",
+          "__eq__ ve __hash__ sözleşmesi",
+          "super() ve MRO",
+          "@dataclass ve PEP 557",
+          "ABC ve abstractmethod"
+        ],
+        "correct": 4,
+        "explanation": "ABC ve abstractmethod: abc.ABC ve @abstractmethod ile alt sınıfların sağlaması gereken arayüz açıkça tanımlanabilir. Soyut metotları tamamlanmamış sınıf örneklenemez. Karıştırma: Duck typing ve Protocol — Bir nesnenin gerekli davranışı sağlaması kullanım için yeterli olabilir. typing.Protocol statik yapısal tür kontrolüne yardımcı olur; kalıtım zorunlu değildir."
+      },
+      {
+        "id": "8-24",
+        "module": "8.7",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nTemel şekil sınıfı alan hesabını zorunlu kılıyor, alt sınıflar kendi formüllerini tanımlıyor.",
+        "opts": [
+          "Duck typing ve Protocol",
+          "__eq__ ve __hash__ sözleşmesi",
+          "ABC ve abstractmethod",
+          "super() ve MRO",
+          "@dataclass ve PEP 557"
+        ],
+        "correct": 2,
+        "explanation": "ABC ve abstractmethod: abc.ABC ve @abstractmethod ile alt sınıfların sağlaması gereken arayüz açıkça tanımlanabilir. Soyut metotları tamamlanmamış sınıf örneklenemez. Karıştırma: Duck typing ve Protocol — Bir nesnenin gerekli davranışı sağlaması kullanım için yeterli olabilir. typing.Protocol statik yapısal tür kontrolüne yardımcı olur; kalıtım zorunlu değildir."
+      },
+      {
+        "id": "8-25",
+        "module": "8.7",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nEşit kabul edilen hashlenebilir nesnelerin hash değerleri aynı olmalıdır. Değişebilir eşitlik alanlarıyla hash tasarımı dikkat ister; __repr__/__str__ gösterim içindir.",
+        "opts": [
+          "__eq__ ve __hash__ sözleşmesi",
+          "ABC ve abstractmethod",
+          "@dataclass ve PEP 557",
+          "Duck typing ve Protocol",
+          "field(default_factory=...)"
+        ],
+        "correct": 0,
+        "explanation": "__eq__ ve __hash__ sözleşmesi: Eşit kabul edilen hashlenebilir nesnelerin hash değerleri aynı olmalıdır. Değişebilir eşitlik alanlarıyla hash tasarımı dikkat ister; __repr__/__str__ gösterim içindir. Karıştırma: ABC ve abstractmethod — abc.ABC ve @abstractmethod ile alt sınıfların sağlaması gereken arayüz açıkça tanımlanabilir. Soyut metotları tamamlanmamış sınıf örneklenemez."
+      },
+      {
+        "id": "8-26",
+        "module": "8.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nVeri ağırlıklı sınıflarda tekrarlı metotları alan tanımları üzerinden üretir. frozen=True normal alan atamalarını kısıtlar; order=True karşılaştırma metotları üretebilir.",
+        "opts": [
+          "__eq__ ve __hash__ sözleşmesi",
+          "field(default_factory=...)",
+          "ABC ve abstractmethod",
+          "@dataclass ve PEP 557",
+          "__post_init__"
+        ],
+        "correct": 3,
+        "explanation": "@dataclass ve PEP 557: Veri ağırlıklı sınıflarda tekrarlı metotları alan tanımları üzerinden üretir. frozen=True normal alan atamalarını kısıtlar; order=True karşılaştırma metotları üretebilir. Karıştırma: __eq__ ve __hash__ sözleşmesi — Eşit kabul edilen hashlenebilir nesnelerin hash değerleri aynı olmalıdır. Değişebilir eşitlik alanlarıyla hash tasarımı dikkat ister; __repr__/__str__ gösterim içindir."
+      },
+      {
+        "id": "8-27",
+        "module": "8.8",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir veri sınıfında kurucu ve değer eşitliği için tekrar eden kod otomatik oluşturuluyor.",
+        "opts": [
+          "__eq__ ve __hash__ sözleşmesi",
+          "@dataclass ve PEP 557",
+          "field(default_factory=...)",
+          "ABC ve abstractmethod",
+          "__post_init__"
+        ],
+        "correct": 1,
+        "explanation": "@dataclass ve PEP 557: Veri ağırlıklı sınıflarda tekrarlı metotları alan tanımları üzerinden üretir. frozen=True normal alan atamalarını kısıtlar; order=True karşılaştırma metotları üretebilir. Karıştırma: __eq__ ve __hash__ sözleşmesi — Eşit kabul edilen hashlenebilir nesnelerin hash değerleri aynı olmalıdır. Değişebilir eşitlik alanlarıyla hash tasarımı dikkat ister; __repr__/__str__ gösterim içindir."
+      },
+      {
+        "id": "8-28",
+        "module": "8.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nHer örnek için yeni varsayılan değer üretmek üzere çağrılabilir bir fabrika kullanır. Değişebilir koleksiyonların paylaşılması önlenir.",
+        "opts": [
+          "@dataclass ve PEP 557",
+          "__post_init__",
+          "__eq__ ve __hash__ sözleşmesi",
+          "ABC ve abstractmethod",
+          "field(default_factory=...)"
+        ],
+        "correct": 4,
+        "explanation": "field(default_factory=...): Her örnek için yeni varsayılan değer üretmek üzere çağrılabilir bir fabrika kullanır. Değişebilir koleksiyonların paylaşılması önlenir. Karıştırma: @dataclass ve PEP 557 — Veri ağırlıklı sınıflarda tekrarlı metotları alan tanımları üzerinden üretir. frozen=True normal alan atamalarını kısıtlar; order=True karşılaştırma metotları üretebilir."
+      },
+      {
+        "id": "8-29",
+        "module": "8.8",
+        "kind": "Senaryo",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nHer yeni sepetin kendi bağımsız boş ürün listesiyle başlaması sağlanıyor.",
+        "opts": [
+          "@dataclass ve PEP 557",
+          "__post_init__",
+          "field(default_factory=...)",
+          "__eq__ ve __hash__ sözleşmesi",
+          "ABC ve abstractmethod"
+        ],
+        "correct": 2,
+        "explanation": "field(default_factory=...): Her örnek için yeni varsayılan değer üretmek üzere çağrılabilir bir fabrika kullanır. Değişebilir koleksiyonların paylaşılması önlenir. Karıştırma: @dataclass ve PEP 557 — Veri ağırlıklı sınıflarda tekrarlı metotları alan tanımları üzerinden üretir. frozen=True normal alan atamalarını kısıtlar; order=True karşılaştırma metotları üretebilir."
+      },
+      {
+        "id": "8-30",
+        "module": "8.8",
+        "kind": "Bilgi",
+        "q": "Hangi kavram açıklanmaktadır?\nDataclass tarafından üretilen __init__ sonrasında çağrılır. Alan doğrulama ve türetilmiş değer hesaplama için kullanılabilir.",
+        "opts": [
+          "__post_init__",
+          "field(default_factory=...)",
+          "@dataclass ve PEP 557",
+          "__eq__ ve __hash__ sözleşmesi",
+          "ABC ve abstractmethod"
+        ],
+        "correct": 0,
+        "explanation": "__post_init__: Dataclass tarafından üretilen __init__ sonrasında çağrılır. Alan doğrulama ve türetilmiş değer hesaplama için kullanılabilir. Karıştırma: field(default_factory=...) — Her örnek için yeni varsayılan değer üretmek üzere çağrılabilir bir fabrika kullanır. Değişebilir koleksiyonların paylaşılması önlenir."
       }
     ]
   }
