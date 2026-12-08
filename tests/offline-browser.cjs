@@ -42,7 +42,18 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     await button(page, 'Karma deneme').click();
     await button(page, 'Yeni deneme').click();
     await page.locator('.question-title').waitFor();
-    await page.reload();
+    await page.waitForFunction(() => new Promise(resolve => {
+      const open = indexedDB.open('aof-akademi-progress');
+      open.onsuccess = () => {
+        const db = open.result;
+        const request = db.transaction('courses').objectStore('courses').get('python');
+        request.onsuccess = () => {
+          resolve(request.result?.state?.exam?.ids?.length === 20);
+          db.close();
+        };
+      };
+    }));
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('.question-title').waitFor();
     await button(page, 'Ana sayfaya dön').click();
     await button(page, 'Ayarlar ve yedekleme').click();

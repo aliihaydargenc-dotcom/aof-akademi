@@ -52,7 +52,7 @@ export function masteryByFormat(course: Course, events: Attempt[], now: number) 
   for (const event of events) {
     if (event.course !== course.id) continue;
     const kind = event.kind;
-    const format = kind && Object.hasOwn(questionFormats, kind) ? kind as QuestionFormat : bank.get(event.question);
+    const format = typeof kind === 'string' && Object.hasOwn(questionFormats, kind) ? kind as QuestionFormat : bank.get(event.question);
     if (!format) continue;
     formats.add(format);
     const entries = attempts.get(format) ?? [];

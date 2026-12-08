@@ -12,7 +12,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
   const browser = await browserType.launch(engine === 'chromium' && process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
   try {
     for (const [width, height] of [[320,760],[360,800],[390,844],[768,1024],[1024,768],[1440,900]]) {
-      const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: width < 900 });
+      const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: width < 900, serviceWorkers: 'block' });
       await context.addInitScript(() => {
         if (localStorage.getItem('test-fixture-loaded')) return;
         localStorage.setItem('test-fixture-loaded', '1');
@@ -69,8 +69,8 @@ const phase = Number(process.env.AOF_PHASE || 6);
           request.onsuccess = () => { resolve(request.result?.state?.events?.length === 1); db.close(); };
         };
       }));
-      await page.reload();
-      await options.first().waitFor();
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button', { pressed: true }).waitFor();
       assert.equal(await options.first().getAttribute('aria-pressed'), 'true');
       await button('Ana sayfaya dön').click();
       await button('Çalışma analizi').click();
