@@ -10,8 +10,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx --test tests/model.test.js",
-    "typecheck": "tsc --noEmit"
+    "test": "tsx --test tests/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "audit:content": "tsx scripts/content-audit.ts"
   },
   "dependencies": {
     "next": "^16.0.10",
