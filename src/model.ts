@@ -14,3 +14,8 @@ export function readableBlocks(text:string):string[]{
  const cut=boundaries.reduce((a,b)=>Math.abs(b-text.length/2)<Math.abs(a-text.length/2)?b:a);
  return [text.slice(0,cut).trim(),text.slice(cut).trim()].filter(Boolean);
 }
+
+export function storageKey(courseId:string):string{return courseId==='python'?STORAGE:STORAGE+':'+courseId;}
+export function updateCourseState(states:Record<string,StudyState>,id:string,update:StudyState|((s:StudyState)=>StudyState)):Record<string,StudyState>{
+ return {...states,[id]:typeof update==='function'?update(states[id]??initial()):update};
+}
