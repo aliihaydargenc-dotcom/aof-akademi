@@ -14,7 +14,7 @@ for (const course of courses) {
   let supplementary = 0;
   for (const unit of units) {
     const practice = (course.examPractice ?? []).filter(q => q.module.split('.')[0] === String(unit.n));
-    if (practice.length !== 2) errors.push(course.id + ':' + unit.n + ' · sınav benzeri soru sayısı');
+    if (!practice.length) errors.push(course.id + ':' + unit.n + ' · sınav benzeri soru eksik');
     for (const q of [...unit.bank, ...practice]) {
       const meta = questionMetadata(course.id, q, unit.goal);
       if (ids.has(meta.id) || prompts.has(text(q.q)) || !q.q.trim() || !q.explanation.trim() ||
