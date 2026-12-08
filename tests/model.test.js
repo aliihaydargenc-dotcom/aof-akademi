@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {initial,lessonPages,record,makeExam,examScore,readableBlocks} from '../src/model.js';
+const units=JSON.parse(readFileSync(new URL('../src/data/python.json',import.meta.url),'utf8'));
+const all=units.flatMap(u=>u.bank);
+test('complete curriculum and unique questions',()=>{assert.equal(units.length,8);assert.equal(units.flatMap(u=>u.modules).length,35);assert.equal(all.length,120);assert.equal(new Set(all.map(q=>q.id)).size,120);for(const u of units){assert.equal(u.bank.length,15);for(const m of u.modules){assert.ok(m.everyday&&m.solution&&m.question);assert.equal(m.paras.length,3);}for(const q of u.bank){assert.equal(q.opts.length,5);assert.ok(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<5&&q.explanation);assert.ok(u.modules.some(m=>m.n===q.module));}}});
+test('reader page sequence preserves every lesson and example',()=>{assert.equal(units.flatMap(lessonPages).length,140);assert.equal(units.flatMap(lessonPages).filter(p=>p.type==='example').length,35);});
+test('wrong answers are removed after correction',()=>{const q=all[0];const s=record(initial(),q,(q.correct+1)%5);assert.equal(s.wrong[q.id],true);assert.equal(record(s,q,q.correct).wrong[q.id],undefined);});
+test('exam samples 20 distinct questions across eight units',()=>{const e=makeExam(units,()=>.45);assert.equal(e.ids.length,20);assert.equal(new Set(e.ids).size,20);for(const u of units)assert.ok(e.ids.filter(id=>id.startsWith(u.n+'-')).length>=2);assert.equal(examScore(e,all).blank,20);e.answers[e.ids[0]]=all.find(q=>q.id===e.ids[0]).correct;assert.equal(examScore(e,all).correct,1);});
+test('text splitting preserves original content',()=>{for(const u of units)for(const m of u.modules)for(const p of m.paras)assert.equal(readableBlocks(p).join(' ').replace(/\s+/g,' '),p.replace(/\s+/g,' '));});
