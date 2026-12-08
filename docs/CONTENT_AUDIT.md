@@ -15,11 +15,11 @@ Denetim kimlikleri, ders içi aynı soru cümlelerini, şık benzersizliğini, d
 
 Dersler mevcut Anadolu Üniversitesi AÖF künyelerini kullanır. Algoritmalar ve Yapay Zekâya Giriş için mevcut içerikte içindekiler denetimi kayıtlıdır. Yeni alıştırmalar AÖF Akademi ders kavramları üzerinden hazırlanmış özgün sorulardır. Laboratuvarlarda küçük sentetik örnekler kullanılmıştır. Harici ders dosyası veya veri seti eklenmemiştir.
 
-Matematik 5–8. ünitelerin tam resmî metni doğrulanmadığı için 140 soru ek çalışma durumundadır. Bu üniteler matematik denemesi varsayılan kapsamına alınmaz. Kullanıcı bunları isteğe bağlı seçebilir. Deneme süreleri ve puanlama seçenekleri kişisel çalışma ayarlarıdır.
+İlk denetimde Matematik 5–8. üniteler ek çalışma olarak işaretlenmişti. Kitap bölümleri sağlandıktan sonra kapsam güncellendi. Deneme süreleri ve puanlama seçenekleri kişisel çalışma ayarlarıdır.
 
 ## 8 Aralık 2026 doğrulaması
 
-Anadolu Üniversitesi Yapay Zekâ Destekli Kodlama programının 2026–2027 kataloğunda beş ders de birinci yarıyıl zorunlu dersidir. İlan edilen güz sınav kapsamı beşinde de ara sınav için 1–4, dönem sonu için 1–8. ünitelerdir. Üniversite kataloğundaki BİL207U konu başlıkları uygulamanın sekiz ünite başlığıyla örtüşür. Resmî sorumluluk ilanı YZE103U için 5–8. ünitelerin final kapsamında olduğunu doğrular. Uygulamadaki 5–8. ünite metinleri ve 140 soru, kitabın tam metniyle karşılaştırma tamamlanana kadar ek çalışma olarak işaretlenir.
+Anadolu Üniversitesi Yapay Zekâ Destekli Kodlama programının 2026–2027 kataloğunda beş ders de birinci yarıyıl zorunlu dersidir. İlan edilen güz sınav kapsamı beşinde de ara sınav için 1–4, dönem sonu için 1–8. ünitelerdir. Üniversite kataloğundaki BİL207U konu başlıkları uygulamanın sekiz ünite başlığıyla örtüşür. Resmî sorumluluk ilanı YZE103U için 5–8. ünitelerin final kapsamında olduğunu doğrular. Uygulamadaki 5–8. ünite metinleri daha sonra kullanıcı tarafından sağlanan kitap bölümleriyle karşılaştırıldı.
 
 | Uygulamadaki ders | Resmî kod | AKTS |
 |---|---|---:|
@@ -36,3 +36,29 @@ Anadolu Üniversitesi Yapay Zekâ Destekli Kodlama programının 2026–2027 kat
 [Anadolu Üniversitesi sınavlar](https://www.anadolu.edu.tr/acikogretim/sinavlar-ve-sorumluluk-uniteleri/sinavlar) · [Öğrenci değerlendirme sistemi](https://www.anadolu.edu.tr/acikogretim/sinavlar-ve-sorumluluk-uniteleri/ogrenci-degerlendirme-sistemi)
 
 Tüm 1.400 kayıt yapısal ve puanlama denetiminden geçti. Doğru seçenek metni çözümde başlık olarak kullanılan 800 kaydın anahtarları açıklamayla tutarlı. Eşleştirme ve sıralama seçeneklerinin bütünlüğü de denetlendi. Python gösterimi, boş kuyruk varsayımı, sıralamanın yönü, sayacın durma koşulu, Dartmouth yanıt varyantı, C# küme yöntemlerinin yerinde değişiklik yapması ve matematikte vektör ölçüsü gibi seçili ifadeler düzeltildi. Eski 1.200 sorunun kimlikleri ve seçenek indisleri korunmuştur. Bankanın tamamı için madde bazında bağımsız alan doğrulaması ve tam ders kitabı karşılaştırması açık kalır.
+
+
+## Kitap bölümleri ve özgün sınav benzeri sorular
+
+YZE103U kitap PDF’lerinin 5–8. üniteleri uygulamadaki karşılıklarıyla karşılaştırıldı. Ders sekiz ünite olarak korunur. Bölüm numaraları kitapla eşleştirildi. Gauss eleme, koşullu olasılık/Bayes ve sayısal integral içeren mevcut modüller ek çalışma olarak belirtilir.
+
+| Ünite | Kitapla eşleştirilen ana konular |
+|---|---|
+| 5 | Matris türleri, matris işlemleri, transpoz, determinant, ters matris ve doğrusal sistemler |
+| 6 | Veri düzenleme, merkezi eğilim, yayılım, olaylar ve temel olasılık |
+| 7 | Limit, süreklilik, türev kuralları, ekstremumlar ve gradyan inişi |
+| 8 | Belirsiz ve belirli integral, temel kurallar, kalkülüsün temel teoremi ve alan |
+
+2026–2027 güz ara sınavı kitapçıkları, beş ders için soru biçimi kaynağı olarak incelendi. YZE103U ve YZE101U’nun yinelenen dosyaları tek kaynak sayıldı. Özgün pratik soruları, vize biçimlerini her dersin sekiz ünitesine uygular. Her üniteye beş seçenekli, açıklamalı iki soru eklenmiştir. Resmî vize kapsamı 1–4’tür.
+
+| Ders | Örnek alınan soru biçimleri |
+|---|---|
+| Matematik | İşlem sonucu, veri temsil boyutu, önerme, fonksiyon ve vektör yorumlama |
+| Python | Kod çıktısı, istisna, dil kuralı ve tür/kapsam seçimi |
+| Algoritmalar | Adım izleme, yapı seçimi, akış şeması ve maliyet hesabı |
+| Veri Yapıları | C# türü ve yöntem seçimi, yapı davranışı ve işlemin ara sonucu |
+| Yapay Zekâya Giriş | Kısa senaryodan yaklaşım, kavram, veri türü ve etik risk seçimi |
+
+Resmî kitapçıklara dersin eKampüs sayfasından ulaşılır. Sınav benzeri sorular ekranı cihazdan seçilen PDF’yi yerel olarak açabilir. Soru bankasının tamamının madde bazında bağımsız alan doğrulaması açık kalır.
+
+[Anadolu Üniversitesi eKampüs](https://ekampus.anadolu.edu.tr/)

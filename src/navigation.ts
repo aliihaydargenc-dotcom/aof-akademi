@@ -1,6 +1,6 @@
 import type { Course, Route, View } from './types';
 
-const views: View[] = ['home', 'unit', 'learn', 'test', 'notes', 'wrong', 'flags', 'exam', 'examIntro', 'result', 'source', 'analysis', 'labs', 'review', 'practice', 'map', 'settings'];
+const views: View[] = ['home', 'unit', 'learn', 'test', 'notes', 'wrong', 'flags', 'exam', 'examIntro', 'examPractice', 'result', 'source', 'analysis', 'labs', 'review', 'practice', 'map', 'settings'];
 const unitViews = new Set<View>(['unit', 'learn', 'test', 'notes']);
 const home: Route = { view: 'home', unit: 0, index: 0, dir: 1 };
 

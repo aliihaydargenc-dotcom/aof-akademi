@@ -5,6 +5,7 @@ import algorithms from './algorithms.json';
 import math from './math.json';
 import ai from './ai.json';
 import { additionalQuestions } from './exercises';
+import { examPractice } from './exam-practice';
 import type {Course,Unit} from '../types';
 function withExercises(id: string, source: Unit[]) {
   const exercises = additionalQuestions(id);
@@ -19,4 +20,4 @@ const content: Record<string, Unit[]> = { python: units,
   math: withExercises('math', math),
   ai: withExercises('ai', ai),
 };
-export const courses: Course[] = catalog.map(course => ({ ...course, units: content[course.id] }));
+export const courses: Course[] = catalog.map(course => ({ ...course, units: content[course.id], examPractice: examPractice[course.id] }));

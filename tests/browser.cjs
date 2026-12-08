@@ -156,6 +156,35 @@ const phase = Number(process.env.AOF_PHASE || 6);
         await heading('Ayarlar ve yedekleme').waitFor();
         await take('ayarlar');
       }
+      if (width === 390) {
+        await page.goto(url + '/?ders=math');
+        await heading('Yapay Zekâ için Matematik.').waitFor();
+        await button('Sınav benzeri sorular').click();
+        await heading('Sınav benzeri sorular').waitFor();
+        assert.equal(await page.locator('main .chapter-row').count(), 8);
+        await take('sinav-benzeri');
+        await page.getByRole('button', { name: /8 İntegral/ }).click();
+        await page.getByText('Sınav benzeri · Ünite 8', { exact: true }).waitFor();
+        const choices = page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button');
+        assert.equal(await choices.count(), 5);
+        await choices.nth(3).click();
+        await page.getByRole('status').filter({ hasText: 'Doğru cevap.' }).waitFor();
+        await button('Sonraki sayfa').click();
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await heading(/geometrik alan/).waitFor();
+        await button('Önceki sayfa').click();
+        assert.equal(await choices.nth(3).getAttribute('aria-pressed'), 'true');
+        await button('Sonraki sayfa').click();
+        await button('Tamam').click();
+        await heading('Sınav benzeri sorular').waitFor();
+        assert.equal(await page.getByRole('link', { name: 'Anadolu Üniversitesi eKampüs' }).getAttribute('href'), 'https://ekampus.anadolu.edu.tr/');
+        await page.getByLabel('Cihazındaki sınav PDF’sini seç').setInputFiles({
+          name: 'kitapcik.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n%%EOF'),
+        });
+        const pdf = page.getByRole('link', { name: /Seçilen kitapçığı aç/ });
+        await pdf.waitFor();
+        assert.match(await pdf.getAttribute('href'), /^blob:/);
+      }
       assert.deepEqual(failures, []);
       console.log(width + ' px: faz ' + phase + ' akışı geçti');
       await context.close();

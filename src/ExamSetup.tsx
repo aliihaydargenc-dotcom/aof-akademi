@@ -14,13 +14,12 @@ export function ExamSetup({ course, exam, start, resume }: {
   const [format, setFormat] = useState<ExamSettings['format']>('balanced');
   const [emphasis, setEmphasis] = useState(0);
   const [error, setError] = useState('');
-  const defaults = (course.units ?? []).filter(unit => course.id !== 'math' || unit.n <= 4).map(unit => unit.n);
+  const defaults = (course.units ?? []).map(unit => unit.n);
   const selected = scope.length ? scope : profile === 'midterm' ? defaults.filter(n => n <= 4) : profile === 'unit' ? defaults.slice(0, 1) : defaults;
   return <>
     <p className="eyebrow">{course.title}</p><h1>Deneme akademisi</h1>
     <p className="reading">Çözümler deneme sonunda açılır. Kapsam, süre ve puanlama kişisel çalışma ayarlarıdır.</p>
     <p className="source-note">AÖF sınavlarında ders başına 20 soru ve 30 dakika uygulanır. Beş seçenekli testlerde dört yanlış bir doğruyu eksiltir. <a href="https://www.anadolu.edu.tr/acikogretim/sinavlar-ve-sorumluluk-uniteleri/sinavlar">Anadolu Üniversitesi sınav bilgileri</a></p>
-    {course.id === 'math' && <p className="source-note">5–8. üniteler doğrulanmamış ek çalışmadır ve varsayılan kapsam dışındadır.</p>}
     {exam && !exam.finished && <div className="unit-actions"><button className="primary" onClick={resume}>Denemeye devam et</button></div>}
     <form onSubmit={event => {
       event.preventDefault();

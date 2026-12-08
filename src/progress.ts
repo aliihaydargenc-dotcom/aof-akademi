@@ -3,7 +3,7 @@ import type { Exam } from './types';
 import { initial, record, storageKey } from './model';
 import type { Question, StudyState } from './types';
 
-export const CONTENT_VERSION = 1;
+export const CONTENT_VERSION = 2;
 export const courseIds = ['python', 'algorithms', 'structures', 'math', 'ai'] as const;
 export const conceptId = (course: string, module: string) => course + ':' + module;
 
@@ -35,7 +35,7 @@ export const questionMetadata = (course: string, question: Question, learningObj
   conceptIds: [conceptId(course, question.module)],
   sourceRef: course,
   contentVersion: CONTENT_VERSION,
-  verification: course === 'math' && Number(question.module.split('.')[0]) >= 5
+  verification: course === 'math' && ['5.5', '6.5', '8.5'].includes(question.module)
     ? 'supplementary' as const : 'structure-checked' as const,
 });
 

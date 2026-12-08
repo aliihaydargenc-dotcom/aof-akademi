@@ -1,6 +1,6 @@
 # Mimari
 
-Ders JSON'larındaki kimlikler ve yanıt indisleri korunur. Ders ve modül birlikte kavram anahtarını, ders ve soru numarası ise benzersiz soru anahtarını oluşturur. İçerik sürümü 1'dir.
+Ders JSON'larındaki kimlikler ve yanıt indisleri korunur. Ders ve modül birlikte kavram anahtarını, ders ve soru numarası ise benzersiz soru anahtarını oluşturur. İçerik sürümü 2’dir.
 
 Öğrenci kayıtları yerel IndexedDB içindeki ders kayıtlarına ayrılır. İlk açılışta `aof-akademi-v1` ve ders ekli eski anahtarlar okunur ve sürüm 2 zarfına tek işlemde alınır. Eski kaynak anahtarları saklanır. Bilinmeyen ilk deneme ve süre değerleri uydurulmaz. Bozuk kayıt görüldüğünde yeni yazmalar durur ve ekranda uyarı gösterilir. Aynı olay kimliği iki kez yazılmaz. Sekmelerdeki eşzamanlı yanıt olayları birleştirilir. Son yanıt, yer imi ve ayarlarda son yazma geçerlidir.
 
@@ -19,3 +19,5 @@ Soru türü hâkimiyeti, seçili dersin yanıt olaylarından hesaplanır. Olayda
 Serbest Python yürütme kapalıdır. Laboratuvarlar kod metnini değerlendirmek yerine önceden tanımlanmış işlemlere doğrulanmış parametreler gönderir. Üretim dağıtımında rastgele Python kodu alıp çalıştıran bir uç nokta veya istemci yürütücüsü yoktur.
 
 Tamamlanmış eski son deneme, kararlı bir kayıt kimliğiyle deneme geçmişine alınır. Soru sırası ve cevap indisleri korunur. Başlangıç tarihi bilinmeyen denemeler arayüzde “Önceki deneme” olarak görünür.
+
+Sınav benzeri özgün soruların kimlikleri ders içinde `sinav-ornek-` ile başlar. Sorular ders JSON’u ile sunulur. Ayrı ekranda tümü veya tek ünite seçilebilir. Yanıtlar normal öğrenci olayları olarak kaydedilir. Seçilmiş sınav PDF’si tarayıcı nesne adresiyle açılır ve sunucuya yüklenmez.
