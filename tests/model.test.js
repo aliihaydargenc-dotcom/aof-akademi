@@ -12,12 +12,12 @@ test('text splitting preserves original content',()=>{for(const u of units)for(c
 
 import {storageKey,updateCourseState} from '../src/model.ts';
 const structures=JSON.parse(readFileSync(new URL('../src/data/structures.json',import.meta.url),'utf8'));
-test('data structures: eight units, 17 modules and 120 valid questions',()=>{
+test('data structures: eight units, 41 modules and 240 valid questions',()=>{
  assert.equal(structures.length,8);
- assert.equal(structures.flatMap(u=>u.modules).length,17);
- assert.equal(structures.flatMap(u=>u.bank).length,120);
- assert.equal(new Set(structures.flatMap(u=>u.bank.map(q=>q.id))).size,120);
- for(const u of structures){assert.equal(u.bank.length,15);for(const m of u.modules){assert.equal(m.paras.length,3);assert.ok(m.everyday&&m.note&&m.question&&m.solution);}for(const q of u.bank){assert.equal(q.opts.length,5);assert.equal(new Set(q.opts).size,5);assert.ok(q.correct>=0&&q.correct<5);assert.ok(u.modules.some(m=>m.n===q.module));assert.ok(q.explanation);}}
+ assert.equal(structures.flatMap(u=>u.modules).length,41);
+ assert.equal(structures.flatMap(u=>u.bank).length,240);
+ assert.equal(new Set(structures.flatMap(u=>u.bank.map(q=>q.id))).size,240);
+ for(const u of structures){assert.equal(u.bank.length,30);for(const m of u.modules){assert.equal(m.paras.length,3);assert.ok(m.everyday&&m.note&&m.question&&m.solution);}for(const q of u.bank){assert.equal(q.opts.length,5);assert.equal(new Set(q.opts).size,5);assert.ok(q.correct>=0&&q.correct<5);assert.ok(u.modules.some(m=>m.n===q.module));assert.ok(q.explanation);}}
 });
 test('per-course storage keys preserve original Python records',()=>{assert.equal(storageKey('python'),'aof-akademi-v1');assert.notEqual(storageKey('python'),storageKey('structures'));});
 test('same question IDs and exams stay isolated across courses',()=>{
@@ -28,4 +28,6 @@ test('same question IDs and exams stay isolated across courses',()=>{
  assert.equal(JSON.stringify(s.python),snapshot);assert.equal(s.structures.wrong[q.id],true);assert.equal(s.structures.exam.ids.length,20);
  s=updateCourseState(s,'structures',initial());assert.equal(JSON.stringify(s.python),snapshot);
 });
-test('structures exam and lesson pages',()=>{const qs=structures.flatMap(u=>u.bank);const e=makeExam(structures,()=>.3);assert.equal(new Set(e.ids).size,20);assert.equal(examScore(e,qs).blank,20);assert.equal(structures.flatMap(lessonPages).length,68);});
+test('structures exam and lesson pages',()=>{const qs=structures.flatMap(u=>u.bank);const e=makeExam(structures,()=>.3);assert.equal(new Set(e.ids).size,20);assert.equal(examScore(e,qs).blank,20);assert.equal(structures.flatMap(lessonPages).length,164);});
+
+test('expanded content: each new topic has five unique questions and old indices are preserved',()=>{for(const u of structures){for(const m of u.modules.slice(-3)){assert.equal(u.bank.filter(q=>q.module===m.n).length,5);}assert.deepEqual(u.bank.slice(0,15).map(q=>q.id),Array.from({length:15},(_,i)=>u.n+'-'+(i+1)));assert.equal(new Set(u.bank.map(q=>q.q)).size,30);}});
