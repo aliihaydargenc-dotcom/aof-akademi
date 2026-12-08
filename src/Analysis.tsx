@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { questionFormats } from './assessment';
+import { masteryByFormat, MASTERY } from './review';
 import { summarize } from './progress';
 import type { Course, StudyState } from './types';
 
@@ -34,6 +36,16 @@ export function Analysis({ course, state }: { course: Course; state: StudyState 
       <div><dt>Son yanıtlara göre başarı</dt><dd>{ratio(metrics.latest)}</dd></div>
       <div><dt>Tekrar başarısı</dt><dd>{ratio(metrics.repeat)}</dd></div>
       <div><dt>Yanıtlanan kavram</dt><dd>{metrics.concepts} / {course.units?.flatMap(unit => unit.modules).length ?? 0}</dd></div>
+    </dl>
+    <h2 className="section-heading">Soru türüne göre hâkimiyet</h2>
+    <p className="source-note">Öğrenildi düzeyi için en az {MASTERY.unique} farklı soruda, {MASTERY.sessions} oturumda ipucusuz doğru ilk yanıt ve %{MASTERY.firstRate * 100} ilk girişim başarısı gerekir.</p>
+    <dl className="metrics">
+      {masteryByFormat(course, events, Date.now()).map(({ format, status, correct, total, sessions }) =>
+        <div key={format}>
+          <dt>{questionFormats[format]}</dt>
+          <dd>{status}</dd>
+          <dd className="source-note">{total ? <>{ratio({ correct, total })} ipucusuz ilk başarı · {sessions} başarılı oturum</> : 'İlk girişim verisi yok'}</dd>
+        </div>)}
     </dl>
     {metrics.total > 0 && <>
       <h2 className="section-heading">Zorluk dağılımı</h2>

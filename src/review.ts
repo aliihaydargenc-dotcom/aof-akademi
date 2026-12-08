@@ -1,3 +1,4 @@
+import { questionFormat, questionFormats, type QuestionFormat } from './assessment';
 import type { Attempt } from './progress';
 import type { Course, Question, StudyState } from './types';
 
@@ -41,6 +42,37 @@ export function conceptStatus(attempts: Attempt[], now: number, rule = MASTERY) 
   return new Set(unassisted.map(attempt => attempt.question)).size >= rule.unique &&
     new Set(unassisted.map(attempt => attempt.session)).size >= rule.sessions &&
     unassisted.length / first.length >= rule.firstRate ? 'Öğrenildi' : 'Çalışılıyor';
+}
+
+export function masteryByFormat(course: Course, events: Attempt[], now: number) {
+  const bank = new Map((course.units ?? []).flatMap(unit => unit.bank)
+    .map(question => [question.id, questionFormat(question)]));
+  const formats = new Set(bank.values());
+  const attempts = new Map<QuestionFormat, Attempt[]>();
+  for (const event of events) {
+    if (event.course !== course.id) continue;
+    const kind = event.kind;
+    const format = kind && Object.hasOwn(questionFormats, kind) ? kind as QuestionFormat : bank.get(event.question);
+    if (!format) continue;
+    formats.add(format);
+    const entries = attempts.get(format) ?? [];
+    entries.push(event);
+    attempts.set(format, entries);
+  }
+  return (Object.keys(questionFormats) as QuestionFormat[]).filter(format => formats.has(format)).map(format => {
+    const entries = attempts.get(format) ?? [];
+    // Concurrent tabs may both record a first answer for the same question.
+    const first = new Set<string>();
+    const evidence = entries.slice().sort((a, b) => a.at - b.at || a.id.localeCompare(b.id)).map(event => {
+      if (event.first !== true) return event;
+      if (first.has(event.question)) return { ...event, first: false };
+      first.add(event.question);
+      return event;
+    });
+    const correct = evidence.filter(event => event.first === true && event.correct && !event.hints);
+    return { format, status: conceptStatus(evidence, now), correct: correct.length, total: first.size,
+      sessions: new Set(correct.map(event => event.session)).size };
+  });
 }
 
 export function planReview(course: Course, state: StudyState, unit: number, limit: number, now: number) {

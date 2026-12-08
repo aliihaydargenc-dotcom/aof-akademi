@@ -1,9 +1,11 @@
 const assert = require('node:assert/strict');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const engine = process.env.AOF_BROWSER || 'chromium';
+const browserType = playwright[engine];
 const url = process.env.AOF_URL || 'http://127.0.0.1:3000';
 
 (async () => {
-  const browser = await chromium.launch(process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
+  const browser = await browserType.launch(engine === 'chromium' && process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
     const page = await context.newPage();

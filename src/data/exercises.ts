@@ -19,7 +19,7 @@ const entries: Record<string, string> = {
 3.4|debug|11 / 0 ifadesi hangi Python istisnasını üretir?|ZeroDivisionError|Sıfır bölen, sıfıra bölme istisnasına yol açar.
 3.5|output|x=3; print("çift" if x % 2 == 0 else "tek") ne yazdırır?|tek|Kalan 1 olduğundan else ifadesi seçilir.
 4.1|short|Hesaplanan bir değeri çağırana geri vermek için hangi Python anahtar sözcüğü kullanılır?|return|return çağrıyı sonlandırır ve değeri çağırana iletir.
-4.2|output|def artir(n, ek=2): return n+ek. print(artir(5)) ne yazdırır?|7|İkinci argüman verilmediğinde ek varsayılanı kullanılır.
+4.2|output|def artir(n, ek=2): return n+ek tanımından sonra ayrı bir satırda print(artir(5)) ne yazdırır?|7|İkinci argüman verilmediğinde ek varsayılanı kullanılır.
 4.3|match|Ad çözümleme kapsamlarını konumlarıyla eşleştir.|Local~Global=İşlev içi~Modül düzeyi|Local geçerli işlevi, Global geçerli modülü ifade eder.
 4.4|short|Bir ifadeden küçük anonim işlev oluşturmak için hangi anahtar sözcük kullanılır?|lambda|lambda bir ifade gövdeli çağrılabilir nesne üretir.
 4.5|output|from math import isqrt sonrasında print(isqrt(17)) ne yazdırır?|4|isqrt, karesi girdiyi aşmayan en büyük tam sayıyı verir.
@@ -62,7 +62,7 @@ const entries: Record<string, string> = {
 3.5|output|x ← 1, x ← x+2, yaz x, x ← 7, yaz x. Çıktıları boşlukla ayır.|3 7|İlk yazma artışı, ikinci yazma yeni atamayı görür.
 4.1|output|A=doğru ve B=yanlış iken A VE DEĞİL B sonucu nedir?|doğru~true|B'nin değili doğru olur ve iki doğru VE bağlacıyla birleşir.
 4.2|output|Puan 61. Önce 70 ve üzeri için A, sonra 60 ve üzeri için B, diğer durumda C yaz. Çıktı nedir?|B|İlk koşul yanlış, ikinci koşul doğrudur.
-4.3|number|Sayaç 4’ten başlayıp 18 dahil üçer artıyor. Kaç tur yürür?|5|4, 7, 10, 13, 16 ziyaret edilir. Bir sonraki değer 19’dur.
+4.3|number|Sayaç 4’ten başlayıp 18’i aşmadan üçer artıyor. Kaç tur yürür?|5|4, 7, 10, 13, 16 ziyaret edilir. Bir sonraki değer 19’dur.
 4.4|number|x=8. x<5 iken x’i artıran while gövdesi kaç kez çalışır?|0|Koşul ilk girişten önce yanlış bulunur.
 4.5|number|Dış döngü 4, iç döngü her seferinde 6 kez çalışırsa iç gövde toplam kaç kez yürür?|24|Döngüler iç içe olduğundan adetler çarpılır.
 5.1|graph|n=100, 200, 400 için ölçülen karşılaştırmalar 100, 200, 400. Gözlenen üst model hangisi: O(n) mi O(n²) mi?|O(n)~doğrusal|Girdi iki katına çıkarken iş de iki katına çıkar.
@@ -70,13 +70,13 @@ const entries: Record<string, string> = {
 5.3|short|Asimptotik üst sınır için kullanılan gösterimin adı nedir?|big o~o~büyük o|Büyük O üstten büyüme sınırı verir.
 5.4|short|Hem üst hem alt asimptotik sınırı ifade eden simge nedir?|theta~teta~Θ|Theta aynı düzeyde hem üst hem alt sınır bildirir.
 5.5|graph|Girdi ikiye katlandığında iş yaklaşık dört katına çıkıyor. Modelin adı nedir?|karesel~o(n²)~o(n^2)|Girdi çarpanı 2 olduğunda karesi 4 kat olur.
-6.1|output|Kabarcık sıralamasının ilk tam turu [4, 1, 3, 2] dizisini nasıl bırakır? Sayıları boşlukla yaz.|1 3 2 4|4 sırasıyla üç komşusuyla yer değiştirip sona gider.
+6.1|output|Soldan sağa, artan sıralama yapan kabarcık sıralamasının ilk tam turu [4, 1, 3, 2] dizisini nasıl bırakır? Sayıları boşlukla yaz.|1 3 2 4|4 sırasıyla üç komşusuyla yer değiştirip sona gider.
 6.2|short|Bir heap yapısında en küçük değerin kökte olduğu tür nedir?|min heap~min-heap~minimum yığın|Min heap ebeveynin çocuklarından büyük olmamasını sağlar.
 6.3|order|Birleştirmeli sıralamanın üst düzey adımlarını sırala.|Listeyi böl~Alt listeleri sırala~Sıralı alt listeleri birleştir|Birleştirme girdilerinin sıralı olması gerekir.
 6.4|short|Eş anahtarlı kayıtların başlangıç sırasını koruyan sıralamaya ne denir?|kararlı~stabil~stable|Kararlı sıralama eşit anahtarların kendi sırasını korur.
 6.5|number|Sıralı [2, 5, 8, 10, 20] dizisinde ikili arama ilk hangi değerle karşılaştırır?|8|Ortadaki indis 2’dir ve bu konumda 8 vardır.
 7.1|short|Tek bağlı listenin son düğümünün sonraki başvurusu hangi durumu gösterir?|boş~null~yok|Sonraki başvurunun boş olması zincirin sonunu belirtir.
-7.2|short|Son düğümü tekrar başa bağlanan liste türü nedir?|dairesel~dairesel liste~çevrimsel liste|Başla sona bağlandığında gezinme bir döngü oluşturur.
+7.2|short|Son düğümü tekrar başa bağlanan liste türü nedir?|dairesel~dairesel liste~çevrimsel liste|Son düğüm başa bağlandığında gezinme bir döngü oluşturur.
 7.3|number|Bir düğümün köke uzaklığı üç kenarsa derinliği kaçtır?|3|Derinlik kökten düğüme kadar olan kenar sayısıdır.
 7.4|short|Arama ağacında yüksekliği denetlenebilir tutmanın amacı hangi yapısal durumu önlemektir?|zincirleşme~dengesizlik|Yüksek zincir aramayı doğrusal maliyete itebilir.
 7.5|order|Ağaçta inorder gezinmenin ziyaret sırasını ver.|Sol alt ağaç~Kök~Sağ alt ağaç|Inorder kökü iki alt ağacın arasında işler.
@@ -100,7 +100,7 @@ const entries: Record<string, string> = {
 3.1|output|Boş yığına sırasıyla P, R ve S ekle. İlk pop hangi değeri verir?|S|Yığın son eklenen öğeyi ilk çıkarır.
 3.2|output|Bir kuyruğa önce U, sonra V ve W ekleniyor. İlk dequeue hangi öğeyi alır?|U|FIFO sırasıyla en eski öğe alınır.
 3.3|short|Yığının en üst öğesini çıkarmadan okuyan yaygın .NET yöntemi nedir?|Peek|Peek yalnız okur ve koleksiyonun boyutunu değiştirmez.
-3.4|number|Kuyruğa üç paket ekleyip iki paket çıkarınca kaç paket kalır?|1|Başlangıç boşsa 3 − 2 = 1.
+3.4|number|Başlangıçta boş olan kuyruğa üç paket ekleyip iki paket çıkarınca kaç paket kalır?|1|Başlangıç boşsa 3 − 2 = 1.
 3.5|short|Yaş veya eklenme zamanından bağımsız en acil görevi seçmek için hangi kuyruk kullanılır?|öncelikli kuyruk~priority queue|Öncelikli kuyruk öncelik anahtarına göre çıkarır.
 4.1|order|Bir sıralama deneyinin ölçüm sırasını kur.|Aynı girdiyi hazırla~Algoritmayı çalıştır~İşlem sayısını kaydet|Karşılaştırılabilir bir deneyde girdi hazırlanır ve işlem sonucu kaydedilir.
 4.2|number|Dört öğenin en küçüğünü seçmeli sıralamanın ilk turunda bulmak için kaç karşılaştırma gerekir?|3|İlk aday kalan üç öğeyle karşılaştırılır.
@@ -148,7 +148,7 @@ const entries: Record<string, string> = {
 4.2|output|(1, 4) + (3, −2) vektörünün bileşenlerini boşlukla ayır.|4 2|Karşılık gelen bileşenler ayrı ayrı toplanır.
 4.3|short|(2, 4) ve (1, 2) vektörleri doğrusal bağımlı mı bağımsız mı?|bağımlı~doğrusal bağımlı|Birinci vektör ikincinin iki katıdır.
 4.4|number|(3, 4) vektörünün Öklid normu kaçtır?|5|√(9+16)=5.
-4.5|number|R³ uzayının herhangi bir bazında kaç vektör bulunur?|3|Baz vektörü sayısı uzayın boyutuna eşittir.
+4.5|number|ℝ³ uzayının herhangi bir bazında kaç vektör bulunur?|3|Baz vektörü sayısı uzayın boyutuna eşittir.
 5.1|match|Matrisleri tanımlarıyla eşleştir.|Birim~Sıfır~Köşegen=Ana köşegen 1 ve diğerleri 0~Tüm elemanlar 0~Köşegen dışı elemanlar 0|Birim matris köşegen bir matrisin özel hâlidir.
 5.2|number|[2, 3] satırı ile [4, 1] sütununun çarpımı kaçtır?|11|2×4 + 3×1 = 11.
 5.3|number|Köşegeninde 2 ve −3 olan 2×2 köşegen matrisin determinantı kaçtır?|-6|Köşegen matrisin determinantı köşegen çarpımıdır.
@@ -177,7 +177,7 @@ const entries: Record<string, string> = {
 1.4|short|Bir sistemin gerçek anlayışı yerine davranışsal taklit ürettiğini savunan bakış güçlü mü zayıf AI mı?|zayıf~zayıf ai~zayıf yapay zekâ|Zayıf AI, davranışı simüle etmenin anlayış gerektirmediğini kabul eder.
 1.5|order|Bir modelin kullanım sürecindeki üç adımı sırala.|Girdi al~Modeli uygula~Çıktıyı değerlendir|Girdi olmadan tahmin oluşmaz, çıktı denetimi sonradır.
 2.1|short|Girdi ve mevcut duruma göre yeni duruma geçen soyut makinenin adı nedir?|otomat~otomata|Otomat, geçiş kurallarıyla durum değiştirir.
-2.2|short|Yapay zekânın alan olarak adlandırılmasıyla ilişkilendirilen 1956 çalıştayı nerede düzenlendi?|dartmouth|Dartmouth çalıştayı alan tarihinin bilinen dönüm noktalarındandır.
+2.2|short|Yapay zekânın alan olarak adlandırılmasıyla ilişkilendirilen 1956 çalıştayı nerede düzenlendi?|dartmouth~dartmouth college~dartmouth koleji|Dartmouth College’daki çalıştay alan tarihinin bilinen dönüm noktalarındandır.
 2.3|short|Beklenti ve fonlamanın gerilediği yapay zekâ dönemlerine ne denir?|yapay zekâ kışı~ai kışı~yapay zeka kışı|Terim yatırım ve ilginin azaldığı dönemleri belirtir.
 2.4|short|Kuralları tek tek yazmak yerine gözlemlerden model kurmaya ne denir?|makine öğrenmesi|Model parametreleri veriye dayanarak belirlenir.
 2.5|short|Dilsel davranışı konuşmayla sınayan tarihî düzenek hangi isimle bilinir?|turing testi|Turing'in taklit oyunu davranışsal bir ölçüttür.

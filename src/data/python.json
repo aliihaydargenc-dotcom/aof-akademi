@@ -545,7 +545,7 @@
         "id": "1-28",
         "module": "1.7",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nPaket kurma ve yönetme aracıdır. python -m pip seçilen yorumlayıcıya bağlı çalıştırır; == belirli sürümü belirtir.",
+        "q": "Hangi araç Python paketlerini kurar ve yönetir? Seçilen yorumlayıcının ortamında modül olarak çağrılabilir.",
         "opts": [
           "venv",
           "PyPI ve requirements.txt",

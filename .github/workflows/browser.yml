@@ -1,0 +1,35 @@
+name: Browser compatibility
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      AOF_BROWSER: ${{ matrix.engine }}
+      PLAYWRIGHT_MODULE: ${{ runner.temp }}/aof-qa/node_modules/playwright
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm install --prefix "$RUNNER_TEMP/aof-qa" playwright@1.56.1
+      - run: node "$PLAYWRIGHT_MODULE/cli.js" install --with-deps "$AOF_BROWSER"
+      - run: npm run build
+      - run: |
+          npm start &
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:browser
+          npm run test:exam
+          npm run test:offline

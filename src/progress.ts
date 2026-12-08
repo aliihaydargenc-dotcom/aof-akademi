@@ -1,4 +1,4 @@
-import { difficulty, evaluate, validExercise, type Answer } from './assessment';
+import { difficulty, evaluate, questionFormat, validExercise, type Answer } from './assessment';
 import type { Exam } from './types';
 import { initial, record, storageKey } from './model';
 import type { Question, StudyState } from './types';
@@ -28,7 +28,7 @@ export type Attempt = {
 
 export const questionMetadata = (course: string, question: Question, learningObjective?: string) => ({
   id: course + ':' + question.id,
-  type: question.exercise?.type ?? 'choice',
+  type: questionFormat(question),
   difficulty: difficulty(question),
   learningObjective,
   hints: ['İlgili kavrama dön ve örnekteki işlemi yeni girdiye uygula.'],
@@ -55,7 +55,7 @@ export function logAnswer(
     events: [...events, {
       ...detail, course, question: question.id, unit: Number(question.module.split('.')[0]),
       concept: conceptId(course, question.module), first, answer,
-      correct: evaluate(question, answer), version: CONTENT_VERSION, kind: question.exercise?.type ?? 'choice',
+      correct: evaluate(question, answer), version: CONTENT_VERSION, kind: questionFormat(question),
       difficulty: difficulty(question),
     }],
   };

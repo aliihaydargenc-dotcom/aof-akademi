@@ -6,6 +6,15 @@ export type Exercise =
   | { type: 'number'; expected: number; tolerance: number }
   | { type: 'match' | 'order'; items: string[]; expected: string[] };
 
+export const questionFormats = {
+  choice: 'Çoktan seçmeli', short: 'Kısa yanıt', output: 'Çıktı tahmini',
+  debug: 'Hata ayıklama', graph: 'Grafik yorumlama', number: 'Sayısal yanıt',
+  match: 'Eşleştirme', order: 'Sıralama',
+};
+
+export type QuestionFormat = keyof typeof questionFormats;
+export const questionFormat = (question: Question): QuestionFormat => question.exercise?.type ?? 'choice';
+
 export function difficulty(question: Question) {
   const type = question.exercise?.type;
   if (!type) return 'unknown' as const;

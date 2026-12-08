@@ -5,6 +5,7 @@ import { questionMetadata } from '../src/progress';
 
 const summary = [];
 const errors: string[] = [];
+let explanationKeys = 0;
 const text = (value: string) => value.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('tr');
 for (const course of courses) {
   const units = course.units ?? [];
@@ -19,6 +20,21 @@ for (const course of courses) {
           (q.exercise ? !validExercise(q.exercise) || !evaluate(q, sampleAnswer(q)) :
             !Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.opts.length) ||
           !unit.modules.some(module => module.n === q.module)) errors.push(meta.id);
+      const answerLabel = q.opts.find(option => q.explanation.startsWith(option + ': '));
+      if (!q.exercise && answerLabel) {
+        explanationKeys++;
+        if (answerLabel !== q.opts[q.correct]) errors.push(meta.id + ' · açıklama ve doğru şık uyuşmuyor');
+      }
+      const task = q.exercise;
+      if (task?.type === 'match' || task?.type === 'order') {
+        const labels = task.items.map(text);
+        const expected = task.expected.map(text);
+        if (labels.length !== expected.length || new Set(labels).size !== labels.length ||
+            new Set(expected).size !== expected.length ||
+            (task.type === 'order' && expected.some(item => !labels.includes(item)))) {
+          errors.push(meta.id + ' · eşleştirme veya sıralama seçenekleri geçersiz');
+        }
+      }
       ids.add(meta.id);
       prompts.add(text(q.q));
       if (meta.verification === 'supplementary') supplementary++;
@@ -28,5 +44,5 @@ for (const course of courses) {
     questions: ids.size, additions: units.flatMap(unit => unit.bank).filter(q => q.exercise).length, supplementary,
     cards: units.flatMap(unit => unit.modules).length, labs: labs.filter(lab => lab.course === course.id).length, source: course.source });
 }
-console.log(JSON.stringify({ summary, errors }, null, 2));
+console.log(JSON.stringify({ summary, explanationKeys, errors }, null, 2));
 if (errors.length) process.exitCode = 1;

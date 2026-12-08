@@ -1,6 +1,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const engine = process.env.AOF_BROWSER || 'chromium';
+const browserType = playwright[engine];
 
 const url = process.env.AOF_URL || 'http://127.0.0.1:3000';
 const head = (page, name) => page.getByRole('heading', { level: 1, name });
@@ -8,7 +10,7 @@ const button = (page, name) => page.getByRole('button', { name, exact: true });
 const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: text }).waitFor();
 
 (async () => {
-  const browser = await chromium.launch(process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
+  const browser = await browserType.launch(engine === 'chromium' && process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
   try {
     const source = await browser.newContext({ acceptDownloads: true, viewport: { width: 390, height: 844 } });
     let page = await source.newPage();

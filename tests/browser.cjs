@@ -1,20 +1,26 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const engine = process.env.AOF_BROWSER || 'chromium';
+const browserType = playwright[engine];
 const url = process.env.AOF_URL || 'http://127.0.0.1:3000';
 const shots = process.env.AOF_SCREENSHOTS;
 const phase = Number(process.env.AOF_PHASE || 6);
 
 (async () => {
-  const browser = await chromium.launch(process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
+  const browser = await browserType.launch(engine === 'chromium' && process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
   try {
     for (const [width, height] of [[320,760],[360,800],[390,844],[768,1024],[1024,768],[1440,900]]) {
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: width < 900 });
       await context.addInitScript(() => {
         if (localStorage.getItem('test-fixture-loaded')) return;
         localStorage.setItem('test-fixture-loaded', '1');
-        localStorage.setItem('aof-akademi-v1', JSON.stringify({ flags: { '1-1': true }, read: { '1.1': true } }));
+        localStorage.setItem('aof-akademi-v1', JSON.stringify({
+          answers: { '1-2': 2 }, wrong: { '1-2': true }, flags: { '1-1': true }, read: { '1.1': true },
+          resume: { 2: 2 }, exam: { ids: ['1-2'], answers: { '1-2': 2 }, index: 0, finished: true },
+        }));
+        localStorage.setItem('aof-akademi-v1:math', JSON.stringify({ answers: { '1-1': 3 }, flags: { '1-1': true } }));
       });
       const page = await context.newPage();
       const failures = [];
@@ -69,6 +75,30 @@ const phase = Number(process.env.AOF_PHASE || 6);
       await button('Ana sayfaya dön').click();
       await button('Çalışma analizi').click();
       await heading('Çalışma analizi').waitFor();
+      await page.getByRole('heading', { name: 'Soru türüne göre hâkimiyet', level: 2 }).waitFor();
+      assert.match(await page.locator('dl').filter({ hasText: 'Çoktan seçmeli' }).innerText(), /[01]\/1/);
+      const migrated = await page.evaluate(async () => {
+        const db = await new Promise(resolve => {
+          const open = indexedDB.open('aof-akademi-progress');
+          open.onsuccess = () => resolve(open.result);
+        });
+        const store = db.transaction('courses').objectStore('courses');
+        const read = id => new Promise(resolve => {
+          const request = store.get(id);
+          request.onsuccess = () => resolve(request.result.state);
+        });
+        const [python, math] = await Promise.all([read('python'), read('math')]);
+        db.close();
+        return { python, math };
+      });
+      assert.equal(migrated.python.answers['1-2'], 2);
+      assert.equal(migrated.python.wrong['1-2'], true);
+      assert.equal(migrated.python.read['1.1'], true);
+      assert.equal(migrated.python.resume['2'], 2);
+      assert.equal(migrated.python.exam.answers['1-2'], 2);
+      assert.equal(migrated.python.events.length, 1);
+      assert.equal(migrated.math.answers['1-1'], 3);
+      assert.equal(migrated.math.flags['1-1'], true);
       await take('analiz');
       assert.equal(await page.locator('.metrics div').filter({ hasText: 'Toplam yanıt' }).locator('dd').innerText(), '1');
       assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('aof-akademi-v1')).flags['1-1']), true);

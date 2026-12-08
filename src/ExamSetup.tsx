@@ -19,6 +19,7 @@ export function ExamSetup({ course, exam, start, resume }: {
   return <>
     <p className="eyebrow">{course.title}</p><h1>Deneme akademisi</h1>
     <p className="reading">Çözümler deneme sonunda açılır. Kapsam, süre ve puanlama kişisel çalışma ayarlarıdır.</p>
+    <p className="source-note">AÖF sınavlarında ders başına 20 soru ve 30 dakika uygulanır. Beş seçenekli testlerde dört yanlış bir doğruyu eksiltir. <a href="https://www.anadolu.edu.tr/acikogretim/sinavlar-ve-sorumluluk-uniteleri/sinavlar">Anadolu Üniversitesi sınav bilgileri</a></p>
     {course.id === 'math' && <p className="source-note">5–8. üniteler doğrulanmamış ek çalışmadır ve varsayılan kapsam dışındadır.</p>}
     {exam && !exam.finished && <div className="unit-actions"><button className="primary" onClick={resume}>Denemeye devam et</button></div>}
     <form onSubmit={event => {
@@ -30,7 +31,7 @@ export function ExamSetup({ course, exam, start, resume }: {
         setProfile(event.target.value as ExamProfile); setScope([]);
       }}>
         <option value="midterm">Vize alıştırması (1–4)</option><option value="final">Final alıştırması</option>
-        <option value="mixed">Bütünleme / karma</option><option value="unit">Özel ünite</option><option value="wrong">Yalnız yanlışlar</option>
+        <option value="mixed">Karma alıştırma</option><option value="unit">Özel ünite</option><option value="wrong">Yalnız yanlışlar</option>
       </select></label>
       <fieldset className="experiment">
         <legend>Ünite kapsamı</legend>
