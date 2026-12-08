@@ -37,6 +37,6 @@ Ana sayfanın kodlanmış JavaScript aktarımı başlangıçta 365 KiB, son öl�
 
 - `npm test` kapsamında soru türü hâkimiyeti ve tamamlanmış eski denemenin geçmişe tek kez alınması için regresyon kontrolleri bulunur.
 - `npm run test:browser` altı ekran genişliğinde çalışır. Eski Python ve Matematik kayıtlarının tarayıcıda IndexedDB’ye alınmasını, cevap indislerinin korunmasını, okuma ve yer imi kayıtlarını, yeni denemeden sonra eski deneme sonucuna erişimi kontrol eder.
-- Analiz ve deneme ayarları, Chromium’da dört genişlikte (320, 390, 768 ve 1440 px) açık ve koyu temada incelendi. 16 axe-core taramasında ihlal ve yatay taşma görülmedi. Impeccable kaynak tarayıcısı değişen arayüz dosyalarında bulgu üretmedi.
+- Analiz ve deneme ayarları, Chromium’da dört genişlikte (320, 390, 768 ve 1440 px) açık ve koyu temada incelendi. 16 axe-core taramasında ihlal ve yatay taşma görülmedi. Impeccable kaynak tarayıcısı değişen arayüz dosyalarında bulgu üretmedi. 390 px işlenmiş görünümde ders üst etiketinin 0,06 em harf aralığı ve açıklamadaki tek sözcüklü son satır raporlandı. Üst etiket mevcut tipografik hiyerarşinin parçasıdır.
 - Firefox, WebKit ve Chromium için PR üzerinde Ubuntu 24.04 Playwright matrisi çalışır. Matris ekran akışını, zamanlı denemeyi ve çevrimdışı yedek aktarımını çalıştırır.
 - Vercel önizlemesinde HTML, ders JSON’u, uygulama bildirimi, servis çalışanı ve derleme sürümü HTTP üzerinden kontrol edilir. Tam tarayıcı akışları yerel ve GitHub Actions üretim derlemesinde çalışır.

@@ -20,16 +20,21 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm install --prefix "$RUNNER_TEMP/aof-qa" playwright@1.56.1
+      - run: npm install --prefix "$RUNNER_TEMP/aof-qa" playwright@1.65.2
       - run: echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/aof-qa/node_modules/playwright" >> "$GITHUB_ENV"
       - run: node "$PLAYWRIGHT_MODULE/cli.js" install --with-deps "$AOF_BROWSER"
       - run: npm run build
-      - run: |
+      - id: server
+        run: |
           npm start &
           for attempt in {1..30}; do
             if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 1
           done
-          npm run test:browser
-          npm run test:exam
-          npm run test:offline
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
+      - run: npm run test:browser
+        if: steps.server.outcome == 'success' && !cancelled()
+      - run: npm run test:exam
+        if: steps.server.outcome == 'success' && !cancelled()
+      - run: npm run test:offline
+        if: steps.server.outcome == 'success' && !cancelled()

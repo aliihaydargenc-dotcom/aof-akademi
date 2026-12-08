@@ -58,7 +58,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       await button('Soru bankası').click();
       const options = page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button');
       await button('İşareti kaldır').waitFor();
-      await page.getByText('Çözümü göster', { exact: true }).click();
+      await page.locator('summary').filter({ hasText: 'Çözümü göster' }).click();
       await page.getByText('Doğru yanıt:', { exact: false }).waitFor();
       await options.first().click();
       await page.getByRole('status').filter({ hasText: /cevap/ }).waitFor();
