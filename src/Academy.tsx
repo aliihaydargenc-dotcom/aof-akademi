@@ -25,7 +25,7 @@ import {initial,lessonPages,quizPages,examScore,readableBlocks,updateCourseState
 const EMPTY:Unit[]=[]; const letters='ABCDE';
 
 function Icon({name}:{name:'left'|'right'|'home'|'menu'|'close'|'book'|'star'}){const paths={left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',menu:'M5 7h14M5 12h14M5 17h14',close:'M6 6l12 12M18 6L6 18',book:'M4 5h7v15H4zM13 5h7v15h-7z',star:'M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z'};return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>}
-function Reveal({children,label='Çözümü göster'}:{children:React.ReactNode;label?:string}){return <details className="reveal"><summary>{label}<span className="plus" aria-hidden="true">+</span></summary><div className="explanation">{children}</div></details>}
+function Reveal({children,label='Çözümü göster',onReveal}:{children:React.ReactNode;label?:string;onReveal?:()=>void}){return <details className="reveal" onToggle={event=>{if(event.currentTarget.open)onReveal?.();}}><summary>{label}<span className="plus" aria-hidden="true">+</span></summary><div className="explanation">{children}</div></details>}
 function Code({lines}:{lines?:string[]}){return lines?.length?<pre><code>{lines.join('\n')}</code></pre>:null}
 export default function Academy(){
  const [states,setStates]=useState<Record<string,StudyState>>(()=>({python:initial()})),[route,setRoute]=useState<Route>({view:'home',unit:0,index:0,dir:1}),[menu,setMenu]=useState(false),[error,setError]=useState(false),[courseId,setCourseId]=useState('python'),[hydrated,setHydrated]=useState(false);
@@ -317,7 +317,7 @@ export default function Academy(){
    {reveal&&<details className="reveal" onToggle={event=>{if(event.currentTarget.open) scope.current.hints=1;}}>
      <summary>İpucunu göster</summary><div className="explanation">{hintFor(course,page.q)}</div>
    </details>}
-   {reveal&&<Reveal><strong>Doğru yanıt: {page.q.exercise?String(sampleAnswer(page.q)).replaceAll('|',' → '):letters[page.q.correct]}</strong><p>{page.q.explanation}</p></Reveal>}
+   {reveal&&<Reveal onReveal={()=>{scope.current.hints=1;}}><strong>Doğru yanıt: {page.q.exercise?String(sampleAnswer(page.q)).replaceAll('|',' → '):letters[page.q.correct]}</strong><p>{page.q.explanation}</p></Reveal>}
    {isExam&&exam&&<ExamPalette exam={exam} index={index} choose={selectExamPage} seconds={seconds} finish={()=>finish()}
      mark={()=>setState(s=>s.exam?{...s,exam:{...s.exam,marked:{...s.exam.marked,[page.q.id]:!s.exam.marked?.[page.q.id]}}}:s)}/>}
  </>}
