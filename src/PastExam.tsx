@@ -14,6 +14,7 @@ export function PastExam() {
     <h2 className="section-heading">Çıkmış sınav soruları</h2>
     <p className="reading">2026–2027 güz ara sınavının kitapçığı ve cevap anahtarı dersin eKampüs sayfasında yer alır.</p>
     <p><a href="https://ekampus.anadolu.edu.tr/">Anadolu Üniversitesi eKampüs</a></p>
+    <p className="source-note">Seçtiğin PDF yalnızca cihazında açılır, sunucuya yüklenmez.</p>
     <label className="field">Cihazındaki sınav PDF’sini seç
       <input type="file" accept="application/pdf,.pdf" onChange={event => {
         const file = event.target.files?.[0];

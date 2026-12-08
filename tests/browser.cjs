@@ -14,6 +14,13 @@ const phase = Number(process.env.AOF_PHASE || 6);
     for (const [width, height] of [[320,760],[360,800],[390,844],[768,1024],[1024,768],[1440,900]]) {
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: width < 900, serviceWorkers: 'block' });
       await context.addInitScript(() => {
+        // Observe the actual local PDF blob without fetching it through the site's CSP.
+        const createObjectURL = URL.createObjectURL.bind(URL);
+        URL.createObjectURL = blob => {
+          const url = createObjectURL(blob);
+          if (blob.type === 'application/pdf') window.testBooklet = { url, text: blob.text() };
+          return url;
+        };
         if (localStorage.getItem('test-fixture-loaded')) return;
         localStorage.setItem('test-fixture-loaded', '1');
         localStorage.setItem('aof-akademi-v1', JSON.stringify({
@@ -162,6 +169,8 @@ const phase = Number(process.env.AOF_PHASE || 6);
         await button('Sınav benzeri sorular').click();
         await heading('Sınav benzeri sorular').waitFor();
         assert.equal(await page.locator('main .chapter-row').count(), 8);
+        await page.getByText(/Resmî vize kapsamı: 1–4. üniteler/).waitFor();
+        await page.getByText(/1–8. üniteleri kapsar/).waitFor();
         await take('sinav-benzeri');
         await page.getByRole('button', { name: /8 İntegral/ }).click();
         await page.getByText('Sınav benzeri · Ünite 8', { exact: true }).waitFor();
@@ -183,7 +192,12 @@ const phase = Number(process.env.AOF_PHASE || 6);
         });
         const pdf = page.getByRole('link', { name: /Seçilen kitapçığı aç/ });
         await pdf.waitFor();
-        assert.match(await pdf.getAttribute('href'), /^blob:/);
+        const blobUrl = await pdf.getAttribute('href');
+        assert.match(blobUrl, /^blob:/);
+        const localBooklet = await page.evaluate(async () => ({
+          url: window.testBooklet?.url, text: await window.testBooklet?.text,
+        }));
+        assert.deepEqual(localBooklet, { url: blobUrl, text: '%PDF-1.4\n%%EOF' });
       }
       assert.deepEqual(failures, []);
       console.log(width + ' px: faz ' + phase + ' akışı geçti');

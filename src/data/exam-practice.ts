@@ -89,7 +89,7 @@ structures: `
 12|6.2|Bir düğümden hem doğrudan önceki hem de sonraki düğüme geçmek için hangi yapı uygundur?|Dizi yığını|Tek bağlı liste|FIFO kuyruk|Salt okunur liste|Çift bağlı liste|E|Çift bağlı düğümler iki yönde de bağlantı taşır.
 13|7.3|Kökü 8 olan ikili arama ağacında 12 aranıyor. İlk olarak nereye gidilir?|Sağ alt ağaca|Sol alt ağaca|Kökte durulur|En soldaki yaprağa|Arama yapılamaz|A|12, kökün anahtarı 8’den büyük olduğu için sağ tarafa gidilir.
 14|7.6|Kök R’nin sol çocuğu P, sağ çocuğu S. Postorder sırası nedir?|R, P, S|P, R, S|P, S, R|S, R, P|R, S, P|C|Postorder önce sol ve sağ çocukları, en son kökü ziyaret eder.
-15|8.1|Yönsüz bir grafta X–A, X–B ve X–C kenarları var. X’in derecesi kaçtır?|2|3|4|0|1|B|X’e değen üç kenar vardır.
+15|8.1|Yönsüz bir grafın bütün kenarları X–A, X–B ve X–C’dir. X’in derecesi kaçtır?|2|3|4|0|1|B|X’e değen üç kenar vardır.
 16|8.2|Ağırlıksız grafta bir başlangıçtan en az kenarla ulaşılabilen yolları bulmak için hangi strateji uygundur?|Önce en derin dala gitme|Düğümleri alfabetik sıralama|Yalnız en küçük dereceli düğüme gitme|Önce genişlik araması (BFS)|Kenarları rastgele silme|D|BFS, başlangıca uzaklığı aynı olan düğümleri aynı katmanda işler.
 `,
 };

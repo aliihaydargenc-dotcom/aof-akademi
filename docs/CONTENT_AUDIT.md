@@ -62,3 +62,10 @@ YZE103U kitap PDF’lerinin 5–8. üniteleri uygulamadaki karşılıklarıyla k
 Resmî kitapçıklara dersin eKampüs sayfasından ulaşılır. Sınav benzeri sorular ekranı cihazdan seçilen PDF’yi yerel olarak açabilir. Soru bankasının tamamının madde bazında bağımsız alan doğrulaması açık kalır.
 
 [Anadolu Üniversitesi eKampüs](https://ekampus.anadolu.edu.tr/)
+
+## Devralma kontrolü: yeni set ve Matematik 5–8
+
+- Yeni setin 80 özgün sorusu (5 ders × 8 ünite × 2 soru), soru kökü, seçenek, doğru yanıt ve çözüm bakımından ayrı ayrı okundu. İlk 80 sorunun yanıt anahtarı ve beş dersin ünite kapsamı otomatik testte sabitlendi. İleride yeni soru eklenmesini engellemez.
+- Matematik 5–8'in 120 eski sorusunda soru kökü ve doğru seçenek ayrıca kontrol edildi. Determinantın geometrik alan/hacim ölçeği mutlak değerdir. 1/x'in ters türevi, sıfırı içermeyen aralıklarda ln|x| + C’dir; yanıltıcı “logaritmik integral” terimi kaldırıldı. Mevcut soru kimlikleri ve cevap indisleri değişmedi.
+- Ekranda 1–4 resmî vize kapsamı ile 1–8 üniteli pratik seti ayrıldı. Cihazdan açılan kitapçığa ilişkin PDF testi, seçilen dosya içeriğinin yerel bağlantıdan aynen okunabildiğini de kontrol eder.
+- Bu kontrol, eski bankanın diğer maddelerinin tamamının resmî kitaplar veya vize PDF’leriyle tek tek karşılaştırıldığı anlamına gelmez. Üniversite kitapçıkları uygulama paketinde yer almaz. Serbest Python çalıştırma kapalı kalır.

@@ -20,6 +20,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Unit tests and content audit
+        if: matrix.engine == 'chromium'
+        run: |
+          npm run typecheck
+          npm test
+          npm run audit:content
       - run: npm install --prefix "$RUNNER_TEMP/aof-qa" playwright@1.65.2
       - run: echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/aof-qa/node_modules/playwright" >> "$GITHUB_ENV"
       - run: node "$PLAYWRIGHT_MODULE/cli.js" install --with-deps "$AOF_BROWSER"

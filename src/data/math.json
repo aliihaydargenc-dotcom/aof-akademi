@@ -2181,7 +2181,7 @@
         "pages": "Kitap 5.3",
         "everyday": "Bir dönüşüm bir alanı büyütebilir, küçültebilir veya çizgiye sıkıştırabilir; determinant bu ölçekle ilişkilidir.",
         "paras": [
-          "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir. Örnek: İki boyutlu dönüşümün alanı kaç kat değiştirdiği bir sayı ile ölçülüyor. Transpozda satırlar sütun olur. Örneğin 2×3 matrisin transpozu 3×2 biçimindedir.",
+          "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir. Örnek: det(A)=−2 ise dönüşüm alanı iki katına çıkarır ve yönelimi tersine çevirir.",
           "Tekil matris: Determinantı sıfır olan kare matristir; tersi yoktur. Satır veya sütunlarda doğrusal bağımlılık bulunur. Örnek: İki satırdan biri diğerinin katı olduğundan dönüşüm bilgi kaybediyor.",
           "Terslenebilir matris: Kare matris için determinant sıfır değilse ters vardır. Bir doğrusal dönüşümün geri alınmasını sağlar. Örnek: Bir kare dönüşümün her çıktısından özgün girdi tek biçimde yeniden elde edilebiliyor."
         ],
@@ -2406,7 +2406,7 @@
         "id": "5-13",
         "module": "5.3",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nKare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir.",
+        "q": "Hangi kavram açıklanmaktadır?\nKare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir.",
         "opts": [
           "Skaler-matris çarpımı",
           "Determinant",
@@ -2415,13 +2415,13 @@
           "Terslenebilir matris"
         ],
         "correct": 1,
-        "explanation": "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir. Karıştırma: Skaler-matris çarpımı — Matrisin her elemanını aynı sayı ile çarpar. Matris boyutu değişmez."
+        "explanation": "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir. Karıştırma: Skaler-matris çarpımı — Matrisin her elemanını aynı sayı ile çarpar. Matris boyutu değişmez."
       },
       {
         "id": "5-14",
         "module": "5.3",
         "kind": "Senaryo",
-        "q": "Bu durum hangi kavramla ilişkilidir?\nİki boyutlu dönüşümün alanı kaç kat değiştirdiği bir sayı ile ölçülüyor.",
+        "q": "Bu durum hangi kavramla ilişkilidir?\nBir dönüşümün birim karenin alanını kaç kat değiştirdiği, bir matris değerinin mutlak değeriyle bulunuyor.",
         "opts": [
           "Skaler-matris çarpımı",
           "Tekil matris",
@@ -2430,7 +2430,7 @@
           "Determinant"
         ],
         "correct": 4,
-        "explanation": "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir. Örneği değerlendirirken tanımdaki koşulu kontrol et."
+        "explanation": "Determinant: Kare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir. Örneği değerlendirirken tanımdaki koşulu kontrol et."
       },
       {
         "id": "5-15",
@@ -2445,7 +2445,7 @@
           "Ters matris (A⁻¹)"
         ],
         "correct": 2,
-        "explanation": "Tekil matris: Determinantı sıfır olan kare matristir; tersi yoktur. Satır veya sütunlarda doğrusal bağımlılık bulunur. Karıştırma: Determinant — Kare matrise atanan skaler değerdir. 2×2 için ad−bc; alan/hacim ölçeklemesi ve terslenebilirlikle ilişkilidir."
+        "explanation": "Tekil matris: Determinantı sıfır olan kare matristir; tersi yoktur. Satır veya sütunlarda doğrusal bağımlılık bulunur. Karıştırma: Determinant — Kare matrise atanan skaler değerdir. 2×2 için ad−bc. Alan veya hacim ölçeği |det(A)|’dır; det(A) sıfır değilse matris terslenebilir."
       },
       {
         "id": "5-16",
@@ -3773,9 +3773,9 @@
         "paras": [
           "İntegralin güç kuralı: n≠−1 için ∫xⁿdx=xⁿ⁺¹/(n+1)+C. n=−1 özel durumda ln|x|+C elde edilir. Örnek: x²'nin integrali hesaplanırken üs bir artırılıp yeni üse bölünüyor.",
           "İntegralin doğrusallığı: Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b). Örnek: Bir polinomun terimleri ayrı ayrı biriktirilip toplanıyor.",
-          "Logaritmik integral: x≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir. Genel güç kuralında paydanın sıfır olduğu özel durumdur. Örnek: x üzeri −1 için normal güç formülünün yerine doğal logaritma yazılıyor. 1/x özel durumdur. x=0 içermeyen bir aralıkta bir ters türevi ln|x|’tir."
+          "1/x integralinin özel kuralı: 0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C. Genel güç kuralında paydanın sıfır olduğu özel durumdur. Örnek: x üzeri −1 için normal güç formülünün yerine doğal logaritma yazılıyor. 1/x özel durumdur. x=0 içermeyen bir aralıkta bir ters türevi ln|x|’tir."
         ],
-        "note": "İntegralin güç kuralı — n≠−1 için ∫xⁿdx=xⁿ⁺¹/(n+1)+C. İntegralin doğrusallığı — Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b).. Logaritmik integral — x≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir.",
+        "note": "İntegralin güç kuralı — n≠−1 için ∫xⁿdx=xⁿ⁺¹/(n+1)+C. İntegralin doğrusallığı — Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b).. 1/x integralinin özel kuralı — 0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C.",
         "question": "∫(3x²+4) dx nedir?",
         "solution": "3×x³/3+4x+C=x³+4x+C. Türev alarak sonuç kontrol edilir.",
         "code": []
@@ -3927,7 +3927,7 @@
           "İntegralin güç kuralı",
           "İntegralin doğrusallığı",
           "Belirsiz integral",
-          "Logaritmik integral"
+          "1/x integralinin özel kuralı"
         ],
         "correct": 1,
         "explanation": "İntegralin güç kuralı: n≠−1 için ∫xⁿdx=xⁿ⁺¹/(n+1)+C. n=−1 özel durumda ln|x|+C elde edilir. Karıştırma: İntegrasyon sabiti — Belirsiz integraldeki C, türevi sıfır olan sabit farkı temsil eder. Başlangıç koşulu verilirse belirlenebilir."
@@ -3941,7 +3941,7 @@
           "İntegrasyon sabiti",
           "İntegralin doğrusallığı",
           "Belirsiz integral",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "İntegralin güç kuralı"
         ],
         "correct": 4,
@@ -3954,7 +3954,7 @@
         "q": "Hangi kavram açıklanmaktadır?\nToplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b).",
         "opts": [
           "İntegralin güç kuralı",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "İntegralin doğrusallığı",
           "İntegrasyon sabiti",
           "Belirli integral"
@@ -3970,7 +3970,7 @@
         "opts": [
           "İntegralin doğrusallığı",
           "İntegralin güç kuralı",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "İntegrasyon sabiti",
           "Belirli integral"
         ],
@@ -3981,16 +3981,16 @@
         "id": "8-11",
         "module": "8.2",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nx≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir. Genel güç kuralında paydanın sıfır olduğu özel durumdur.",
+        "q": "Hangi kavram açıklanmaktadır?\n0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C. Genel güç kuralında paydanın sıfır olduğu özel durumdur.",
         "opts": [
           "İntegralin doğrusallığı",
           "Belirli integral",
           "İntegralin güç kuralı",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "Analizin temel teoremi"
         ],
         "correct": 3,
-        "explanation": "Logaritmik integral: x≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir. Genel güç kuralında paydanın sıfır olduğu özel durumdur. Karıştırma: İntegralin doğrusallığı — Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b)."
+        "explanation": "1/x integralinin özel kuralı: 0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C. Genel güç kuralında paydanın sıfır olduğu özel durumdur. Karıştırma: İntegralin doğrusallığı — Toplam ve sabit katsayılar integral dışına dağıtılabilir: ∫(af+bg)=a∫f+b∫g (sabit a,b)."
       },
       {
         "id": "8-12",
@@ -4013,14 +4013,14 @@
         "kind": "Bilgi",
         "q": "Hangi kavram açıklanmaktadır?\nBir fonksiyonun a ile b arasındaki işaretli birikimini ifade eden skaler değerdir. Uygun fonksiyonlarda geometrik net alan yorumuna sahiptir.",
         "opts": [
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "Analizin temel teoremi",
           "İntegralin doğrusallığı",
           "İntegral sınırlarının yönü",
           "Belirli integral"
         ],
         "correct": 4,
-        "explanation": "Belirli integral: Bir fonksiyonun a ile b arasındaki işaretli birikimini ifade eden skaler değerdir. Uygun fonksiyonlarda geometrik net alan yorumuna sahiptir. Karıştırma: Logaritmik integral — x≠0 için 1/x'in ilkel fonksiyonu ln|x|'tir. Genel güç kuralında paydanın sıfır olduğu özel durumdur."
+        "explanation": "Belirli integral: Bir fonksiyonun a ile b arasındaki işaretli birikimini ifade eden skaler değerdir. Uygun fonksiyonlarda geometrik net alan yorumuna sahiptir. Karıştırma: 1/x integralinin özel kuralı — 0’ı içermeyen her aralıkta ∫(1/x) dx = ln|x|+C. Genel güç kuralında paydanın sıfır olduğu özel durumdur."
       },
       {
         "id": "8-14",
@@ -4028,7 +4028,7 @@
         "kind": "Senaryo",
         "q": "Bu durum hangi kavramla ilişkilidir?\nSaat 0 ile 2 arasındaki değişen akışın birikimli miktarı hesaplanıyor.",
         "opts": [
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "Analizin temel teoremi",
           "Belirli integral",
           "İntegralin doğrusallığı",
@@ -4046,7 +4046,7 @@
           "Analizin temel teoremi",
           "Belirli integral",
           "İntegral sınırlarının yönü",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "İşaretli alan"
         ],
         "correct": 0,
@@ -4060,7 +4060,7 @@
         "opts": [
           "Belirli integral",
           "İntegral sınırlarının yönü",
-          "Logaritmik integral",
+          "1/x integralinin özel kuralı",
           "Analizin temel teoremi",
           "İşaretli alan"
         ],

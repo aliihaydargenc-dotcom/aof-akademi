@@ -262,7 +262,8 @@ export default function Academy(){
  view==='settings'?<Settings courses={courses} states={states} study={state} update={patch=>setState(old=>({...old,...patch}))}
  apply={applyBackup} ready={offlineReady} waiting={updateWorker} activeExam={Object.values(states).some(item=>item.exam&&!item.exam.finished)}/>:!course.units?<><h1>{course.title}</h1><p role="status">{courseFailed?'Ders içeriği alınamadı.':'Ders içeriği yükleniyor…'}</p>{courseFailed&&<button className="secondary" onClick={reloadCourse}>Yeniden dene</button>}</>:view==='unit'?<><p className="eyebrow">Ünite {unit}</p><h1>{u.title}</h1><p className="reading unit-goal">{u.goal}</p><div className="contents unit-contents">{u.modules.map(m=>row(m.n,m.title,()=>startLearn(m)))}</div><div className="unit-actions"><button className="primary" onClick={()=>go('learn',unit,state.resume[unit]||0)}>Konu anlatımı <Icon name="right"/></button><button className="secondary" onClick={()=>go('test',unit)}>Soru bankası <Icon name="right"/></button><button className="text-action" onClick={()=>go('notes',unit)}>Sınav notları <Icon name="right"/></button></div></>:
  view==='examPractice'&&!page?<><p className="eyebrow">{course.title}</p><h1>Sınav benzeri sorular</h1>
-   <p className="reading">Sekiz üniteyi kapsayan {course.examPractice?.length ?? 0} özgün soru, 2026–2027 güz ara sınavındaki soru biçimleriyle hazırlandı.</p>
+   <p className="reading">2026–2027 güz ara sınavındaki soru biçimlerinden esinlenen {course.examPractice?.length ?? 0} özgün soru.</p>
+   <p className="source-note">Resmî vize kapsamı: 1–4. üniteler. Bu çalışma seti aynı soru biçimleriyle 1–8. üniteleri kapsar.</p>
    <div className="unit-actions"><button className="primary" onClick={()=>openExamPractice('all')}>Tüm soruları çöz</button></div>
    <div className="contents">{units.map(item=>row(String(item.n),item.title,()=>openExamPractice(String(item.n))))}</div>
    <PastExam/>
