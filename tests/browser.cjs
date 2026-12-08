@@ -9,8 +9,8 @@ const phase = Number(process.env.AOF_PHASE || 6);
 (async () => {
   const browser = await chromium.launch(process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
   try {
-    for (const width of [320, 390, 768, 1440]) {
-      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', hasTouch: width < 900 });
+    for (const [width, height] of [[320,760],[360,800],[390,844],[768,1024],[1024,768],[1440,900]]) {
+      const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: width < 900 });
       await context.addInitScript(() => {
         if (localStorage.getItem('test-fixture-loaded')) return;
         localStorage.setItem('test-fixture-loaded', '1');
@@ -23,14 +23,17 @@ const phase = Number(process.env.AOF_PHASE || 6);
       const button = name => page.getByRole('button', { name, exact: true });
       const take = async name => {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, name);
-        if (shots && width !== 320) {
+        if (shots && [390, 768, 1440].includes(width)) {
           fs.mkdirSync(shots, { recursive: true });
           await page.screenshot({ path: path.join(shots, width + '-' + name + '.png'), animations: 'disabled' });
         }
       };
       await page.goto(url);
       await heading(/Python ile Programlama/).waitFor();
+      await page.locator('.chapter-row').first().waitFor();
       await take('dersler');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').textContent(), 'İçeriğe geç');
       await page.locator('.chapter-row').first().click();
       await button('Konu anlatımı').click();
       await heading(/Programlama ve Python/).waitFor();
@@ -73,7 +76,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
         await button('Ana sayfaya dön').click();
         await button('Laboratuvarlar').click();
         await heading('Laboratuvarlar').waitFor();
-        await page.getByLabel('Son sayı').fill('3');
+        await page.getByLabel('Son sayı', { exact: true }).fill('3');
         await button('Hesapla').click();
         await page.getByText('Toplam: 6', { exact: true }).waitFor();
         await take('laboratuvar');
@@ -90,7 +93,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
         await button('Ana sayfaya dön').click();
         await button('Karma deneme').click();
         await button('Yeni deneme').click();
-        await options.first().waitFor();
+        await page.locator(".question-title").waitFor();
         await take('deneme');
         assert.equal(await page.locator('summary').filter({ hasText: 'Çözümü göster' }).count(), 0);
         for (let i = 0; i < 19; i++) await button('Sonraki sayfa').click();

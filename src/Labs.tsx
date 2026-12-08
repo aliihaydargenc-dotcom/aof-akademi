@@ -25,6 +25,7 @@ function Experiment({ lab }: { lab: typeof labs[number] }) {
   const defaults = () => lab.inputs.map(input => String(input[1]));
   const [values, setValues] = useState(defaults);
   const [steps, setSteps] = useState(() => simulate(lab, defaults()));
+  const [plotValues, setPlotValues] = useState(defaults);
   const [shown, setShown] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState('');
@@ -43,6 +44,7 @@ function Experiment({ lab }: { lab: typeof labs[number] }) {
       try {
         const result = simulate(lab, values);
         setSteps(result);
+        setPlotValues(values);
         setShown(result.length);
         setPlaying(false);
         setError('');
@@ -68,11 +70,12 @@ function Experiment({ lab }: { lab: typeof labs[number] }) {
           setPlaying(true);
         }}>{playing && shown < steps.length ? 'Duraklat' : 'Başlat'}</button>
         <button className="text-action" onClick={() => {
-          setValues(defaults()); setSteps(simulate(lab, defaults())); setShown(1); setPlaying(false); setError('');
+          setValues(defaults()); setPlotValues(defaults()); setSteps(simulate(lab, defaults())); setShown(1); setPlaying(false); setError('');
           setAnswer(''); setFeedback('');
         }}>Sıfırla</button>
       </div>
       <p className="source-note">{shown} / {steps.length} adım</p>
+      {lab.id === 'math:3.3' && <FunctionPlot values={plotValues} />}
       <ol className="experiment-steps">{steps.slice(0, shown).map((step, index) => <li key={index}>{step}</li>)}</ol>
     </section>
     <form onSubmit={event => {
@@ -85,4 +88,25 @@ function Experiment({ lab }: { lab: typeof labs[number] }) {
       {feedback && <p role="status" className="feedback">{feedback}</p>}
     </form>
   </>;
+}
+
+function FunctionPlot({ values }: { values: string[] }) {
+  const [slope, offset] = values.map(value => Number(value.replace(',', '.')));
+  const samples = [-2, -1, 0, 1, 2, 3].map(value => ({ x: value, y: slope * value + offset }));
+  const lower = Math.min(0, ...samples.map(point => point.y)) - 1;
+  const upper = Math.max(0, ...samples.map(point => point.y)) + 1;
+  const x = (value: number) => 24 + (value + 2) * 54;
+  const y = (value: number) => 14 + (upper - value) * 114 / (upper - lower);
+  return <figure className="function-plot">
+    <svg viewBox="0 0 320 160" aria-hidden="true">
+      <path d={'M 16 ' + y(0) + ' H 310 M ' + x(0) + ' 10 V 135'} fill="none" className="plot-axis" />
+      <polyline points={samples.map(point => x(point.x) + ',' + y(point.y)).join(' ')}
+        fill="none" stroke="currentColor" strokeWidth="2.5" />
+      {samples.map(point => <g key={point.x}>
+        <circle cx={x(point.x)} cy={y(point.y)} r="3.5" fill="currentColor" />
+        <text x={x(point.x)} y="154" textAnchor="middle" fill="currentColor">{point.x}</text>
+      </g>)}
+    </svg>
+    <figcaption>Doğrusal grafik · Nokta değerleri işlem adımlarında.</figcaption>
+  </figure>;
 }

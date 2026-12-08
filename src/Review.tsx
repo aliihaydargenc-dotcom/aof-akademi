@@ -1,0 +1,85 @@
+import { useState } from 'react';
+import { cardDue, dayOf, planReview, updateCard } from './review';
+import type { Course, StudyState } from './types';
+
+type Props = { course: Course; state: StudyState; start: (ids: string[], minutes: number) => void;
+  update: (edit: (state: StudyState) => StudyState) => void };
+
+export function Review({ course, state, start, update }: Props) {
+  const [unit, setUnit] = useState(0);
+  const [session, setSession] = useState('5');
+  const [now] = useState(Date.now);
+  const minutes = session.endsWith('m') ? parseInt(session, 10) : 0;
+  const count = minutes ? minutes : Number(session);
+  const due = (course.units ?? []).filter(item => !unit || unit === item.n).flatMap(item => item.modules);
+  const plan = planReview(course, state, unit, count, now);
+  const [cardId, setCardId] = useState('');
+  const card = due.find(item => item.n === cardId) ?? due[0];
+  const cardQueue = due.filter(item => cardDue(state.cardReviews?.[item.n]) <= dayOf(now));
+  return <>
+    <p className="eyebrow">{course.title}</p><h1>Kişisel çalışma</h1>
+    <div className="input-grid">
+      <label className="field">Ünite
+        <select value={unit} onChange={event => setUnit(Number(event.target.value))}>
+          <option value={0}>Tüm üniteler</option>
+          {course.units?.map(item => <option key={item.n} value={item.n}>{item.n}. {item.title}</option>)}
+        </select>
+      </label>
+      <label className="field">Oturum
+        <select value={session} onChange={event => setSession(event.target.value)}>
+          <option value="5">5 soru</option><option value="10">10 soru</option><option value="15">15 soru</option>
+          <option value="10m">10 dakika</option><option value="20m">20 dakika</option>
+        </select>
+      </label>
+    </div>
+    <p className="reading">{plan.length} soru hazır. {plan[0]?.reason ?? 'Bu kapsamda soru bulunmuyor.'}</p>
+    {plan.length < count && <p className="source-note">Seçilen kapsamda hedefe yetecek benzersiz soru yok.</p>}
+    <div className="unit-actions"><button className="primary" disabled={!plan.length}
+      onClick={() => start(plan.map(entry => entry.question.id), minutes)}>Oturumu başlat</button></div>
+    <h2 className="section-heading">Bilgi kartları</h2>
+    <p className="source-note">{cardQueue.length} kart çalışmaya hazır. Tekrar aralıkları: 1, 3, 7, 14 ve 30 gün.</p>
+    {card && <>
+      <label className="field">Kavram
+        <select value={card.n} onChange={event => setCardId(event.target.value)}>
+          {due.map(item => <option key={item.n} value={item.n}>{item.title}</option>)}
+        </select>
+      </label>
+      <Card key={card.n} title={card.title} example={card.everyday} note={card.note}
+        save={(front, back) => update(old => ({ ...old, cardEdits: { ...old.cardEdits, [card.n]: { front, back } } }))}
+        custom={state.cardEdits?.[card.n]} review={remembered =>
+          update(old => ({ ...old, cardReviews: { ...old.cardReviews, [card.n]: updateCard(old.cardReviews?.[card.n], remembered, Date.now()) } }))} />
+    </>}
+  </>;
+}
+
+function Card({ title, example, note, custom, save, review }: {
+  title: string; example: string; note: string; custom?: { front: string; back: string };
+  save: (front: string, back: string) => void; review: (remembered: boolean) => void;
+}) {
+  const [flipped, setFlipped] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [front, setFront] = useState(custom?.front ?? title);
+  const [back, setBack] = useState(custom?.back ?? note);
+  const [message, setMessage] = useState('');
+  return <section className="experiment" aria-label="Bilgi kartı">
+    <h3>{custom?.front ?? title}</h3>
+    {flipped && <div className="reading"><p>{custom?.back ?? note}</p><p>{example}</p></div>}
+    <div className="unit-actions">
+      <button className="secondary" aria-expanded={flipped} onClick={() => setFlipped(!flipped)}>{flipped ? 'Yanıtı gizle' : 'Yanıtı göster'}</button>
+      {flipped && [true, false].map(value => <button className="secondary" key={String(value)} onClick={() => {
+        review(value); setFlipped(false); setMessage('Bugünkü tekrar kaydedildi.');
+      }}>{value ? 'Hatırladım' : 'Tekrar etmeliyim'}</button>)}
+      <button className="text-action" aria-expanded={editing} onClick={() => setEditing(!editing)}>Kartı düzenle</button>
+    </div>
+    {message && <p role="status" className="feedback">{message}</p>}
+    {editing && <form onSubmit={event => {
+      event.preventDefault();
+      if (!front.trim() || !back.trim()) return;
+      save(front.trim(), back.trim()); setEditing(false);
+    }}>
+      <label className="field">Ön yüz <input required maxLength={160} value={front} onChange={event => setFront(event.target.value)} /></label>
+      <label className="field">Arka yüz <textarea required maxLength={2000} value={back} onChange={event => setBack(event.target.value)} /></label>
+      <button className="primary" type="submit">Kartı kaydet</button>
+    </form>}
+  </section>;
+}

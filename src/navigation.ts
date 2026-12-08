@@ -1,6 +1,6 @@
 import type { Course, Route, View } from './types';
 
-const views: View[] = ['home', 'unit', 'learn', 'test', 'notes', 'wrong', 'flags', 'exam', 'examIntro', 'result', 'source', 'analysis', 'labs'];
+const views: View[] = ['home', 'unit', 'learn', 'test', 'notes', 'wrong', 'flags', 'exam', 'examIntro', 'result', 'source', 'analysis', 'labs', 'review', 'practice', 'map', 'settings'];
 const unitViews = new Set<View>(['unit', 'learn', 'test', 'notes']);
 const home: Route = { view: 'home', unit: 0, index: 0, dir: 1 };
 
@@ -10,7 +10,7 @@ export function readLocation(search: string, courses: Course[]) {
   const view = views.find(value => value === params.get('ekran'));
   const unit = Number(params.get('unite'));
   const index = Number(params.get('sayfa'));
-  if (!view || (unitViews.has(view) && !course.units?.some(item => item.n === unit))) {
+  if (!view || (unitViews.has(view) && (!Number.isInteger(unit) || unit < 1 || (course.units ? !course.units.some(item => item.n === unit) : unit > 8)))) {
     return { course: course.id, route: home };
   }
   return { course: course.id, route: {

@@ -138,6 +138,13 @@ export const labs: Lab[] = [
   lab('math', '3.3', 'Doğrusal fonksiyon', 'Sabit açılış ücretine kilometre başı ücret ekle.',
     [number('Eğim', 2), number('Sabit terim', 1)], 'f(x)=2x+1 için f(3) nedir?', '7',
     (a, b) => ['f(x) = ' + a + 'x + (' + b + ')', ...[-2, -1, 0, 1, 2, 3].map(x => 'x=' + x + ' → y=' + (a * x + b))]),
+  lab('math', '3.2', 'Fonksiyon bileşkesi ve ters', 'Dönüşümün iki işlemini sırayla uygula ve sonucu geri çevir.',
+    [number('Girdi', 4), number('Ölçek', 3)], 'Ölçek 3 iken 4’e önce ölçek, sonra 2 ekleme uygula. Sonuç kaçtır?', '14',
+    (x, scale) => {
+      const output = x * scale + 2;
+      return ['g(x) = ' + x * scale, 'f(g(x)) = ' + output,
+        scale === 0 ? 'Sabit fonksiyonun tersi yok.' : 'Ters dönüşüm: (' + output + ' − 2) / ' + scale + ' = ' + x];
+    }),
   lab('math', '3.4', 'Logaritma ve tanım kümesi', 'Bir kuvvetin üssünü logaritma ile geri bul.',
     [number('Taban', 2), number('Girdi', 8)], '2 tabanında 8’in logaritması kaçtır?', '3',
     (base, x) => {

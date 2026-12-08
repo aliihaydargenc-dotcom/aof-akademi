@@ -1,14 +1,26 @@
 # AÖF Akademi
 
-Türkçe, mobil öncelikli, kavram ve günlük hayat örnekleriyle öğrenme platformu.
+Açıköğretim öğrencileri için özgün Türkçe ders anlatımı, uygulama ve sınav hazırlığı. Beş ders, 40 ünite, 220 alt konu ve 1.400 soru. 200 yeni alıştırma mevcut 1.200 soruya eklendi. Her derste en az dört interaktif laboratuvar bulunur.
 
-Next.js App Router + TypeScript (strict) + Framer Motion. İlk ders Python ile Programlama (8 ünite, 35 alt konu, 35 öğretici örnek, 120 özgün test sorusu).
+Konu anlatımı ve denemelerin yanında kişisel tekrar, çalışma analizi, bilgi kartları ve kavram haritası bulunur. Öğrenci kayıtları tarayıcıda tutulur. Üretim sürümünde seçilen dersler çevrimdışı indirilebilir ve öğrenci kayıtları JSON dosyasıyla cihazlar arasında taşınabilir.
+
+## Geliştirme
+
+Node.js 22 gerekir.
 
 ```sh
-npm install
-npm test
+npm ci
 npm run dev
+npm test
+npm run typecheck
+npm run audit:content
+python3 scripts/check-python.py
 npm run build
+npm start
 ```
 
-Ders verileri `src/data/`, ortak tipler `src/types.ts`, öğrenme mantığı `src/model.ts`, okuyucu `src/Academy.tsx`. İlerleme aynı tarayıcıda saklanır. Kaynak: Anadolu Üniversitesi AÖF, Python ile Programlama, Mayıs 2026, E-ISBN 978-975-06-4741-3. Özgün anlatımlar ve sorular.
+Üretim sunucusu açıkken Playwright ile `npm run test:browser` ve `npm run test:offline` çalıştırılır. Tarayıcı test aracını uygulamanın dışında sağlayabilirsin. `PLAYWRIGHT_MODULE` ve `CHROMIUM_BIN` değişkenleri mevcut bir kurulumun yolunu alır. `AOF_URL` varsayılanı `http://127.0.0.1:3000` değeridir.
+
+Matematik dersinin 5–8. üniteleri doğrulanmamış ek çalışmadır. Deneme profilleri kişisel alıştırma ayarlarıdır. Serbest Python çalıştırma güvenli izolasyon sağlanana kadar kapalı. Otomatik eşitleme yapılandırılmadı.
+
+[Öğrenci rehberi](docs/USER_GUIDE.md) · [Mimari](docs/ARCHITECTURE.md) · [Faz raporu](docs/PHASE_REPORT.md) · [Test raporu](docs/TEST_REPORT.md)
