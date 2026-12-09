@@ -185,7 +185,15 @@ export function DuoPractice({
               </button>
             </div>
 
-            <h2 className="q-prompt">{current.q}</h2>
+            {(() => {
+              const lines = current.q.split('\n');
+              return (
+                <>
+                  <h2 className="q-prompt">{lines[0]}</h2>
+                  {lines.length > 1 && <pre><code>{lines.slice(1).join('\n')}</code></pre>}
+                </>
+              );
+            })()}
 
             {showVisualHint && guide && (
               <div className="duo-hint-drawer">

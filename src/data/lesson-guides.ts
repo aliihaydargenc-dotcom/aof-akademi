@@ -5,12 +5,15 @@ export type VisualKind =
   | 'derivative'
   | 'integral'
   | 'python-data'
+  | 'io-flow'
+  | 'if-loop'
   | 'python-flow'
   | 'python-oop'
   | 'algo-bigo'
   | 'algo-tree'
   | 'struct-linear'
   | 'struct-graph'
+  | 'dikw'
   | 'ai-pipeline'
   | 'ai-metrics';
 
@@ -96,6 +99,16 @@ const moduleGuides: Record<string, LessonGuide> = {
       { title: 'Geometrik Alan Sorulursa Dikkat', detail: 'Eğri x ekseninin altına iniyorsa negatif alanı mutlak değerle topla.' },
     ],
     visualKind: 'integral',
+  },
+  'python:1.1': {
+    tag: 'Programlama Mantığı · Girdi → İşlem → Çıktı',
+    modernExample: 'Bir müze veya sinema bilet kioskunda sistem önce ziyaretçinin yaşını alır (Girdi), indirim kuralına göre fiyatı hesaplar (İşlem) ve sonucu ekrana yazar (Çıktı). Tüm yazılımlar bu 3 adımlı akışla çalışır.',
+    steps: [
+      { title: '1. Önce Girdiyi Al (Oku)', detail: 'Program hesap yapmadan önce dışarıdan gerekli veriyi (yaş, sayı, isim) almalıdır.' },
+      { title: '2. Sonra İşlemi Yap (Hesapla)', detail: 'Alınan veriyi koşul veya formülden geçirip sonucu üretirsin.' },
+      { title: '3. En Son Çıktıyı Ver (Yaz)', detail: 'Hesaplama bitince sonucu print() ile ekrana yazdırırsın.' },
+    ],
+    visualKind: 'io-flow',
   },
   'python:5.2': {
     tag: 'E-Ticaret Sepet ve Stok Sözlüğü',
@@ -274,14 +287,14 @@ const unitDefaults: Record<string, LessonGuide> = {
   'math:7': moduleGuides['math:7.3'],
   'math:8': moduleGuides['math:8.3'],
   'python:1': {
-    tag: '2026 Python Geliştirme Akışı',
-    modernExample: 'FastAPI veya yapay zekâ betiği yazarken PEP 8 isimlendirme kuralları kodun ekip içinde okunabilir kalmasını sağlar.',
+    tag: 'Programlama Temeli · Girdi → İşlem → Çıktı',
+    modernExample: 'Bir bilet gişesinde veya kahve sipariş ekranında önce veri alınır (input), sonra tutar hesaplanır, en son ekrana yazdırılır (print).',
     steps: [
-      { title: 'PEP 8 Adlandırması', detail: 'Değişken/fonksiyon snake_case, sınıf adları CapWords (PascalCase) yazılır.' },
-      { title: 'print(sep, end) Parametreleri', detail: 'sep öğelerin arasına, end çıktının en sonuna eklenir.' },
-      { title: 'Girintiyi Koru', detail: 'Python blokları süslü parantezle değil 4 boşlukluk girintiyle ayırır.' },
+      { title: 'Önce Girdiyi Al', detail: 'Kullanıcıdan veya dosyadan gerekli bilgiyi oku.' },
+      { title: 'Sonra İşlemi Yap', detail: 'Veriyi formül veya koşulla işle.' },
+      { title: 'En Son Çıktıyı Yaz', detail: 'Üretilen sonucu print() ile ekranda göster.' },
     ],
-    visualKind: 'python-flow',
+    visualKind: 'io-flow',
   },
   'python:2': {
     tag: 'Dinamik Tipleme ve Girdi Dönüşümü',
@@ -301,7 +314,7 @@ const unitDefaults: Record<string, LessonGuide> = {
       { title: 'range(bas, bit, adim)', detail: 'Bitiş değeri dahil değildir: range(2, 9, 3) → 2, 5, 8 üretir.' },
       { title: 'break vs continue', detail: 'break döngüyü bitirir, continue o turu atlayıp sonraki tura geçer.' },
     ],
-    visualKind: 'python-flow',
+    visualKind: 'if-loop',
   },
   'python:4': {
     tag: 'Modüler Fonksiyonlar ve Kapsam',
@@ -311,7 +324,7 @@ const unitDefaults: Record<string, LessonGuide> = {
       { title: 'Yerel vs Global Kapsam', detail: 'Fonksiyon içindeki atama dışarıdaki aynı adlı değişkeni değiştirmez.' },
       { title: 'Varsayılan Parametre', detail: 'Parametre verilmezse tanımdaki varsayılan değer kullanılır.' },
     ],
-    visualKind: 'python-flow',
+    visualKind: 'if-loop',
   },
   'python:5': moduleGuides['python:5.2'],
   'python:6': moduleGuides['python:6.3'],
@@ -345,7 +358,7 @@ const unitDefaults: Record<string, LessonGuide> = {
       { title: 'Sözde Kod (Pseudocode)', detail: 'Dilden bağımsız adımları anlaşılır biçimde sırala.' },
       { title: 'Söz Dizimi vs Mantık Hatası', detail: 'Kod çalışıp yanlış sonuç veriyorsa mantık hatasıdır.' },
     ],
-    visualKind: 'python-flow',
+    visualKind: 'if-loop',
   },
   'algorithms:4': {
     tag: 'Döngü İzleme ve Sayaçlar',
@@ -355,7 +368,7 @@ const unitDefaults: Record<string, LessonGuide> = {
       { title: 'Sınır Koşuluna Bak', detail: '< ile <= arasındaki 1 turluk farkı dikkatle kontrol et.' },
       { title: 'İç İçe Turları Çarp', detail: 'Dış tur × iç tur toplam yürütme sayısını verir.' },
     ],
-    visualKind: 'python-flow',
+    visualKind: 'if-loop',
   },
   'algorithms:5': moduleGuides['algorithms:5.3'],
   'algorithms:6': {
@@ -460,7 +473,7 @@ const unitDefaults: Record<string, LessonGuide> = {
       { title: 'Yapısal Durum', detail: 'SQL tablosu yapılandırılmış, JSON yarı yapılandırılmış, video yapılandırılmamıştır.' },
       { title: 'Nominal vs Ordinal', detail: 'Şehir adı nominal (sırasız); eğitim düzeyi ordinaldir (sıralı).' },
     ],
-    visualKind: 'ai-pipeline',
+    visualKind: 'dikw',
   },
   'ai:4': {
     tag: 'Veri Kalitesi ve Mahremiyet',

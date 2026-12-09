@@ -221,6 +221,87 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
     );
   }
 
+  if (kind === 'io-flow' || kind === 'if-loop') {
+    const isIo = kind === 'io-flow';
+    return (
+      <section className="guide-visual-card" aria-label={isIo ? 'Girdi İşlem Çıktı Akışı' : 'Koşul ve Döngü Akışı'}>
+        <div className="guide-visual-head">
+          <h2>{isIo ? 'Görsel Akış: Girdi → İşlem → Çıktı' : 'Görsel Akış: Koşul ve Döngü'}</h2>
+        </div>
+        <svg viewBox="0 0 660 130" className="guide-svg" role="img" aria-label={isIo ? 'Girdi işlem çıktı diyagramı' : 'Koşul ve döngü diyagramı'}>
+          {isIo ? (
+            <>
+              <rect x="20" y="24" width="175" height="78" rx="8" fill="var(--wash)" stroke="var(--accent)" strokeWidth="1.8" />
+              <text x="107" y="50" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="var(--accent)">1. Girdi (Oku)</text>
+              <text x="107" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">Yaşı / veriyi al</text>
+              <text x="107" y="92" textAnchor="middle" fontSize="11" fill="var(--muted)">input()</text>
+
+              <path d="M 197 63 L 233 63" stroke="var(--accent)" strokeWidth="2.2" />
+              <polygon points="233,58 243,63 233,68" fill="var(--accent)" />
+
+              <rect x="245" y="24" width="175" height="78" rx="8" fill="var(--paper)" stroke="var(--accent)" strokeWidth="1.8" />
+              <text x="332" y="50" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="var(--ink)">2. İşlem (Hesapla)</text>
+              <text x="332" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">Tutarı / kuralı bul</text>
+              <text x="332" y="92" textAnchor="middle" fontSize="11" fill="var(--muted)">if / formül</text>
+
+              <path d="M 422 63 L 458 63" stroke="var(--good)" strokeWidth="2.2" />
+              <polygon points="458,58 468,63 458,68" fill="var(--good)" />
+
+              <rect x="470" y="24" width="170" height="78" rx="8" fill="color-mix(in srgb,var(--good) 12%,var(--paper))" stroke="var(--good)" strokeWidth="1.8" />
+              <text x="555" y="50" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="var(--good)">3. Çıktı (Yaz)</text>
+              <text x="555" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">Sonucu göster</text>
+              <text x="555" y="92" textAnchor="middle" fontSize="11" fill="var(--muted)">print()</text>
+            </>
+          ) : (
+            <>
+              <rect x="20" y="30" width="150" height="66" rx="8" fill="var(--wash)" stroke="var(--accent)" strokeWidth="1.5" />
+              <text x="95" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--accent)">1. Koşul Kontrolü</text>
+              <text x="95" y="80" textAnchor="middle" fontSize="11.5" fill="var(--ink)">if / elif / while</text>
+
+              <path d="M 172 63 L 210 63" stroke="var(--accent)" strokeWidth="2" />
+              <polygon points="210,58 220,63 210,68" fill="var(--accent)" />
+
+              <rect x="222" y="30" width="195" height="66" rx="8" fill="color-mix(in srgb,var(--good) 12%,var(--paper))" stroke="var(--good)" strokeWidth="1.5" />
+              <text x="319" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--good)">2. Doğruysa Çalıştır</text>
+              <text x="319" y="80" textAnchor="middle" fontSize="11.5" fill="var(--ink)">İlk doğru dal seçilir</text>
+
+              <path d="M 419 63 L 457 63" stroke="var(--muted)" strokeWidth="2" />
+              <polygon points="457,58 467,63 457,68" fill="var(--muted)" />
+
+              <rect x="469" y="30" width="170" height="66" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
+              <text x="554" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">3. Tekrar / Çıkış</text>
+              <text x="554" y="80" textAnchor="middle" fontSize="11.5" fill="var(--muted)">break / continue</text>
+            </>
+          )}
+        </svg>
+      </section>
+    );
+  }
+
+  if (kind === 'dikw') {
+    return (
+      <section className="guide-visual-card" aria-label="DIKW Piramidi görseli">
+        <div className="guide-visual-head">
+          <h2>Görsel Anlatım: DIKW Piramidi (Veriden Bilgeliğe)</h2>
+        </div>
+        <svg viewBox="0 0 660 140" className="guide-svg" role="img" aria-label="Veri, Enformasyon, Bilgi, Bilgelik basamakları">
+          {[
+            ['1. Veri (Ham)', '24, 31, 18', 'var(--paper)'],
+            ['2. Enformasyon', 'Günlük toplam: 73', 'var(--wash)'],
+            ['3. Bilgi (Örüntü)', 'Hafta sonu %40 artış', 'var(--wash)'],
+            ['4. Bilgelik (Karar)', 'Cumaya ek stok ayır', 'color-mix(in srgb,var(--good) 14%,var(--paper))'],
+          ].map(([t, sub, fill], i) => (
+            <g key={t}>
+              <rect x={15 + i * 162} y="24" width="146" height="86" rx="8" fill={fill} stroke={i === 3 ? 'var(--good)' : 'var(--accent)'} strokeWidth="1.6" />
+              <text x={88 + i * 162} y="54" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">{t}</text>
+              <text x={88 + i * 162} y="82" textAnchor="middle" fontSize="11.5" fill="var(--muted)">{sub}</text>
+            </g>
+          ))}
+        </svg>
+      </section>
+    );
+  }
+
   // python-data, python-flow, python-oop, struct-linear, ai-pipeline
   return (
     <section className="guide-visual-card" aria-label="Kavramsal akış diyagramı">
