@@ -34,6 +34,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       page.on('pageerror', error => failures.push(error.message));
       const heading = name => page.getByRole('heading', { name, level: 1 });
       const button = name => page.getByRole('button', { name, exact: true });
+      const tool = name => page.locator('.tool-card').filter({ has: page.getByText(name, { exact: true }) });
       const take = async name => {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, name);
         if (shots && [390, 768, 1440].includes(width)) {
@@ -68,7 +69,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       await page.locator('summary').filter({ hasText: 'Çözümü göster' }).click();
       await page.getByText('Doğru yanıt:', { exact: false }).waitFor();
       await options.first().click();
-      await page.getByRole('status').filter({ hasText: /cevap/ }).waitFor();
+      await page.locator('.feedback[role=status]').waitFor();
       await take('soru');
       await page.waitForFunction(() => new Promise(resolve => {
         const open = indexedDB.open('aof-akademi-progress');
@@ -82,7 +83,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       await page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button', { pressed: true }).waitFor();
       assert.equal(await options.first().getAttribute('aria-pressed'), 'true');
       await button('Ana sayfaya dön').click();
-      await button('Çalışma analizi').click();
+      await tool('Çalışma Analizi').click();
       await heading('Çalışma analizi').waitFor();
       await page.getByRole('heading', { name: 'Soru türüne göre hâkimiyet', level: 2 }).waitFor();
       assert.match(await page.locator('dl').filter({ hasText: 'Çoktan seçmeli' }).innerText(), /[01]\/1/);
@@ -115,7 +116,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('aof-akademi-v1')).flags['1-1']), true);
       if (phase >= 2) {
         await button('Ana sayfaya dön').click();
-        await button('Laboratuvarlar').click();
+        await tool('Laboratuvarlar').click();
         await heading('Laboratuvarlar').waitFor();
         await page.getByLabel('Son sayı', { exact: true }).fill('3');
         await button('Hesapla').click();
@@ -124,7 +125,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       }
       if (phase >= 3) {
         await button('Ana sayfaya dön').click();
-        await button('Kişisel çalışma').click();
+        await tool('Kişisel Çalışma').click();
         await heading('Kişisel çalışma').waitFor();
         await take('tekrar');
         await button('Oturumu başlat').click();
@@ -132,7 +133,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       }
       if (phase >= 4) {
         await button('Ana sayfaya dön').click();
-        await button('Karma deneme').click();
+        await tool('Karma Deneme').click();
         await button('Yeni deneme').click();
         await page.locator(".question-title").waitFor();
         await take('deneme');
@@ -153,20 +154,20 @@ const phase = Number(process.env.AOF_PHASE || 6);
       }
       if (phase >= 5) {
         await button('Ana sayfaya dön').click();
-        await button('Kavram haritası').click();
+        await tool('Kavram Haritası').click();
         await heading('Kavram haritası').waitFor();
         await take('harita');
       }
       if (phase >= 6) {
         await button('Ana sayfaya dön').click();
-        await button('Ayarlar ve yedekleme').click();
+        await tool('Ayarlar & Yedek').click();
         await heading('Ayarlar ve yedekleme').waitFor();
         await take('ayarlar');
       }
       if (width === 390) {
         await page.goto(url + '/?ders=math');
         await heading('Yapay Zekâ için Matematik.').waitFor();
-        await button('Sınav benzeri sorular').click();
+        await tool('Sınav Benzeri Sorular').click();
         await heading('Sınav benzeri sorular').waitFor();
         assert.equal(await page.locator('main .chapter-row').count(), 8);
         await page.getByText(/Resmî vize kapsamı: 1–4. üniteler/).waitFor();
@@ -177,13 +178,17 @@ const phase = Number(process.env.AOF_PHASE || 6);
         const choices = page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button');
         assert.equal(await choices.count(), 5);
         await choices.nth(3).click();
-        await page.getByRole('status').filter({ hasText: 'Doğru cevap.' }).waitFor();
+        await page.locator('.feedback.good[role=status]').waitFor();
         await button('Sonraki sayfa').click();
         await page.reload({ waitUntil: 'domcontentloaded' });
         await heading(/geometrik alan/).waitFor();
         await button('Önceki sayfa').click();
         assert.equal(await choices.nth(3).getAttribute('aria-pressed'), 'true');
         await button('Sonraki sayfa').click();
+        await button('Sonraki sayfa').click();
+        await heading(/sağlayan f/).waitFor();
+        await button('Sonraki sayfa').click();
+        await heading(/yer değiştirme/).waitFor();
         await button('Tamam').click();
         await heading('Sınav benzeri sorular').waitFor();
         assert.equal(await page.getByRole('link', { name: 'Anadolu Üniversitesi eKampüs' }).getAttribute('href'), 'https://ekampus.anadolu.edu.tr/');

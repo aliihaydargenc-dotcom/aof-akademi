@@ -2,6 +2,35 @@
 import React, { useState } from 'react';
 import type { VisualKind } from './data/lesson-guides';
 
+type FlowCard = {
+  title: string;
+  desc: string;
+  code?: string;
+  tone?: 'accent' | 'good' | 'bad' | 'neutral';
+};
+
+function FlowGrid({ title, cards }: { title: string; cards: FlowCard[] }) {
+  return (
+    <section className="guide-visual-card" aria-label={title}>
+      <div className="guide-visual-head">
+        <h2>{title}</h2>
+      </div>
+      <div className="visual-flow-grid">
+        {cards.map((card, idx) => (
+          <div key={card.title} className={`visual-flow-card tone-${card.tone ?? 'neutral'}`}>
+            <div className="visual-flow-top">
+              <span className="visual-flow-step">{idx + 1}</span>
+              <strong>{card.title}</strong>
+            </div>
+            <p>{card.desc}</p>
+            {card.code && <code className="visual-flow-code">{card.code}</code>}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function GuideVisual({ kind }: { kind: VisualKind }) {
   const [tab, setTab] = useState(0);
 
@@ -58,6 +87,12 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
             <text x="530" y="169" textAnchor="middle" fontSize="12" fill="var(--good)">Satırlar dikey sütuna dönüştü</text>
           </svg>
         )}
+        <p className="visual-mobile-summary">
+          <strong>Özet:</strong>{' '}
+          {tab === 2
+            ? 'Birim matriste (I) ana köşegen 1, diğer elemanlar 0 olur (A · I = A).'
+            : 'Boyut her zaman Satır × Sütun sırasıyla yazılır; transpozda (Aᵀ) satırlar sütuna döner.'}
+        </p>
       </section>
     );
   }
@@ -95,6 +130,10 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
             </>
           )}
         </svg>
+        <p className="visual-mobile-summary">
+          <strong>Formül:</strong> det(A) = ad − bc.{' '}
+          {tab === 0 ? 'det(A) ≠ 0 olduğu için matrisin tersi (A⁻¹) vardır.' : 'det(A) = 0 ise matris tekildir, tersi yoktur.'}
+        </p>
       </section>
     );
   }
@@ -132,6 +171,12 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
             </>
           )}
         </svg>
+        <p className="visual-mobile-summary">
+          <strong>Formül:</strong>{' '}
+          {isInt
+            ? '∫ₐᵇ f(x) dx = F(b) − F(a). Geometrik alanda x ekseni altındaki bölge pozitif toplanır.'
+            : 'w_yeni = w − η · L′(w). Eğimin ters yönünde ilerleyerek hatayı sıfıra yaklaştırırız.'}
+        </p>
       </section>
     );
   }
@@ -171,6 +216,12 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
             </>
           )}
         </svg>
+        <p className="visual-mobile-summary">
+          <strong>Özet:</strong>{' '}
+          {isAi
+            ? 'Recall = TP / (TP + FN). Hastayı kaçırmamak kritikse Recall yükseltilir.'
+            : 'P(A | B) = P(A ∩ B) / P(B). Verilen koşul B her zaman paydaya yazılır.'}
+        </p>
       </section>
     );
   }
@@ -217,164 +268,120 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
             </>
           )}
         </svg>
+        <p className="visual-mobile-summary">
+          <strong>Özet:</strong>{' '}
+          {isBigo
+            ? 'Hız sırası: O(1) < O(log n) < O(n) < O(n log n) < O(n²).'
+            : kind === 'algo-tree'
+              ? 'BST’de Sol < Kök < Sağ kuralı geçerlidir; Inorder küçükten büyüğe sıralar.'
+              : 'BFS kuyruk (FIFO) ile katman katman, DFS yığın (LIFO) ile derinlemesine gezer.'}
+        </p>
       </section>
     );
   }
 
-  if (kind === 'io-flow' || kind === 'if-loop') {
-    const isIo = kind === 'io-flow';
+  if (kind === 'io-flow') {
     return (
-      <section className="guide-visual-card" aria-label={isIo ? 'Girdi İşlem Çıktı Akışı' : 'Koşul ve Döngü Akışı'}>
-        <div className="guide-visual-head">
-          <h2>{isIo ? 'Görsel Akış: Girdi → İşlem → Çıktı' : 'Görsel Akış: Koşul ve Döngü'}</h2>
-        </div>
-        <svg viewBox="0 0 660 130" className="guide-svg" role="img" aria-label={isIo ? 'Girdi işlem çıktı diyagramı' : 'Koşul ve döngü diyagramı'}>
-          {isIo ? (
-            <>
-              <rect x="20" y="24" width="175" height="78" rx="8" fill="var(--wash)" stroke="var(--accent)" strokeWidth="1.8" />
-              <text x="107" y="50" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="var(--accent)">1. Girdi (Oku)</text>
-              <text x="107" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">Yaşı / veriyi al</text>
-              <text x="107" y="92" textAnchor="middle" fontSize="11" fill="var(--muted)">input()</text>
+      <FlowGrid
+        title="Görsel Akış: Girdi → İşlem → Çıktı"
+        cards={[
+          { title: 'Girdi (Oku)', desc: 'Yaşı veya veriyi kullanıcıdan al.', code: 'input()', tone: 'accent' },
+          { title: 'İşlem (Hesapla)', desc: 'Tutarı veya koşulu kurala göre hesapla.', code: 'if / formül', tone: 'neutral' },
+          { title: 'Çıktı (Yaz)', desc: 'Elde edilen sonucu ekrana yazdır.', code: 'print()', tone: 'good' },
+        ]}
+      />
+    );
+  }
 
-              <path d="M 197 63 L 233 63" stroke="var(--accent)" strokeWidth="2.2" />
-              <polygon points="233,58 243,63 233,68" fill="var(--accent)" />
-
-              <rect x="245" y="24" width="175" height="78" rx="8" fill="var(--paper)" stroke="var(--accent)" strokeWidth="1.8" />
-              <text x="332" y="50" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="var(--ink)">2. İşlem (Hesapla)</text>
-              <text x="332" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">Tutarı / kuralı bul</text>
-              <text x="332" y="92" textAnchor="middle" fontSize="11" fill="var(--muted)">if / formül</text>
-
-              <path d="M 422 63 L 458 63" stroke="var(--good)" strokeWidth="2.2" />
-              <polygon points="458,58 468,63 458,68" fill="var(--good)" />
-
-              <rect x="470" y="24" width="170" height="78" rx="8" fill="color-mix(in srgb,var(--good) 12%,var(--paper))" stroke="var(--good)" strokeWidth="1.8" />
-              <text x="555" y="50" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="var(--good)">3. Çıktı (Yaz)</text>
-              <text x="555" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">Sonucu göster</text>
-              <text x="555" y="92" textAnchor="middle" fontSize="11" fill="var(--muted)">print()</text>
-            </>
-          ) : (
-            <>
-              <rect x="20" y="30" width="150" height="66" rx="8" fill="var(--wash)" stroke="var(--accent)" strokeWidth="1.5" />
-              <text x="95" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--accent)">1. Koşul Kontrolü</text>
-              <text x="95" y="80" textAnchor="middle" fontSize="11.5" fill="var(--ink)">if / elif / while</text>
-
-              <path d="M 172 63 L 210 63" stroke="var(--accent)" strokeWidth="2" />
-              <polygon points="210,58 220,63 210,68" fill="var(--accent)" />
-
-              <rect x="222" y="30" width="195" height="66" rx="8" fill="color-mix(in srgb,var(--good) 12%,var(--paper))" stroke="var(--good)" strokeWidth="1.5" />
-              <text x="319" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--good)">2. Doğruysa Çalıştır</text>
-              <text x="319" y="80" textAnchor="middle" fontSize="11.5" fill="var(--ink)">İlk doğru dal seçilir</text>
-
-              <path d="M 419 63 L 457 63" stroke="var(--muted)" strokeWidth="2" />
-              <polygon points="457,58 467,63 457,68" fill="var(--muted)" />
-
-              <rect x="469" y="30" width="170" height="66" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-              <text x="554" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">3. Tekrar / Çıkış</text>
-              <text x="554" y="80" textAnchor="middle" fontSize="11.5" fill="var(--muted)">break / continue</text>
-            </>
-          )}
-        </svg>
-      </section>
+  if (kind === 'if-loop') {
+    return (
+      <FlowGrid
+        title="Görsel Akış: Koşul ve Döngü"
+        cards={[
+          { title: 'Koşul Kontrolü', desc: 'Şartın doğru mu yanlış mı olduğuna bakılır.', code: 'if / elif / while', tone: 'accent' },
+          { title: 'Doğruysa Çalıştır', desc: 'İlk doğru dal seçilir ve blok yürütülür.', code: 'ilk eşleşme', tone: 'good' },
+          { title: 'Tekrar veya Çıkış', desc: 'Döngüyü sürdür, atla veya tamamen kır.', code: 'continue / break', tone: 'neutral' },
+        ]}
+      />
     );
   }
 
   if (kind === 'dikw') {
     return (
-      <section className="guide-visual-card" aria-label="DIKW Piramidi görseli">
-        <div className="guide-visual-head">
-          <h2>Görsel Anlatım: DIKW Piramidi (Veriden Bilgeliğe)</h2>
-        </div>
-        <svg viewBox="0 0 660 140" className="guide-svg" role="img" aria-label="Veri, Enformasyon, Bilgi, Bilgelik basamakları">
-          {[
-            ['1. Veri (Ham)', '24, 31, 18', 'var(--paper)'],
-            ['2. Enformasyon', 'Günlük toplam: 73', 'var(--wash)'],
-            ['3. Bilgi (Örüntü)', 'Hafta sonu %40 artış', 'var(--wash)'],
-            ['4. Bilgelik (Karar)', 'Cumaya ek stok ayır', 'color-mix(in srgb,var(--good) 14%,var(--paper))'],
-          ].map(([t, sub, fill], i) => (
-            <g key={t}>
-              <rect x={15 + i * 162} y="24" width="146" height="86" rx="8" fill={fill} stroke={i === 3 ? 'var(--good)' : 'var(--accent)'} strokeWidth="1.6" />
-              <text x={88 + i * 162} y="54" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">{t}</text>
-              <text x={88 + i * 162} y="82" textAnchor="middle" fontSize="11.5" fill="var(--muted)">{sub}</text>
-            </g>
-          ))}
-        </svg>
-      </section>
+      <FlowGrid
+        title="Görsel Anlatım: DIKW Piramidi (Veriden Bilgeliğe)"
+        cards={[
+          { title: 'Veri (Ham)', desc: 'Tek başına anlamı olmayan ham sayılar.', code: '24, 31, 18', tone: 'neutral' },
+          { title: 'Enformasyon', desc: 'Bağlam kazanmış, özetlenmiş veri.', code: 'Toplam: 73', tone: 'accent' },
+          { title: 'Bilgi (Örüntü)', desc: 'Tekrarlayan ilişki ve trend keşfi.', code: 'Hafta sonu +%40', tone: 'accent' },
+          { title: 'Bilgelik (Karar)', desc: 'Öğrenilen bilgiyle doğru aksiyon alma.', code: 'Cumaya ek stok ayır', tone: 'good' },
+        ]}
+      />
     );
   }
 
-  // python-data, python-flow, python-oop, struct-linear, ai-pipeline
+  if (kind === 'python-data') {
+    return (
+      <FlowGrid
+        title="Python Veri Yapıları Karşılaştırması"
+        cards={[
+          { title: 'Liste (list)', desc: 'Sıralıdır, elemanları sonradan değişebilir.', code: '[10, 20, 30]', tone: 'accent' },
+          { title: 'Sözlük (dict)', desc: 'Anahtar → Değer eşlemesi tutar, hızlı arar.', code: '.get("muz", 0)', tone: 'good' },
+          { title: 'Küme (set)', desc: 'Tekrarlı elemanları otomatik eler (benzersiz).', code: '{1, 2, 3} · a | b', tone: 'neutral' },
+        ]}
+      />
+    );
+  }
+
+  if (kind === 'python-flow') {
+    return (
+      <FlowGrid
+        title="Python Hata Yönetimi Akışı"
+        cards={[
+          { title: 'try (Dene)', desc: 'Hata çıkarma ihtimali olan kodu dener.', code: 'try:', tone: 'accent' },
+          { title: 'except (Yakala)', desc: 'Hata oluşursa program çökmeden yakalar.', code: 'except ValueError:', tone: 'bad' },
+          { title: 'else (Sorunsuz)', desc: 'Hiç hata çıkmazsa bu blok çalışır.', code: 'else:', tone: 'good' },
+          { title: 'finally (Her Zaman)', desc: 'Hata olsa da olmasa da en son çalışır.', code: 'finally:', tone: 'neutral' },
+        ]}
+      />
+    );
+  }
+
+  if (kind === 'python-oop') {
+    return (
+      <FlowGrid
+        title="Nesne Yönelimli Programlama (OOP) Akışı"
+        cards={[
+          { title: 'Üst Sınıf: Odeme', desc: 'Ortak özellikleri ve kurucuyu tanımlar.', code: '__init__(self, tutar)', tone: 'accent' },
+          { title: 'Alt Sınıf: KrediKarti', desc: 'super() ile kalıtım alır, özelleştirir.', code: 'super().__init__()', tone: 'good' },
+          { title: 'Nesne (Instance)', desc: 'Sınıftan üretilen gerçek örnek nesne.', code: 'k = KrediKarti(500)', tone: 'neutral' },
+        ]}
+      />
+    );
+  }
+
+  if (kind === 'struct-linear') {
+    return (
+      <FlowGrid
+        title="Doğrusal Veri Yapıları Özeti"
+        cards={[
+          { title: 'Yığın (Stack · LIFO)', desc: 'Üst üste tabak gibi: son giren ilk çıkar.', code: 'push / pop', tone: 'accent' },
+          { title: 'Kuyruk (Queue · FIFO)', desc: 'Bilet sırası gibi: ilk giren ilk çıkar.', code: 'enqueue / dequeue', tone: 'good' },
+          { title: 'Bağlı Liste', desc: 'Düğümler işaretçilerle birbirine bağlanır.', code: 'A.next = C', tone: 'neutral' },
+        ]}
+      />
+    );
+  }
+
   return (
-    <section className="guide-visual-card" aria-label="Kavramsal akış diyagramı">
-      <div className="guide-visual-head">
-        <h2>Görsel Akış Şeması</h2>
-      </div>
-      <svg viewBox="0 0 660 130" className="guide-svg" role="img" aria-label="Adım adım akış şeması">
-        {kind === 'python-data' && (
-          <>
-            <rect x="20" y="22" width="190" height="82" rx="8" fill="var(--wash)" stroke="var(--accent)" strokeWidth="1.5" />
-            <text x="115" y="48" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--accent)">Liste [10, 20, 30]</text>
-            <text x="115" y="72" textAnchor="middle" fontSize="12" fill="var(--ink)">Sıralı &amp; Değişebilir</text>
-            <text x="115" y="92" textAnchor="middle" fontSize="11.5" fill="var(--muted)">İndis: 0, 1, 2</text>
-            <rect x="235" y="22" width="190" height="82" rx="8" fill="color-mix(in srgb,var(--good) 12%,var(--paper))" stroke="var(--good)" strokeWidth="1.5" />
-            <text x="330" y="48" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--good)">Sözlük {'{"elma": 4}'}</text>
-            <text x="330" y="72" textAnchor="middle" fontSize="12" fill="var(--ink)">Anahtar → Değer</text>
-            <text x="330" y="92" textAnchor="middle" fontSize="11.5" fill="var(--muted)">.get("muz", 0) → 0</text>
-            <rect x="450" y="22" width="190" height="82" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-            <text x="545" y="48" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">Küme {'{1, 2, 3}'}</text>
-            <text x="545" y="72" textAnchor="middle" fontSize="12" fill="var(--ink)">Tekrarsız (Benzersiz)</text>
-            <text x="545" y="92" textAnchor="middle" fontSize="11.5" fill="var(--muted)">Birleşim: a | b</text>
-          </>
-        )}
-        {kind === 'python-flow' && (
-          <>
-            {['try (Dene)', 'Hata Yok → else', 'Hata Var → except', 'Her Zaman → finally'].map((lbl, i) => (
-              <g key={lbl}>
-                <rect x={15 + i * 162} y="32" width="144" height="62" rx="8" fill={i === 3 ? 'var(--wash)' : 'var(--paper)'} stroke={i === 2 ? 'var(--bad)' : 'var(--accent)'} strokeWidth="1.5" />
-                <text x={87 + i * 162} y="68" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink)">{lbl}</text>
-              </g>
-            ))}
-          </>
-        )}
-        {kind === 'python-oop' && (
-          <>
-            <rect x="35" y="24" width="180" height="78" rx="8" fill="var(--wash)" stroke="var(--accent)" strokeWidth="1.8" />
-            <text x="125" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--accent)">Üst Sınıf: Odeme</text>
-            <text x="125" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">__init__(self, tutar)</text>
-            <path d="M 215 63 L 285 63" stroke="var(--accent)" strokeWidth="2" />
-            <polygon points="285,58 295,63 285,68" fill="var(--accent)" />
-            <text x="255" y="52" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--accent)">super()</text>
-            <rect x="298" y="24" width="180" height="78" rx="8" fill="color-mix(in srgb,var(--good) 12%,var(--paper))" stroke="var(--good)" strokeWidth="1.8" />
-            <text x="388" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--good)">Alt Sınıf: KrediKarti</text>
-            <text x="388" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">__str__ / @property</text>
-            <rect x="505" y="24" width="135" height="78" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-            <text x="572" y="52" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink)">Nesne (Instance)</text>
-            <text x="572" y="74" textAnchor="middle" fontSize="11.5" fill="var(--muted)">k = KrediKarti(500)</text>
-          </>
-        )}
-        {kind === 'struct-linear' && (
-          <>
-            <rect x="20" y="24" width="180" height="78" rx="8" fill="var(--wash)" stroke="var(--accent)" strokeWidth="1.5" />
-            <text x="110" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--accent)">Yığın (Stack · LIFO)</text>
-            <text x="110" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">Son giren ilk çıkar (Pop)</text>
-            <rect x="225" y="24" width="195" height="78" rx="8" fill="color-mix(in srgb,var(--good) 12%,var(--paper))" stroke="var(--good)" strokeWidth="1.5" />
-            <text x="322" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--good)">Kuyruk (Queue · FIFO)</text>
-            <text x="322" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">İlk giren ilk çıkar (Dequeue)</text>
-            <rect x="445" y="24" width="195" height="78" rx="8" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-            <text x="542" y="50" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">Bağlı Liste (A → B → C)</text>
-            <text x="542" y="74" textAnchor="middle" fontSize="12" fill="var(--ink)">B silinirse A.next = C</text>
-          </>
-        )}
-        {kind === 'ai-pipeline' && (
-          <>
-            {['1. Veri + Etiket', '2. Eğitim (Model)', '3. Bağımsız Test', '4. İnsan Denetimi'].map((lbl, i) => (
-              <g key={lbl}>
-                <rect x={15 + i * 162} y="30" width="144" height="66" rx="8" fill={i === 3 ? 'color-mix(in srgb,var(--good) 12%,var(--paper))' : 'var(--wash)'} stroke={i === 3 ? 'var(--good)' : 'var(--accent)'} strokeWidth="1.5" />
-                <text x={87 + i * 162} y="68" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="var(--ink)">{lbl}</text>
-              </g>
-            ))}
-          </>
-        )}
-      </svg>
-    </section>
+    <FlowGrid
+      title="Yapay Zekâ Model Yaşam Döngüsü"
+      cards={[
+        { title: 'Veri + Etiket', desc: 'Temiz, dengeli ve etiketli örnekler toplanır.', tone: 'neutral' },
+        { title: 'Eğitim (Model)', desc: 'Model eğitim verisindeki örüntüleri öğrenir.', tone: 'accent' },
+        { title: 'Bağımsız Test', desc: 'Hiç görmediği test verisiyle ölçülür.', tone: 'accent' },
+        { title: 'İnsan Denetimi', desc: 'Etik, yanlılık ve güvenlik kontrolü yapılır.', tone: 'good' },
+      ]}
+    />
   );
 }

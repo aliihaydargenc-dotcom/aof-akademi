@@ -1,47 +1,12 @@
 'use client';
 import React, { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import type { Course, Question, Unit } from './types';
 import { evaluate, type Answer } from './assessment';
 import { Exercise } from './Exercise';
 import { getLessonGuide } from './data/lesson-guides';
 import { GuideVisual } from './GuideVisuals';
-
-interface DuoStats {
-  xp: number;
-  streak: number;
-  lastDay: string;
-}
-
-const STORAGE_KEY = 'aof-duo-stats-v1';
-
-function todayKey() {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function loadStats(): DuoStats {
-  if (typeof window === 'undefined') return { xp: 0, streak: 1, lastDay: todayKey() };
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { xp: 0, streak: 1, lastDay: todayKey() };
-    const parsed = JSON.parse(raw) as Partial<DuoStats>;
-    return {
-      xp: typeof parsed.xp === 'number' ? parsed.xp : 0,
-      streak: typeof parsed.streak === 'number' && parsed.streak > 0 ? parsed.streak : 1,
-      lastDay: typeof parsed.lastDay === 'string' ? parsed.lastDay : todayKey(),
-    };
-  } catch {
-    return { xp: 0, streak: 1, lastDay: todayKey() };
-  }
-}
-
-function saveStats(stats: DuoStats) {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
-  } catch {
-    // Ignore storage quota errors
-  }
-}
+import { awardXp, getLevelInfo, loadGamification, type GamificationStats } from './gamification';
 
 function pickRound(course: Course, unitFilter: number, seed: number): Question[] {
   const units = course.units ?? [];
@@ -73,11 +38,13 @@ export function DuoPractice({
   unitNumber,
   onExit,
   onOpenLesson,
+  onStatsChange,
 }: {
   course: Course;
   unitNumber: number;
   onExit: () => void;
   onOpenLesson: (moduleId: string) => void;
+  onStatsChange?: (stats: GamificationStats) => void;
 }) {
   const [selectedUnit, setSelectedUnit] = useState(unitNumber);
   const [roundSeed, setRoundSeed] = useState(0);
@@ -88,12 +55,13 @@ export function DuoPractice({
   const [correctCount, setCorrectCount] = useState(0);
   const [answered, setAnswered] = useState<Answer | undefined>(undefined);
   const [showVisualHint, setShowVisualHint] = useState(false);
-  const [stats, setStats] = useState<DuoStats>(() => loadStats());
+  const [stats, setStats] = useState<GamificationStats>(() => loadGamification());
 
   const round = useMemo(() => pickRound(course, selectedUnit, roundSeed), [course, selectedUnit, roundSeed]);
   const finished = step >= round.length || hearts <= 0;
   const current = round[step];
   const guide = current ? getLessonGuide(course.id, current.module) : undefined;
+  const levelInfo = getLevelInfo(stats.xp);
 
   function submit(answer: Answer) {
     if (!current || answered !== undefined) return;
@@ -105,11 +73,9 @@ export function DuoPractice({
       setCombo(nextCombo);
       setEarnedXp(x => x + gain);
       setCorrectCount(c => c + 1);
-      const today = todayKey();
-      const nextStreak = stats.lastDay === today ? stats.streak : stats.streak + 1;
-      const nextStats = { xp: stats.xp + gain, streak: nextStreak, lastDay: today };
+      const nextStats = awardXp(gain, 'practice');
       setStats(nextStats);
-      saveStats(nextStats);
+      onStatsChange?.(nextStats);
     } else {
       setCombo(0);
       setHearts(h => Math.max(0, h - 1));
@@ -140,11 +106,20 @@ export function DuoPractice({
     <div className="duo-shell">
       <div className="duo-hud" aria-label="Öğrenme pratiği durumu">
         <div className="pill-row">
-          {combo >= 2 && <span className="pill streak">⚡ {combo}x Kombo!</span>}
+          {combo >= 2 && (
+            <motion.span
+              key={combo}
+              initial={{ scale: 0.85 }}
+              animate={{ scale: 1 }}
+              className="pill streak"
+            >
+              ⚡ {combo}x Kombo!
+            </motion.span>
+          )}
           <span className="pill hearts" aria-label={`${hearts} can kaldı`}>
             {'❤️'.repeat(hearts) || '💔'}
           </span>
-          <span className="pill xp">⚡ {stats.xp} XP</span>
+          <span className="pill xp">⚡ {stats.xp} XP · Sv.{levelInfo.level}</span>
           <span className="pill streak">🔥 {stats.streak} Gün Seri</span>
         </div>
         {course.units && (
@@ -175,13 +150,19 @@ export function DuoPractice({
             </div>
           </div>
 
-          <div className="practice-card">
+          <motion.div
+            key={current.id + '-' + step}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="practice-card"
+          >
             <div className="duo-card-meta">
               <span className="eyebrow">
                 {course.title} · Konu {current.module} · {current.exercise ? 'Uygulamalı Görev' : current.kind}
               </span>
               <button type="button" className="text-action" onClick={() => setShowVisualHint(v => !v)}>
-                {showVisualHint ? 'Görsel ipucunu gizle' : 'Görsel ipucu & 3 adım'}
+                {showVisualHint ? 'Görsel ipucunu gizle' : '💡 Görsel ipucu & 3 adım'}
               </button>
             </div>
 
@@ -246,12 +227,17 @@ export function DuoPractice({
             )}
 
             {answered !== undefined && (
-              <div className={`duo-feedback ${isCorrect ? 'good' : 'bad'}`} role="status">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className={`duo-feedback ${isCorrect ? 'good' : 'bad'}`}
+                role="status"
+              >
                 <div>
                   <strong>
                     {isCorrect
                       ? `Harika gidiyorsun! +${combo >= 2 ? 20 : 15} XP kazandın`
-                      : 'Dikkat! 1 can gitti — doğrusuna bakalım'}
+                      : 'Sorun değil, birlikte çözelim — 1 can gitti'}
                   </strong>
                   <p>{current.explanation}</p>
                 </div>
@@ -265,13 +251,17 @@ export function DuoPractice({
                     {step + 1 >= round.length || hearts <= 0 ? 'Sonucu gör →' : 'Sonraki Adım →'}
                   </button>
                 </div>
-              </div>
+              </motion.div>
             )}
-          </div>
+          </motion.div>
         </>
       ) : (
-        <div className="practice-card duo-summary">
-          <span className="eyebrow">Tur Tamamlandı</span>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="practice-card duo-summary"
+        >
+          <span className="eyebrow">Tur Tamamlandı · {levelInfo.title}</span>
           <h1>{hearts > 0 ? 'Tebrikler, pratiği tamamladın!' : 'Canların tükendi, yeniden dene!'}</h1>
           <p className="reading">
             Bu turda <strong>{correctCount} / {round.length}</strong> doğru yaptın ve{' '}
@@ -285,7 +275,7 @@ export function DuoPractice({
               Derse Dön
             </button>
           </div>
-        </div>
+        </motion.div>
       )}
     </div>
   );

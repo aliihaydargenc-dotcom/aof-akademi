@@ -16,8 +16,9 @@ import { Analysis } from './Analysis';
 import { loadProgress, logAnswer, persistProgress, replaceProgress } from './progress';
 import { readLocation, studyLocation } from './navigation';
 import { getLessonGuide } from './data/lesson-guides';
-import { GuideVisual } from './GuideVisuals';
 import { DuoPractice } from './DuoPractice';
+import { LessonReader } from './LessonReader';
+import { awardMiniCheck, awardXp, emptyGamification, getLevelInfo, loadGamification, type GamificationStats } from './gamification';
 const Settings = dynamic(() => import('./Settings').then(mod => mod.Settings));
 const ConceptMap = dynamic(() => import('./ConceptMap').then(mod => mod.ConceptMap));
 const Review = dynamic(() => import('./Review').then(mod => mod.Review));
@@ -25,7 +26,7 @@ const Labs = dynamic(() => loadLabs().then(mod => mod.Labs), { loading: () => <p
 const StudyVisual = dynamic(() => import('./StudyVisual').then(mod => mod.StudyVisual));
 const ConceptVisual = dynamic(() => import('./ConceptVisual').then(mod => mod.ConceptVisual));
 import type {Module,Page,Route,StudyState,Unit,View} from './types';
-import {initial,lessonPages,quizPages,examScore,readableBlocks,updateCourseState} from './model';
+import {initial,lessonPages,quizPages,examScore,updateCourseState} from './model';
 const EMPTY:Unit[]=[]; const letters='ABCDE';
 
 function Icon({name}:{name:'left'|'right'|'home'|'menu'|'close'|'book'|'star'}){const paths={left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',menu:'M5 7h14M5 12h14M5 17h14',close:'M6 6l12 12M18 6L6 18',book:'M4 5h7v15H4zM13 5h7v15h-7z',star:'M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z'};return <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>}
@@ -33,12 +34,13 @@ function Reveal({children,label='Çözümü göster',onReveal}:{children:React.R
 function Code({lines}:{lines?:string[]}){return lines?.length?<pre><code>{lines.join('\n')}</code></pre>:null}
 export default function Academy(){
  const [states,setStates]=useState<Record<string,StudyState>>(()=>({python:initial()})),[route,setRoute]=useState<Route>({view:'home',unit:0,index:0,dir:1}),[menu,setMenu]=useState(false),[error,setError]=useState(false),[courseId,setCourseId]=useState('python'),[hydrated,setHydrated]=useState(false);
+ const [gamification, setGamification] = useState<GamificationStats>(emptyGamification);
  const systemReduceMotion=useReducedMotion();
  const { courses, reload: reloadCourse, failed: courseFailed } = useCourses(courseId, route.view === 'map');
  const [offlineReady, setOfflineReady] = useState(false);
  const [updateWorker, setUpdateWorker] = useState<ServiceWorker>();
  const studySession = useRef('');
- useEffect(() => { studySession.current = crypto.randomUUID(); }, []);
+ useEffect(() => { studySession.current = crypto.randomUUID(); setGamification(loadGamification()); }, []);
  const profile = useRef<Record<string, StudyState> | null>(null);
  const pendingSave = useRef(Promise.resolve());
  const readOnly = useRef(false);
@@ -192,7 +194,29 @@ export default function Academy(){
    });
    go('result', 0);
  }
- function step(d:number){if(!page)return;const j=index+d;if(j<0){backToParent();return;}if(j>=pages.length){if(view==='learn'&&'m' in page){setState(s=>({...s,read:{...s.read,[page.m.n]:true}}));go('test',unit)}else if(isExam)finish();else if (view==='practice') go('review',0); else if (view==='examPractice') go('examPractice',0); else go(u?'unit':'home',u?unit:0);return;}if(view==='learn'&&d>0&&page.type==='example')setState(s=>({...s,read:{...s.read,[page.m.n]:true}}));if(isExam&&!exam?.finished)setState(s=>({...s,exam:{...s.exam!,index:j}}));go(view,unit,j,d,{ids:route.ids,until:route.until,module:route.module});}
+ function step(d:number){
+   if(!page)return;
+   const j=index+d;
+   if(j<0){backToParent();return;}
+   if(j>=pages.length){
+     if(view==='learn'&&'m' in page){
+       if(!state.read[page.m.n]) setGamification(awardXp(5,'lesson'));
+       setState(s=>({...s,read:{...s.read,[page.m.n]:true}}));
+       go('test',unit);
+     }
+     else if(isExam)finish();
+     else if (view==='practice') go('review',0);
+     else if (view==='examPractice') go('examPractice',0);
+     else go(u?'unit':'home',u?unit:0);
+     return;
+   }
+   if(view==='learn'&&d>0&&page.type==='example'){
+     if(!state.read[page.m.n]) setGamification(awardXp(5,'lesson'));
+     setState(s=>({...s,read:{...s.read,[page.m.n]:true}}));
+   }
+   if(isExam&&!exam?.finished)setState(s=>({...s,exam:{...s.exam!,index:j}}));
+   go(view,unit,j,d,{ids:route.ids,until:route.until,module:route.module});
+ }
  useEffect(() => {
    const current = { id: crypto.randomUUID(), logged: false, elapsed: 0, last: performance.now(), hints: 0 };
    scope.current = current;
@@ -211,11 +235,14 @@ export default function Academy(){
    const current = scope.current;
    const activeMs = Math.round(current.elapsed + (document.hidden ? 0 : Math.min(30_000, performance.now() - current.last)));
    if (isExam) {
-     if (exam && !exam.finished) setState(s => ({ ...s, exam: { ...exam, answers: { ...exam.answers, [question.id]: a }, timings: { ...exam.timings, [question.id]: activeMs } } }));
+     if (exam && !exam.finished) setState(s => s.exam && !s.exam.finished ? ({ ...s, exam: { ...s.exam, answers: { ...s.exam.answers, [question.id]: a }, timings: { ...s.exam.timings, [question.id]: activeMs } } }) : s);
      return;
    }
    if (current.logged) return;
    current.logged = true;
+   if (evaluate(question, a)) {
+     setGamification(awardXp(10, 'practice'));
+   }
    setState(s => logAnswer(s, courseId, question, a, {
      id: current.id, session: studySession.current, at: Date.now(), mode: view === 'practice' ? 'review' : 'practice', activeMs, hints: current.hints,
    }));
@@ -255,15 +282,131 @@ export default function Academy(){
    const interval = window.setInterval(timer, 1000);
    return () => window.clearInterval(interval);
  }, [view, exam, courseId]);
- const row=(num:string,title:string,fn:()=>void)=><button className="chapter-row" key={num} onClick={fn}><span className="chapter-num">{num}</span><span>{title}</span><Icon name="right"/></button>;
- return <div className={'app '+(page?'has-page':'')}>
- <a className="skip-link" href="#academy-main">İçeriğe geç</a><header className="topbar">{view!=='home'?<button className="back-link" onClick={backToParent} aria-label={parentLabel+' ekranına dön'}><Icon name="left"/><span>{parentLabel}</span></button>:<button className="brand" onClick={()=>go('home',0)} aria-label="a. akademi ana sayfa"><span aria-hidden="true" className="brand-mark">a.</span><span>akademi</span></button>}{view!=='home'&&<button className="home-link icon-button" onClick={()=>go('home',0,0,-1)} aria-label="Ana sayfaya dön" title="Ana sayfa"><Icon name="home"/></button>}<div className="menu-wrap"><button ref={menuButton} className="icon-button" aria-label="Çalışma araçları" aria-expanded={menu} onClick={()=>setMenu(x=>!x)}><Icon name={menu?'close':'menu'}/></button>{menu&&<><button className="scrim" aria-label="Menüyü kapat" onClick={()=>setMenu(false)}/><nav className="popover" aria-label="Çalışma araçları"><button onClick={()=>review('wrong')}>Yanlışlarım</button><button onClick={()=>review('flags')}>İşaretlediklerim</button><button onClick={()=>{setState(s=>({...s,theme:s.theme==='dark'?'light':'dark'}));setMenu(false)}}>{state.theme==='dark'?'Açık görünüm':'Koyu görünüm'}</button><button onClick={()=>setState(s=>({...s,size:s.size>=22?16:s.size+2}))}>Yazı boyutu · {state.size}</button><button onClick={()=>go('analysis',0)}>Çalışma analizi</button><button onClick={()=>go('settings',0)}>Ayarlar ve yedekleme</button><button onClick={()=>go('source',0)}>Kaynaklar</button><button onClick={()=>{if(confirm(course.title+' dersinin çalışma kayıtları silinsin mi?')){setState({...initial(),resetAt:Date.now()});go('home',0)}}}>İlerlemeyi sıfırla</button></nav></>}</div></header>
+
+ const totalModules = useMemo(() => units.reduce((sum, item) => sum + item.modules.length, 0), [units]);
+ const readModulesCount = useMemo(
+   () => units.reduce((sum, item) => sum + item.modules.filter(m => state.read[m.n]).length, 0),
+   [units, state.read],
+ );
+ const courseProgressPct = totalModules > 0 ? Math.round((readModulesCount / totalModules) * 100) : 0;
+ const levelInfo = getLevelInfo(gamification.xp);
+
+ const row=(num:string,title:string,fn:()=>void,badge?:string)=><button className="chapter-row" key={num} onClick={fn}><span className="chapter-num">{num}</span><span className="chapter-title">{title}</span>{badge&&<span className="chapter-badge">{badge}</span>}<Icon name="right"/></button>;
+ return <div className={'app '+(page?'has-page':'')} data-course={courseId}>
+ <a className="skip-link" href="#academy-main">İçeriğe geç</a>
+ <header className="topbar">
+   {view!=='home'?<button className="back-link" onClick={backToParent} aria-label={parentLabel+' ekranına dön'}><Icon name="left"/><span>{parentLabel}</span></button>:<button className="brand" onClick={()=>go('home',0)} aria-label="a. akademi ana sayfa"><span aria-hidden="true" className="brand-mark">a.</span><span>akademi</span></button>}
+   <div className="topbar-right">
+     <div className="top-xp-bar" aria-label={`Seviye ${levelInfo.level}, ${gamification.xp} XP, ${gamification.streak} gün seri`}>
+       <span className="pill streak">🔥 {gamification.streak}</span>
+       <span className="pill xp">⚡ {gamification.xp} XP</span>
+     </div>
+     {view!=='home'&&<button className="home-link icon-button" onClick={()=>go('home',0,0,-1)} aria-label="Ana sayfaya dön" title="Ana sayfa"><Icon name="home"/></button>}
+     <div className="menu-wrap">
+       <button ref={menuButton} className="icon-button" aria-label="Çalışma araçları" aria-expanded={menu} onClick={()=>setMenu(x=>!x)}><Icon name={menu?'close':'menu'}/></button>
+       {menu&&<><button className="scrim" aria-label="Menüyü kapat" onClick={()=>setMenu(false)}/><nav className="popover" aria-label="Çalışma araçları"><button onClick={()=>review('wrong')}>Yanlışlarım</button><button onClick={()=>review('flags')}>İşaretlediklerim</button><button onClick={()=>{setState(s=>({...s,theme:s.theme==='dark'?'light':'dark'}));setMenu(false)}}>{state.theme==='dark'?'Açık görünüm':'Koyu görünüm'}</button><button onClick={()=>setState(s=>({...s,size:s.size>=22?16:s.size+2}))}>Yazı boyutu · {state.size}</button><button onClick={()=>go('analysis',0)}>Çalışma analizi</button><button onClick={()=>go('settings',0)}>Ayarlar ve yedekleme</button><button onClick={()=>go('source',0)}>Kaynaklar</button><button onClick={()=>{if(confirm(course.title+' dersinin çalışma kayıtları silinsin mi?')){setState({...initial(),resetAt:Date.now()});go('home',0)}}}>İlerlemeyi sıfırla</button></nav></>}
+     </div>
+   </div>
+ </header>
  {error&&<p className="storage-warning" role="status">Bu tarayıcı ilerlemeyi kaydedemiyor.</p>}
  <main id="academy-main" ref={main} tabIndex={-1} className={'workspace '+(view==='home'?'home':'')} onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
  <motion.div key={courseId+'-'+view+'-'+unit+'-'+index} className="sheet" initial={!hydrated||reduceMotion?false:{opacity:0,x:dir<0?-18:18}} animate={{opacity:1,x:0}} transition={{duration:reduceMotion?0:0.2,ease:[0.2,0.7,0.25,1]}}>
- {!hydrated&&view!=='home'?<p role="status">Çalışma kayıtları yükleniyor…</p>:view==='home'?<><aside className="course-sidebar"><span className="eyebrow">Yapay Zekâ ile Programlama</span><h2 className="course-heading">Dersler</h2><nav className="course-list" aria-label="Dersler">{courses.map(c=><button key={c.id} className={'course-row '+(c.id===courseId?'active':'')} aria-pressed={c.id===courseId} onClick={()=>navigate(c.id,{view:'home',unit:0,index:0,dir:1})}><span>{c.title}<small className="course-progress">{Object.values(states[c.id]?.read ?? {}).filter(Boolean).length} okunan konu</small></span><Icon name="right"/></button>)}</nav></aside><section className="course-panel" aria-label={course.title}><div className="course-panel-inner" key={course.id}><h1 className="course-title">{course.title}<span className="period">.</span></h1>{course.units?<>{last&&<button className="text-action resume-link" onClick={()=>go(last.view,last.unit,last.index)}>Kaldığım yerden <Icon name="right"/></button>}<div className="contents course-contents"><h2>İçindekiler</h2>{course.units.map(v=>row(String(v.n).padStart(2,'0'),v.title,()=>go('unit',v.n)))}</div><nav className="course-tools" aria-label="Ders araçları"><button className="text-action" onClick={()=>go('duo',0)}>Adım adım pratik (Duolingo) <Icon name="right"/></button><button className="text-action" onClick={()=>go('review',0)}>Kişisel çalışma <Icon name="right"/></button><button className="text-action" onClick={()=>go('analysis',0)}>Çalışma analizi <Icon name="right"/></button><button className="text-action" onClick={()=>go('labs',0)}>Laboratuvarlar <Icon name="right"/></button><button className="text-action" onClick={()=>go('map',0)}>Kavram haritası <Icon name="right"/></button><button className="text-action" onClick={()=>go('settings',0)}>Ayarlar ve yedekleme <Icon name="right"/></button>{!!course.examPractice?.length&&<button className="text-action" onClick={()=>go('examPractice',0)}>Sınav benzeri sorular <Icon name="right"/></button>}<button className="text-action exam-link" onClick={()=>go('examIntro',0)}>Karma deneme <Icon name="right"/></button></nav>{dueCount>0&&<p className="source-note">Tekrarı gelen soru: {dueCount}</p>}</>:<div><p className="course-pending" role="status">{courseFailed?'Ders alınamadı. Çevrimdışıysan indirilmiş bir dersi seç.':'Ders içeriği yükleniyor…'}</p>{courseFailed&&<button className="secondary" onClick={reloadCourse}>Yeniden dene</button>}</div>}</div></section></>:
+ {!hydrated&&view!=='home'?<p role="status">Çalışma kayıtları yükleniyor…</p>:view==='home'?<>
+   <aside className="course-sidebar">
+     <span className="eyebrow">Yapay Zekâ ile Programlama</span>
+     <h2 className="course-heading">Dersler</h2>
+     <nav className="course-list" aria-label="Dersler">
+       {courses.map(c=>{
+         const readLen = Object.values(states[c.id]?.read ?? {}).filter(Boolean).length;
+         return <button key={c.id} className={'course-row '+(c.id===courseId?'active':'')} aria-pressed={c.id===courseId} onClick={()=>navigate(c.id,{view:'home',unit:0,index:0,dir:1})}>
+           <span>{c.title}<small className="course-progress">{readLen > 0 ? `${readLen} konu tamamlandı` : 'Keşfetmeye hazır'}</small></span>
+           <Icon name="right"/>
+         </button>;
+       })}
+     </nav>
+   </aside>
+   <section className="course-panel" aria-label={course.title}>
+     <div className="course-panel-inner" key={course.id}>
+       <h1 className="course-title">{course.title}<span className="period">.</span></h1>
+       {course.units?<>
+         <div className="hero-dashboard">
+           <div className="hero-stats">
+             <div>
+               <span className="hero-label">Seviye {levelInfo.level} · {levelInfo.title}</span>
+               <strong className="hero-value">{gamification.xp} XP · %{courseProgressPct} Ders İlerlemesi</strong>
+             </div>
+             <div className="hero-progress-track" aria-hidden="true">
+               <div className="hero-progress-fill" style={{width: `${Math.max(4, levelInfo.progressPct)}%`}} />
+             </div>
+           </div>
+           <div className="hero-actions">
+             {last ? (
+               <button className="primary" onClick={()=>go(last.view,last.unit,last.index)}>Kaldığın Yerden Devam Et <Icon name="right"/></button>
+             ) : (
+               <button className="primary" onClick={()=>go('unit',1)}>1. Üniteyle Başla <Icon name="right"/></button>
+             )}
+             <button className="secondary" onClick={()=>go('duo',0)}>🎮 Hızlı Pratik (+XP)</button>
+           </div>
+           {dueCount>0&&<p className="hero-due">Bugün tekrarı gelen {dueCount} sorun var — kısa bir tekrar serini güçlendirir.</p>}
+         </div>
+
+         <div className="contents course-contents">
+           <h2>Üniteler</h2>
+           {course.units.map(v=>{
+             const doneInUnit = v.modules.filter(m => state.read[m.n]).length;
+             const badge = `${doneInUnit}/${v.modules.length}`;
+             return row(String(v.n).padStart(2,'0'), v.title, ()=>go('unit',v.n), badge);
+           })}
+         </div>
+
+         <nav className="tool-cards-grid" aria-label="Ders araçları">
+           <button className="tool-card highlight" onClick={()=>go('duo',0)}>
+             <span className="tool-icon" aria-hidden="true">🎮</span>
+             <strong>Adım Adım Pratik</strong>
+             <small>Can, kombo ve görsel ipuçlarıyla eğlenceli tekrar</small>
+           </button>
+           <button className="tool-card" onClick={()=>go('review',0)}>
+             <span className="tool-icon" aria-hidden="true">🧠</span>
+             <strong>Kişisel Çalışma</strong>
+             <small>{dueCount>0 ? `${dueCount} soru tekrar bekliyor` : 'Unutma eğrisine göre akıllı tekrar'}</small>
+           </button>
+           <button className="tool-card" onClick={()=>go('labs',0)}>
+             <span className="tool-icon" aria-hidden="true">🧪</span>
+             <strong>Laboratuvarlar</strong>
+             <small>Adım adım canlı hesaplama ve deneyler</small>
+           </button>
+           <button className="tool-card" onClick={()=>go('map',0)}>
+             <span className="tool-icon" aria-hidden="true">🗺️</span>
+             <strong>Kavram Haritası</strong>
+             <small>Konular arası bağlantıları görsel keşfet</small>
+           </button>
+           {!!course.examPractice?.length&&<button className="tool-card" onClick={()=>go('examPractice',0)}>
+             <span className="tool-icon" aria-hidden="true">📝</span>
+             <strong>Sınav Benzeri Sorular</strong>
+             <small>{course.examPractice.length} özgün vize &amp; final tarzı soru</small>
+           </button>}
+           <button className="tool-card" onClick={()=>go('examIntro',0)}>
+             <span className="tool-icon" aria-hidden="true">⏱️</span>
+             <strong>Karma Deneme</strong>
+             <small>Süreli gerçek sınav simülasyonu</small>
+           </button>
+           <button className="tool-card" onClick={()=>go('analysis',0)}>
+             <span className="tool-icon" aria-hidden="true">📊</span>
+             <strong>Çalışma Analizi</strong>
+             <small>Güçlü ve zayıf konularını incele</small>
+           </button>
+           <button className="tool-card" onClick={()=>go('settings',0)}>
+             <span className="tool-icon" aria-hidden="true">⚙️</span>
+             <strong>Ayarlar &amp; Yedek</strong>
+             <small>Çevrimdışı indirme ve veri aktarımı</small>
+           </button>
+         </nav>
+       </>:<div><p className="course-pending" role="status">{courseFailed?'Ders alınamadı. Çevrimdışıysan indirilmiş bir dersi seç.':'Ders içeriği yükleniyor…'}</p>{courseFailed&&<button className="secondary" onClick={reloadCourse}>Yeniden dene</button>}</div>}
+     </div>
+   </section>
+ </>:
  view==='settings'?<Settings courses={courses} states={states} study={state} update={patch=>setState(old=>({...old,...patch}))}
- apply={applyBackup} ready={offlineReady} waiting={updateWorker} activeExam={Object.values(states).some(item=>item.exam&&!item.exam.finished)}/>:!course.units?<><h1>{course.title}</h1><p role="status">{courseFailed?'Ders içeriği alınamadı.':'Ders içeriği yükleniyor…'}</p>{courseFailed&&<button className="secondary" onClick={reloadCourse}>Yeniden dene</button>}</>:view==='unit'?<><p className="eyebrow">Ünite {unit}</p><h1>{u.title}</h1><p className="reading unit-goal">{u.goal}</p><div className="contents unit-contents">{u.modules.map(m=>row(m.n,m.title,()=>startLearn(m)))}</div><div className="unit-actions"><button className="primary" onClick={()=>go('learn',unit,state.resume[unit]||0)}>Konu anlatımı <Icon name="right"/></button><button className="secondary" onClick={()=>go('duo',0,0,1,{module:String(unit)})}>Adım adım pratik (+XP) <Icon name="right"/></button><button className="secondary" onClick={()=>go('test',unit)}>Soru bankası <Icon name="right"/></button><button className="text-action" onClick={()=>go('notes',unit)}>Sınav notları <Icon name="right"/></button></div></>:
+ apply={applyBackup} ready={offlineReady} waiting={updateWorker} activeExam={Object.values(states).some(item=>item.exam&&!item.exam.finished)}/>:!course.units?<><h1>{course.title}</h1><p role="status">{courseFailed?'Ders içeriği alınamadı.':'Ders içeriği yükleniyor…'}</p>{courseFailed&&<button className="secondary" onClick={reloadCourse}>Yeniden dene</button>}</>:view==='unit'?<><p className="eyebrow">Ünite {unit}</p><h1>{u.title}</h1><p className="reading unit-goal">{u.goal}</p><div className="contents unit-contents">{u.modules.map(m=>row(m.n,m.title,()=>startLearn(m), state.read[m.n] ? '✓ Okundu' : undefined))}</div><div className="unit-actions"><button className="primary" onClick={()=>go('learn',unit,state.resume[unit]||0)}>Konu anlatımı <Icon name="right"/></button><button className="secondary" onClick={()=>go('duo',0,0,1,{module:String(unit)})}>Adım adım pratik (+XP) <Icon name="right"/></button><button className="secondary" onClick={()=>go('test',unit)}>Soru bankası <Icon name="right"/></button><button className="text-action" onClick={()=>go('notes',unit)}>Sınav notları <Icon name="right"/></button></div></>:
  view==='examPractice'&&!page?<><p className="eyebrow">{course.title}</p><h1>Sınav benzeri sorular</h1>
    <p className="reading">2026–2027 güz ara sınavındaki soru biçimlerinden esinlenen ve final (5–8. ünite) benzeri soruları da içeren {course.examPractice?.length ?? 0} özgün soru.</p>
    <p className="source-note">Resmî vize kapsamı: 1–4. üniteler. Bu çalışma seti aynı soru biçimleriyle 1–8. üniteleri kapsar.</p>
@@ -281,7 +424,7 @@ export default function Academy(){
    <ExamSetup course={course} exam={exam} start={newExam} resume={()=>go('exam',0,exam?.index??0)}/>
    {!!state.examHistory?.length&&<section><h2 className="section-heading">Deneme geçmişi</h2>
      {state.examHistory.slice().reverse().map((item,i)=><button key={item.session} className="chapter-row" onClick={()=>go('result',0,0,1,{module:item.session})}>
-       <span className="chapter-num">{i+1}</span><span>{item.startedAt?new Date(item.startedAt).toLocaleDateString('tr-TR'):'Önceki deneme'} · {examScore(item,all).correct}/{item.ids.length} doğru</span><Icon name="right"/>
+       <span className="chapter-num">{i+1}</span><span className="chapter-title">{item.startedAt?new Date(item.startedAt).toLocaleDateString('tr-TR'):'Önceki deneme'} · {examScore(item,all).correct}/{item.ids.length} doğru</span><Icon name="right"/>
      </button>)}
    </section>}
  </>:
@@ -311,14 +454,31 @@ export default function Academy(){
    const pages=test?quizPages(target.bank):lessonPages(target);
    const found=pages.findIndex(page=>test?page.type==='question'&&page.q.module===module:page.type==='example'&&page.m.n===module);
    go(test?'test':'learn',target.n,Math.max(0,found));
- }}/>:view==='duo'?<DuoPractice course={course} unitNumber={route.module?Number(route.module):0} onExit={backToParent} onOpenLesson={(moduleId)=>{
+ }}/>:view==='duo'?<DuoPractice course={course} unitNumber={route.module?Number(route.module):0} onExit={backToParent} onStatsChange={setGamification} onOpenLesson={(moduleId)=>{
     const target=units.find(item=>item.modules.some(lesson=>lesson.n===moduleId));
     if(!target)return;
     const found=lessonPages(target).findIndex(p=>'m' in p&&p.m.n===moduleId);
     go('learn',target.n,Math.max(0,found));
   }}/>:view==='analysis'?<Analysis course={course} state={state}/>:view==='source'?<><h1>Kaynaklar</h1><p className="reading">{course.source??'Bu dersin resmî kaynak bilgisi henüz eklenmedi.'} Anlatımlar ve sorular özgündür; resmî sınav sorularının kopyası değildir.</p>{courseId==='python'?<p><a href="https://docs.python.org/3/">Python belgeleri</a> · <a href="https://peps.python.org/">PEP belgeleri</a> · <a href="https://packaging.python.org/">Paketleme rehberi</a></p>:courseId==='structures'?<p><a href="https://learn.microsoft.com/dotnet/csharp/">C# belgeleri</a> · <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic">.NET koleksiyonları</a></p>:null}</>:
  !page?<><h1>Bu liste boş.</h1><p>Test çözdükçe burada tekrar edebileceğin sorular yer alacak.</p><button className="text-action" onClick={()=>go('home',0)}>Ünitelere dön <Icon name="right"/></button></>:
- page.type==='lesson'?(()=>{const guide=getLessonGuide(courseId,page.m.n);return <><p className="eyebrow">{page.m.n} · {page.part+1}/3{courseId==='math'&&['5.5','6.5','8.5'].includes(page.m.n)?' · Ek çalışma':''}</p><h1>{page.m.title}</h1>{page.part===0&&<><div className="everyday"><span>{guide.tag} · Günümüzden örnek</span><p>{guide.modernExample}</p></div><GuideVisual kind={guide.visualKind}/></>}<article className="reading">{readableBlocks(page.m.paras[page.part]).map((p,j)=><p key={j}>{p}</p>)}</article>{page.part===2&&<><div className="steps-card"><h2>İlk Defa Görenler İçin 3 Adımlı Uygulama Rehberi</h2><div className="step-list">{guide.steps.map((st,idx)=><div className="step-item" key={st.title}><span className="step-num">{idx+1}</span><strong>{st.title}</strong><p>{st.detail}</p></div>)}</div></div><aside className="note"><strong>Aklında kalsın</strong><p>{page.m.note}</p></aside><div className="unit-actions"><button type="button" className="primary" onClick={()=>go('duo',0,0,1,{module:String(unit)})}>Duolingo Tarzı Pratiğe Başla (+XP) <Icon name="right"/></button></div></>}</>;})():
+ page.type==='lesson'?(()=>{
+   const guide=getLessonGuide(courseId,page.m.n);
+   return <LessonReader
+     key={`${courseId}-${page.m.n}-${page.part}`}
+     moduleItem={page.m}
+     part={page.part}
+     guide={guide}
+     unitQuestions={u?.bank ?? []}
+     unitNumber={unit}
+     reduceMotion={reduceMotion}
+     onCorrectMiniCheck={questionId => {
+       const { stats, awarded } = awardMiniCheck(courseId, questionId);
+       setGamification(stats);
+       return awarded;
+     }}
+     onStartDuo={unitNum => go('duo', 0, 0, 1, { module: String(unitNum) })}
+   />;
+ })():
  page.type==='example'?<><p className="eyebrow">{page.m.n} · Çözümlü örnek</p><h1>{page.m.title}</h1><Code lines={page.m.code}/><button className="text-action" onClick={()=>go('labs',0,0,1,{module:page.m.n})}>Dersin laboratuvarları <Icon name="right"/></button>{courseId==='structures'&&['4.2','4.4','4.5','7.3','7.6','8.2','8.5'].includes(page.m.n)&&<StudyVisual moduleId={page.m.n}/>}
  {courseId==='algorithms'&&['6.1','6.3','7.5'].includes(page.m.n)&&<StudyVisual moduleId={page.m.n==='7.5'?'7.3':'4.2'}/>}
  {hasConceptVisual(courseId,page.m.n)&&<ConceptVisual course={courseId} moduleId={page.m.n}/>}
@@ -327,9 +487,9 @@ export default function Academy(){
  <><div className="question-head"><p className="eyebrow">{isExam?'Karma deneme':view==='examPractice'?'Sınav benzeri · Ünite '+page.q.module.split('.')[0]:'Soru '+(index+1)}</p>{!isExam&&<button className={'icon-button '+(state.flags[page.q.id]?'flagged':'')} aria-label={state.flags[page.q.id]?'İşareti kaldır':'Daha sonra tekrar et'} aria-pressed={!!state.flags[page.q.id]} onClick={()=>setState(s=>({...s,flags:{...s.flags,[page.q.id]:!s.flags[page.q.id]}}))}><Icon name="star"/></button>}</div><h1 className="question-title">{page.q.kind==='Sınav benzeri'?page.q.q.split('\n')[0]:page.q.q}</h1>
  {page.q.kind==='Sınav benzeri'&&<Code lines={page.q.q.split('\n').slice(1)}/>} {page.q.exercise?<Exercise key={page.q.id} task={page.q.exercise} answer={typeof chosen==='string'?chosen:undefined}
      locked={isExam?!!exam?.finished:scope.current.logged} submit={answer}/>: <div className="options" role="group" aria-label="Cevap seçenekleri">{page.q.opts.map((o,j)=>{const status=answered?(reveal?(j===page.q.correct?'correct':j===chosen?'wrong':''):(j===chosen?'selected':'')):'';return <button key={j} className={'option '+status} disabled={isExam&&!!exam?.finished} aria-pressed={chosen===j} onClick={()=>answer(j)}><span className="letter">{letters[j]}</span><span>{o}</span>{status==='correct'&&<span className="answer-mark" aria-label="Doğru">✓</span>}{status==='wrong'&&<span className="answer-mark" aria-label="Yanlış">×</span>}</button>})}</div>}
-   {answered&&reveal&&<p className={'feedback '+(evaluate(page.q,chosen)?'good':'bad')} role="status">
-     {evaluate(page.q,chosen)?'Doğru cevap.':'Yanlış cevap.'}
-   </p>}
+   {answered&&reveal&&<motion.p initial={reduceMotion?false:{opacity:0,y:4}} animate={{opacity:1,y:0}} className={'feedback '+(evaluate(page.q,chosen)?'good':'bad')} role="status">
+     {evaluate(page.q,chosen)?'Doğru! Tam isabet.':'Aşağıdaki açıklamadan doğru cevabın nedenine bakalım.'}
+   </motion.p>}
    {view==='practice'&&answered&&!evaluate(page.q,chosen)&&<div className="unit-actions">
      <button className="secondary" onClick={()=>{
        const target=units.find(item=>item.modules.some(lesson=>lesson.n===page.q.module));
@@ -349,4 +509,3 @@ export default function Academy(){
  {page&&<footer className="page-nav"><div className="nav-inner"><button className="nav-button previous" onClick={()=>step(-1)} aria-label={index===0?'Geri dön: '+parentLabel:'Önceki sayfa'}><Icon name="left"/><span>{index===0?'Geri dön':'Önceki'}</span></button><span className="page-count" aria-label={'Sayfa '+(index+1)+' / '+pages.length}>{index+1} <span>/</span> {pages.length}</span><button className="nav-button next" onClick={()=>step(1)} aria-label={index===pages.length-1?(view==='learn'?'Teste geç':isExam?(exam?.finished?'Sonuç':'Denemeyi bitir'):'Tamam'):'Sonraki sayfa'}><span>{index===pages.length-1?(view==='learn'?'Teste geç':isExam?(exam?.finished?'Sonuç':'Bitir'):'Tamam'):'Sonraki'}</span><Icon name="right"/></button></div></footer>}
  </div>
 }
-
