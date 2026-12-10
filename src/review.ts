@@ -114,6 +114,7 @@ export function updateCard(previous: CardReview | undefined, remembered: boolean
 export const cardDue = (review?: CardReview) => review ? dayOf(review.at) + REVIEW_DAYS[review.level] : 0;
 
 export function hintFor(course: Course, question: Question) {
+  if (question.hint) return question.hint;
   const module = course.units?.flatMap(unit => unit.modules).find(item => item.n === question.module);
   return module ? 'İlgili kavram: ' + module.title + '. Girdiyle beklenen sonuç arasındaki ilişkiyi düşün.' : '';
 }

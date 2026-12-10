@@ -33,8 +33,8 @@ test('all courses add exactly forty distinct, gradeable original exercises', () 
     const bank = course.units.flatMap(unit => unit.bank);
     const additions = bank.filter(question => question.exercise);
     assert.equal(additions.length, 40);
-    assert.equal(bank.length, 280);
-    assert.equal(new Set(bank.map(q => q.id)).size, 280);
+    assert.equal(bank.length, 405);
+    assert.equal(new Set(bank.map(q => q.id)).size, 405);
     for (const q of additions) {
       assert.ok(validExercise(q.exercise));
       assert.ok(evaluate(q, sampleAnswer(q)));

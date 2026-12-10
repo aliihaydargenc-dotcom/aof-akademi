@@ -48,6 +48,7 @@ export function createExam(units: Unit[], config: ExamSettings, wrong: Record<st
     if (question.exercise) return question;
     const order = shuffle(question.opts.map((_, index) => index), random);
     return { ...question, opts: order.map(index => question.opts[index]), correct: order.indexOf(question.correct),
+      wrongReasons: question.wrongReasons ? order.map(index => question.wrongReasons![index]) : undefined,
       originalOptions: order };
   });
   return {

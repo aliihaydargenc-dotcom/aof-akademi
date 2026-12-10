@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import type { Course, Question, Unit } from './types';
 import { evaluate, type Answer } from './assessment';
 import { Exercise } from './Exercise';
+import { choiceOrder } from './choice-order';
 import { getLessonGuide } from './data/lesson-guides';
 import { GuideVisual } from './GuideVisuals';
 import { awardXp, getLevelInfo, loadGamification, type GamificationStats } from './gamification';
@@ -204,7 +205,8 @@ export function DuoPractice({
               />
             ) : (
               <div className="duo-tiles" role="group" aria-label="Cevap seçenekleri">
-                {current.opts.map((opt, idx) => {
+                {choiceOrder(current, `${course.id}:duo:${roundSeed}`).map((idx, displayIndex) => {
+                  const opt = current.opts[idx];
                   let cls = 'duo-tile';
                   if (answered !== undefined) {
                     if (idx === current.correct) cls += ' correct';
@@ -218,7 +220,7 @@ export function DuoPractice({
                       disabled={answered !== undefined}
                       onClick={() => submit(idx)}
                     >
-                      <span className="tile-key">{idx + 1}</span>
+                      <span className="tile-key">{displayIndex + 1}</span>
                       <span>{opt}</span>
                     </button>
                   );

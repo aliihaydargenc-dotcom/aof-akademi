@@ -116,7 +116,7 @@
         "id": "1-3",
         "module": "1.1",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nGirdiyle çıktı arasındaki ilişkiyi yaklaşık temsil eden matematiksel yapıdır. Öğrenme, model parametrelerinin uyarlanmasını sağlayabilir.",
+        "q": "Hangi kavram açıklanmaktadır?\nGirdiyle çıktı arasındaki ilişkiyi yaklaşık temsil eden matematiksel yapıdır. Öğrenme, bu yapının parametrelerinin uyarlanmasını sağlayabilir.",
         "opts": [
           "Veri",
           "Genelleme",
@@ -621,7 +621,7 @@
         "id": "2-1",
         "module": "2.1",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nDoğru veya yanlış olduğu belirlenebilen bildirim cümlesidir. Soru ve emir cümleleri tek başına önerme değildir.",
+        "q": "Hangi kavram açıklanmaktadır?\nDoğru veya yanlış olduğu belirlenebilen bildirim cümlesidir. Soru ve emir cümleleri tek başına bu türden sayılmaz.",
         "opts": [
           "Değilleme (¬p)",
           "Ve bağlacı (∧)",
@@ -1336,7 +1336,7 @@
         "id": "3-13",
         "module": "3.3",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nDoğru üzerindeki değişim oranı m=(y₂−y₁)/(x₂−x₁)'dir. x farkı sıfır olan dikey doğruda sonlu eğim tanımlanmaz.",
+        "q": "Hangi kavram açıklanmaktadır?\nDoğru üzerindeki değişim oranı m=(y₂−y₁)/(x₂−x₁)'dir. x farkı sıfır olan dikey doğruda bu değer sonlu olarak tanımlanmaz.",
         "opts": [
           "Ters fonksiyon",
           "Doğru orantı",
@@ -1691,7 +1691,7 @@
         "id": "4-1",
         "module": "4.1",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nTek sayısal büyüklüğü temsil eder. Bir vektörü skalerle çarpmak her bileşeni aynı sayıyla çarpar.",
+        "q": "Hangi kavram açıklanmaktadır?\nTek sayısal büyüklüğü temsil eder. Bir vektörü bu nicelikle çarpmak her bileşeni aynı sayıyla çarpar.",
         "opts": [
           "Vektör",
           "Sütun vektörü",

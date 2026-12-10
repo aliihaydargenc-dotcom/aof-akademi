@@ -1,28 +1,28 @@
-# AÖF Akademi
+# AÖF Akademi — Program 2216 Çalışma Platformu (v2.3 kalite revizyonu)
 
-Açıköğretim öğrencileri için özgün Türkçe ders anlatımı, uygulama ve sınav hazırlığı. Beş ders, 40 ünite, 220 alt konu ve 1.480 soru. Genel soru bankasında 1.400, Sınav benzeri sorular alanında 80 özgün soru bulunur. Her derste en az dört interaktif laboratuvar bulunur.
+Anadolu Üniversitesi AÖF **Yapay Zekâ Destekli Kodlama** (Program 2216, 2026–2027) 1. yarıyıl 5 dersi (`YZE105U`, `BİL113U`, `BİL207U`, `YZE103U`, `YZE101U`) için Next.js 16 + React 19 + TypeScript tabanlı etkileşimli çalışma ve final deneme platformu.
 
-Konu anlatımı ve denemelerin yanında kişisel tekrar, çalışma analizi, bilgi kartları ve kavram haritası bulunur. Öğrenci kayıtları tarayıcıda tutulur. Üretim sürümünde seçilen dersler çevrimdışı indirilebilir ve öğrenci kayıtları JSON dosyasıyla cihazlar arasında taşınabilir.
+## v2.3 kalite revizyonu
 
-## Geliştirme
+- Soru bankası, tekrar, Duo ve mini kontrol şıkları kayıt indekslerini değiştirmeden karıştırılır.
+- Tam akademik doğrulama ve tarayıcı testleri tamamlanmadı. Sonuçlar için `docs/V23_QUALITY_REPORT.md`.
 
-Node.js 22 gerekir.
+## v2.2 Üzerinden Korunanlar
 
-```sh
+- **2.145 Soruluk Birleşik Havuz:** Her ders için 429 soru (`240` temel banka + `40` etkileşimli egzersiz + `24` sınav benzeri + `5` `fin-*` + `120` yeni Ünite 5–8 final sorusu).
+- **25 Final Denemesi (5 Ders × 5 Deneme):** Her biri 20 soruluk, 30 dakikalık, `-0.25` net cezalı, yalnızca 5 şıklı çoktan seçmeli; ders başına **100/100 benzersiz soru**, **6 `temel` / 9 `orta` / 5 `ileri`** zorluk dengesi ve deterministik şık + `wrongReasons` karıştırması.
+- **44 Doğrulanmış Kaynak:** `docs/SOURCE_REGISTRY.json` ve `src/data/source-registry.ts` içinde HTTP 200 ile doğrulanmış resmi Anadolu Üniversitesi ve akademik referanslar.
+- **Tam Çevrimdışı / Yedekleme Desteği:** Tüm yeni sorular `courses.ts` içinde `units[i].bank` havuzuna entegre edilerek yanlışlar, yıldızlananlar, aralıklı tekrar, ustalık ve JSON yedekleme/geri yükleme ile uyumlu hale getirildi.
+
+## Kurulum ve Doğrulama
+
+```bash
 npm ci
-npm run dev
-npm test
 npm run typecheck
+npm test
 npm run audit:content
-python3 scripts/check-python.py
+python3 scripts/verify-final-bank.py
 npm run build
-npm start
 ```
 
-Üretim sunucusu açıkken Playwright ile `npm run test:browser`, `npm run test:exam` ve `npm run test:offline` çalıştırılır. Tarayıcı test aracını uygulamanın dışında sağlayabilirsin. `PLAYWRIGHT_MODULE` ve `CHROMIUM_BIN` değişkenleri mevcut bir kurulumun yolunu alır. `AOF_URL` varsayılanı `http://127.0.0.1:3000` değeridir.
-
-Matematik 5–8. ünite anlatımları resmî kitap kapsamı incelenerek güncellendi. Her dersin Sınav benzeri sorular alanı, ara sınav soru biçimleriyle sekiz üniteyi çalıştırır. Çıkmış sorulara eKampüs bağlantısından veya cihazındaki PDF’yi açarak ulaşabilirsin. Deneme profilleri kişisel alıştırma ayarlarıdır. Serbest Python çalıştırma güvenli izolasyon sağlanana kadar kapalı. Çalışma analizi, soru türüne göre ipucusuz ilk girişimleri ve hâkimiyet durumunu gösterir.
-
-[Öğrenci rehberi](docs/USER_GUIDE.md) · [Mimari](docs/ARCHITECTURE.md) · [Faz raporu](docs/PHASE_REPORT.md) · [Test raporu](docs/TEST_REPORT.md) · [İçerik denetimi ve resmî kaynaklar](docs/CONTENT_AUDIT.md)
-
-Firefox veya WebKit için kurulu Playwright motorunu `AOF_BROWSER=firefox` ya da `AOF_BROWSER=webkit` ile seç. Bu ayar `test:browser`, `test:exam` ve `test:offline` komutlarında geçerlidir.
+Detaylı raporlar için `docs/` dizinine bakabilirsiniz.

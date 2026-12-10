@@ -1,0 +1,256 @@
+TAP version 13
+# Subtest: backup round trip, idempotent import and explicit malformed input rejection
+ok 1 - backup round trip, idempotent import and explicit malformed input rejection
+  ---
+  duration_ms: 29.321746
+  type: 'test'
+  ...
+# Subtest: reset tombstones prevent old history resurrection and active exam conflicts stay separate
+ok 2 - reset tombstones prevent old history resurrection and active exam conflicts stay separate
+  ---
+  duration_ms: 0.685357
+  type: 'test'
+  ...
+# Subtest: display permutation is stable and canonical answer/reasons stay aligned
+ok 3 - display permutation is stable and canonical answer/reasons stay aligned
+  ---
+  duration_ms: 2.835697
+  type: 'test'
+  ...
+# Subtest: exam snapshots and relative option questions are never permuted
+ok 4 - exam snapshots and relative option questions are never permuted
+  ---
+  duration_ms: 0.248109
+  type: 'test'
+  ...
+# Subtest: correct option is not systematically displayed first
+ok 5 - correct option is not systematically displayed first
+  ---
+  duration_ms: 9.006159
+  type: 'test'
+  ...
+# Subtest: all 600 new questions retain the answer text and each course uses all displayed positions
+ok 6 - all 600 new questions retain the answer text and each course uses all displayed positions
+  ---
+  duration_ms: 58.015793
+  type: 'test'
+  ...
+# Subtest: concept graph covers the curriculum, crosses courses and has a valid prerequisite DAG
+ok 7 - concept graph covers the curriculum, crosses courses and has a valid prerequisite DAG
+  ---
+  duration_ms: 1.743146
+  type: 'test'
+  ...
+# Subtest: reviewed vize-style questions keep their answer keys and span eight units per course
+ok 8 - reviewed vize-style questions keep their answer keys and span eight units per course
+  ---
+  duration_ms: 3.536238
+  type: 'test'
+  ...
+# Subtest: configured exam samples twenty distinct questions, shuffles keys, freezes contents and round trips
+ok 9 - configured exam samples twenty distinct questions, shuffles keys, freezes contents and round trips
+  ---
+  duration_ms: 7.214796
+  type: 'test'
+  ...
+# Subtest: all courses add exactly forty distinct, gradeable original exercises
+ok 10 - all courses add exactly forty distinct, gradeable original exercises
+  ---
+  duration_ms: 5.597767
+  type: 'test'
+  ...
+# Subtest: numeric exercises allow decimal comma and reject blank or unrelated answers
+ok 11 - numeric exercises allow decimal comma and reject blank or unrelated answers
+  ---
+  duration_ms: 0.29672
+  type: 'test'
+  ...
+# Subtest: all 25 final presets have 20 strict 5-option MCQs, 100% course uniqueness, 6/9/5 difficulty, and full unit coverage
+ok 12 - all 25 final presets have 20 strict 5-option MCQs, 100% course uniqueness, 6/9/5 difficulty, and full unit coverage
+  ---
+  duration_ms: 41.410008
+  type: 'test'
+  ...
+# Subtest: all 600 new questions and 25 fin-* questions are integrated into courses.ts unit banks and survive backup/restore
+ok 13 - all 600 new questions and 25 fin-* questions are integrated into courses.ts unit banks and survive backup/restore
+  ---
+  duration_ms: 3.856904
+  type: 'test'
+  ...
+# Subtest: mini checks award XP once per course question and retain legacy XP
+ok 14 - mini checks award XP once per course question and retain legacy XP
+  ---
+  duration_ms: 2.463165
+  type: 'test'
+  ...
+# Subtest: every lab has a concept and reacts deterministically to at least one changed input
+ok 15 - every lab has a concept and reacts deterministically to at least one changed input
+  ---
+  duration_ms: 7.148808
+  type: 'test'
+  ...
+# Subtest: numeric, simulation and domain edge cases
+ok 16 - numeric, simulation and domain edge cases
+  ---
+  duration_ms: 0.650105
+  type: 'test'
+  ...
+# Subtest: every module across all five courses has a 3-step beginner guide and 2026 example, and examPractice includes 24 questions per course
+ok 17 - every module across all five courses has a 3-step beginner guide and 2026 example, and examPractice includes 24 questions per course
+  ---
+  duration_ms: 2.206734
+  type: 'test'
+  ...
+# Subtest: complete curriculum and unique questions
+ok 18 - complete curriculum and unique questions
+  ---
+  duration_ms: 3.055254
+  type: 'test'
+  ...
+# Subtest: reader page sequence preserves every lesson and example
+ok 19 - reader page sequence preserves every lesson and example
+  ---
+  duration_ms: 0.322759
+  type: 'test'
+  ...
+# Subtest: wrong answers are removed after correction
+ok 20 - wrong answers are removed after correction
+  ---
+  duration_ms: 0.203643
+  type: 'test'
+  ...
+# Subtest: exam samples 20 distinct questions across eight units
+ok 21 - exam samples 20 distinct questions across eight units
+  ---
+  duration_ms: 2.322221
+  type: 'test'
+  ...
+# Subtest: text splitting preserves original content
+ok 22 - text splitting preserves original content
+  ---
+  duration_ms: 17.291388
+  type: 'test'
+  ...
+# Subtest: data structures: eight units, 41 modules and 240 valid questions
+ok 23 - data structures: eight units, 41 modules and 240 valid questions
+  ---
+  duration_ms: 5.348497
+  type: 'test'
+  ...
+# Subtest: per-course storage keys preserve original Python records
+ok 24 - per-course storage keys preserve original Python records
+  ---
+  duration_ms: 0.217543
+  type: 'test'
+  ...
+# Subtest: same question IDs and exams stay isolated across courses
+ok 25 - same question IDs and exams stay isolated across courses
+  ---
+  duration_ms: 0.455837
+  type: 'test'
+  ...
+# Subtest: structures exam and lesson pages
+ok 26 - structures exam and lesson pages
+  ---
+  duration_ms: 0.680459
+  type: 'test'
+  ...
+# Subtest: expanded content: each new topic has five unique questions and old indices are preserved
+ok 27 - expanded content: each new topic has five unique questions and old indices are preserved
+  ---
+  duration_ms: 1.627785
+  type: 'test'
+  ...
+# Subtest: algorithms complete curriculum, valid questions and exam
+ok 28 - algorithms complete curriculum, valid questions and exam
+  ---
+  duration_ms: 1.930905
+  type: 'test'
+  ...
+# Subtest: math complete curriculum, valid questions and exam
+ok 29 - math complete curriculum, valid questions and exam
+  ---
+  duration_ms: 1.831448
+  type: 'test'
+  ...
+# Subtest: ai complete curriculum, valid questions and exam
+ok 30 - ai complete curriculum, valid questions and exam
+  ---
+  duration_ms: 1.42865
+  type: 'test'
+  ...
+# Subtest: all five courses have separate persistent keys
+ok 31 - all five courses have separate persistent keys
+  ---
+  duration_ms: 0.112988
+  type: 'test'
+  ...
+# Subtest: Python original question and topic indices retained
+ok 32 - Python original question and topic indices retained
+  ---
+  duration_ms: 0.55269
+  type: 'test'
+  ...
+# Subtest: math units 5–8 retain module numbers and identify supplementary sections
+ok 33 - math units 5–8 retain module numbers and identify supplementary sections
+  ---
+  duration_ms: 2.168578
+  type: 'test'
+  ...
+# Subtest: legacy records preserve answers, bookmarks, reading and exams without inventing events
+ok 34 - legacy records preserve answers, bookmarks, reading and exams without inventing events
+  ---
+  duration_ms: 1.912278
+  type: 'test'
+  ...
+# Subtest: attempt log is idempotent and keeps wrong-to-right evidence
+ok 35 - attempt log is idempotent and keeps wrong-to-right evidence
+  ---
+  duration_ms: 0.536245
+  type: 'test'
+  ...
+# Subtest: deep link round trips and invalid unit uses course home
+ok 36 - deep link round trips and invalid unit uses course home
+  ---
+  duration_ms: 0.441976
+  type: 'test'
+  ...
+# Subtest: completed legacy exam is preserved in history exactly once
+ok 37 - completed legacy exam is preserved in history exactly once
+  ---
+  duration_ms: 0.403208
+  type: 'test'
+  ...
+# Subtest: review schedule preserves due dates across same day, missed days and wrong attempts
+ok 38 - review schedule preserves due dates across same day, missed days and wrong attempts
+  ---
+  duration_ms: 1.033554
+  type: 'test'
+  ...
+# Subtest: mastery requires distinct questions and sessions
+ok 39 - mastery requires distinct questions and sessions
+  ---
+  duration_ms: 0.529766
+  type: 'test'
+  ...
+# Subtest: review plan is deterministic, course-scoped and respects unit filters
+ok 40 - review plan is deterministic, course-scoped and respects unit filters
+  ---
+  duration_ms: 2.286403
+  type: 'test'
+  ...
+# Subtest: mastery measures each format using distinct, unassisted first answers
+ok 41 - mastery measures each format using distinct, unassisted first answers
+  ---
+  duration_ms: 8.535445
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 470.125691

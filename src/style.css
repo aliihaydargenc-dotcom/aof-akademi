@@ -415,3 +415,42 @@
   .duo-shell .order-actions{grid-column:1 / -1;flex-wrap:wrap}
   .duo-shell .order-actions .order-btn{min-height:44px;margin:0}
 }
+
+/* Final Presets, Source Transparency & Wrong-Option Reasons */
+.final-presets-section { margin-bottom: 28px; }
+.final-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.final-preset-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  align-content: space-between;
+}
+.final-preset-card strong { font-size: 15px; color: var(--ink); line-height: 1.35; }
+.final-preset-card p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+.final-preset-card button { width: 100%; margin-top: 4px; }
+
+.source-transparency { margin-top: 14px; }
+.source-mini-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5; }
+.source-registry-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.source-registry-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.source-registry-item strong { display: block; font-size: 15px; margin-bottom: 3px; }
+.source-registry-item small { display: block; font-size: 12.5px; color: var(--muted); }
+.wrong-reasons { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }

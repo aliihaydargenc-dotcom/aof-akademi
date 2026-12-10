@@ -133,7 +133,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
       }
       if (phase >= 4) {
         await button('Ana sayfaya dön').click();
-        await tool('Karma Deneme').click();
+        await tool('Final & Karma Denemeler').click();
         await button('Yeni deneme').click();
         await page.locator(".question-title").waitFor();
         await take('deneme');
@@ -177,13 +177,14 @@ const phase = Number(process.env.AOF_PHASE || 6);
         await page.getByText('Sınav benzeri · Ünite 8', { exact: true }).waitFor();
         const choices = page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button');
         assert.equal(await choices.count(), 5);
-        await choices.nth(3).click();
+        const correctIntegralChoice = choices.filter({has: page.getByText('10', {exact: true})});
+        await correctIntegralChoice.click();
         await page.locator('.feedback.good[role=status]').waitFor();
         await button('Sonraki sayfa').click();
         await page.reload({ waitUntil: 'domcontentloaded' });
         await heading(/geometrik alan/).waitFor();
         await button('Önceki sayfa').click();
-        assert.equal(await choices.nth(3).getAttribute('aria-pressed'), 'true');
+        assert.equal(await correctIntegralChoice.getAttribute('aria-pressed'), 'true');
         await button('Sonraki sayfa').click();
         await button('Sonraki sayfa').click();
         await heading(/sağlayan f/).waitFor();

@@ -1,0 +1,66 @@
+{
+  "summary": [
+    {
+      "course": "Python ile Programlama",
+      "units": 8,
+      "modules": 59,
+      "questions": 429,
+      "examPractice": 24,
+      "additions": 40,
+      "supplementary": 0,
+      "cards": 59,
+      "labs": 5,
+      "source": "Anadolu Üniversitesi AÖF, Python ile Programlama, Doç. Dr. Özer Çelik, Mayıs 2026. E-ISBN 978-975-06-4741-3."
+    },
+    {
+      "course": "Algoritmalar",
+      "units": 8,
+      "modules": 40,
+      "questions": 429,
+      "examPractice": 24,
+      "additions": 40,
+      "supplementary": 0,
+      "cards": 40,
+      "labs": 4,
+      "source": "Anadolu Üniversitesi AÖF, Algoritmalar, Eylül 2022. E-ISBN 978-975-06-4354-5. Sekiz ünite kapsamı kitabın içindekiler bölümünden kontrol edildi; açıklamalar ve soru senaryoları özgündür."
+    },
+    {
+      "course": "Veri Yapıları",
+      "units": 8,
+      "modules": 41,
+      "questions": 429,
+      "examPractice": 24,
+      "additions": 40,
+      "supplementary": 0,
+      "cards": 41,
+      "labs": 4,
+      "source": "Anadolu Üniversitesi AÖF, Veri Yapıları, editör Dr. Öğr. Üyesi Mesut Aydemir, Mayıs 2022. E-ISBN 978-975-06-4362-0."
+    },
+    {
+      "course": "Yapay Zekâ için Matematik",
+      "units": 8,
+      "modules": 40,
+      "questions": 429,
+      "examPractice": 24,
+      "additions": 40,
+      "supplementary": 42,
+      "cards": 40,
+      "labs": 6,
+      "source": "Anadolu Üniversitesi AÖF, Yapay Zekâ İçin Matematik, editörler Prof. Dr. Gözde Özkan Tükel ve Prof. Dr. Tunahan Turhan, 2026. Sekiz ünitenin kitap kapsamı incelendi. Öğrenme notları ve sorular özgündür."
+    },
+    {
+      "course": "Yapay Zekâya Giriş",
+      "units": 8,
+      "modules": 40,
+      "questions": 429,
+      "examPractice": 24,
+      "additions": 40,
+      "supplementary": 0,
+      "cards": 40,
+      "labs": 4,
+      "source": "Anadolu Üniversitesi AÖF, Yapay Zekâya Giriş, Dr. Melike Palsü Kurt, Mayıs 2026. E-ISBN 978-975-06-4737-6. Sekiz ünite kapsamı kitabın içindekiler bölümünden kontrol edildi; anlatım ve sorular özgündür."
+    }
+  ],
+  "explanationKeys": 800,
+  "errors": []
+}

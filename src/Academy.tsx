@@ -11,6 +11,7 @@ import { evaluate, sampleAnswer, type Answer } from './assessment';
 import { createExam, type ExamSettings } from './exams';
 import { ExamSetup, ExamPalette } from './ExamSetup';
 import { Exercise } from './Exercise';
+import { choiceOrder } from './choice-order';
 import { hintFor, dayOf, lastReview } from './review';
 import { Analysis } from './Analysis';
 import { loadProgress, logAnswer, persistProgress, replaceProgress } from './progress';
@@ -19,13 +20,15 @@ import { getLessonGuide } from './data/lesson-guides';
 import { DuoPractice } from './DuoPractice';
 import { LessonReader } from './LessonReader';
 import { awardMiniCheck, awardXp, emptyGamification, getLevelInfo, loadGamification, type GamificationStats } from './gamification';
+import { getFinalExamPresets } from './data/final-exams';
+import { SOURCE_REGISTRY, sourcesForCourse } from './data/source-registry';
 const Settings = dynamic(() => import('./Settings').then(mod => mod.Settings));
 const ConceptMap = dynamic(() => import('./ConceptMap').then(mod => mod.ConceptMap));
 const Review = dynamic(() => import('./Review').then(mod => mod.Review));
 const Labs = dynamic(() => loadLabs().then(mod => mod.Labs), { loading: () => <p role="status">Laboratuvar yükleniyor…</p> });
 const StudyVisual = dynamic(() => import('./StudyVisual').then(mod => mod.StudyVisual));
 const ConceptVisual = dynamic(() => import('./ConceptVisual').then(mod => mod.ConceptVisual));
-import type {Module,Page,Route,StudyState,Unit,View} from './types';
+import type {FinalExamPreset,Module,Page,Route,StudyState,Unit,View} from './types';
 import {initial,lessonPages,quizPages,examScore,updateCourseState} from './model';
 const EMPTY:Unit[]=[]; const letters='ABCDE';
 
@@ -120,6 +123,7 @@ export default function Academy(){
  const course=courses.find(c=>c.id===courseId)||courses[0];
  const units=course.units??EMPTY;
  const all=useMemo(()=>[...units.flatMap(u=>u.bank), ...course.examPractice ?? []],[units,course.examPractice]);
+ const finalPresets = useMemo(() => getFinalExamPresets(course), [course]);
  const state=states[courseId]??initial();
  const reduceMotion=systemReduceMotion||state.reduceMotion;
  function setState(update: StudyState | ((s: StudyState) => StudyState)) {
@@ -145,6 +149,7 @@ export default function Academy(){
  const pages=useMemo<Page[]>(()=>view==='learn'&&u?lessonPages(u):view==='notes'&&u?u.modules.map(m=>({type:'note' as const,m})):view==='test'&&u?quizPages(u.bank):view==='examPractice'?quizPages(practiceQuestions):view==='practice'?quizPages(route.ids?.flatMap(id => all.find(q=>q.id===id)??[])??[]):view==='wrong'?quizPages(all.filter(q=>route.ids ? route.ids.includes(q.id) : state.wrong[q.id])):view==='flags'?quizPages(all.filter(q=>route.ids ? route.ids.includes(q.id) : state.flags[q.id])):view==='exam'&&exam?quizPages(exam.questions??exam.ids.flatMap(id=>all.find(q=>q.id===id)??[])):[],[view,u,state.wrong,state.flags,route.ids,exam?.ids,exam?.questions,all,practiceQuestions]);
  const index = Math.min(routeIndex, Math.max(0, pages.length - 1));
  const page=pages[index], isExam=view==='exam', reveal=!isExam||exam?.finished, question=page?.type==='question'?page.q:undefined;
+ const optionOrder=question?choiceOrder(question,`${courseId}:${view}`,isExam):[];
  function go(v:View,n=unit,j=0,d=1,extra:Pick<Route,'ids'|'module'|'until'>={}){setMenu(false);navigate(courseId,{view:v,unit:n,index:j,dir:d,...extra});if(v==='learn'||v==='test')setState(s=>({...s,last:{view:v,unit:n,index:j},resume:v==='learn'?{...s.resume,[n]:j}:s.resume}));}
  function openExamPractice(scope: string) {
    studySession.current = crypto.randomUUID();
@@ -163,6 +168,31 @@ export default function Academy(){
    } catch (error) {
      return error instanceof Error ? error.message : 'Deneme başlatılamadı.';
    }
+ }
+ function startPresetExam(preset: FinalExamPreset) {
+   if (state.exam && !state.exam.finished && !window.confirm('Açık deneme yerine bu final denemesi başlatılsın mı?')) return;
+   const now = Date.now();
+   const draft = {
+     session: crypto.randomUUID(),
+     ids: preset.questions.map(q => q.id),
+     questions: preset.questions,
+     answers: {},
+     finished: false,
+     index: 0,
+     marked: {},
+     config: {
+       profile: 'final' as const,
+       units: units.map(item => item.n),
+       count: preset.questions.length,
+       minutes: preset.minutes,
+       penalty: preset.penalty,
+     },
+     startedAt: now,
+     deadline: now + preset.minutes * 60_000,
+     version: 2,
+   };
+   setState(s => ({ ...s, exam: draft }));
+   go('exam', 0);
  }
  function selectExamPage(page: number) {
    if (!exam?.finished) setState(s => s.exam ? { ...s, exam: { ...s.exam, index: page } } : s);
@@ -290,6 +320,8 @@ export default function Academy(){
  );
  const courseProgressPct = totalModules > 0 ? Math.round((readModulesCount / totalModules) * 100) : 0;
  const levelInfo = getLevelInfo(gamification.xp);
+ const questionSource = question?.sourceId ? SOURCE_REGISTRY.find(s => s.id === question.sourceId) : undefined;
+ const courseSources = useMemo(() => sourcesForCourse(courseId), [courseId]);
 
  const row=(num:string,title:string,fn:()=>void,badge?:string)=><button className="chapter-row" key={num} onClick={fn}><span className="chapter-num">{num}</span><span className="chapter-title">{title}</span>{badge&&<span className="chapter-badge">{badge}</span>}<Icon name="right"/></button>;
  return <div className={'app '+(page?'has-page':'')} data-course={courseId}>
@@ -313,7 +345,7 @@ export default function Academy(){
  <motion.div key={courseId+'-'+view+'-'+unit+'-'+index} className="sheet" initial={!hydrated||reduceMotion?false:{opacity:0,x:dir<0?-18:18}} animate={{opacity:1,x:0}} transition={{duration:reduceMotion?0:0.2,ease:[0.2,0.7,0.25,1]}}>
  {!hydrated&&view!=='home'?<p role="status">Çalışma kayıtları yükleniyor…</p>:view==='home'?<>
    <aside className="course-sidebar">
-     <span className="eyebrow">Yapay Zekâ ile Programlama</span>
+     <span className="eyebrow">Yapay Zekâ Destekli Kodlama</span>
      <h2 className="course-heading">Dersler</h2>
      <nav className="course-list" aria-label="Dersler">
        {courses.map(c=>{
@@ -365,6 +397,11 @@ export default function Academy(){
              <strong>Adım Adım Pratik</strong>
              <small>Can, kombo ve görsel ipuçlarıyla eğlenceli tekrar</small>
            </button>
+           <button className="tool-card" onClick={()=>go('examIntro',0)}>
+             <span className="tool-icon" aria-hidden="true">⏱️</span>
+             <strong>Final &amp; Karma Denemeler</strong>
+             <small>5 özgün final simülasyonu (20 soru · 30 dk)</small>
+           </button>
            <button className="tool-card" onClick={()=>go('review',0)}>
              <span className="tool-icon" aria-hidden="true">🧠</span>
              <strong>Kişisel Çalışma</strong>
@@ -385,11 +422,6 @@ export default function Academy(){
              <strong>Sınav Benzeri Sorular</strong>
              <small>{course.examPractice.length} özgün vize &amp; final tarzı soru</small>
            </button>}
-           <button className="tool-card" onClick={()=>go('examIntro',0)}>
-             <span className="tool-icon" aria-hidden="true">⏱️</span>
-             <strong>Karma Deneme</strong>
-             <small>Süreli gerçek sınav simülasyonu</small>
-           </button>
            <button className="tool-card" onClick={()=>go('analysis',0)}>
              <span className="tool-icon" aria-hidden="true">📊</span>
              <strong>Çalışma Analizi</strong>
@@ -415,6 +447,23 @@ export default function Academy(){
    <PastExam/>
  </>:
  view==='examIntro'?<>
+   {!!finalPresets.length && (
+     <section className="final-presets-section">
+       <p className="eyebrow">2026–2027 Dönem Sonu Hazırlık</p>
+       <h2 className="section-heading">5 Özgün Final Denemesi (20 Soru · 30 Dk · −0,25 Net)</h2>
+       <div className="final-presets-grid">
+         {finalPresets.map(preset => (
+           <div key={preset.id} className="final-preset-card">
+             <strong>{preset.title}</strong>
+             <p>{preset.focus}</p>
+             <button type="button" className="primary" onClick={() => startPresetExam(preset)}>
+               Denemeyi Başlat
+             </button>
+           </div>
+         ))}
+       </div>
+     </section>
+   )}
    {!!state.examDrafts?.length&&<section><h2 className="section-heading">Aktarılan açık denemeler</h2>
    {state.examDrafts.map((item,i)=><button key={i} className="secondary" onClick={()=>{
      setState(old=>({...old,exam:item,examDrafts:[...old.examDrafts?.filter(draft=>draft!==item)??[],...old.exam&&!old.exam.finished?[old.exam]:[]]}));
@@ -459,12 +508,29 @@ export default function Academy(){
     if(!target)return;
     const found=lessonPages(target).findIndex(p=>'m' in p&&p.m.n===moduleId);
     go('learn',target.n,Math.max(0,found));
-  }}/>:view==='analysis'?<Analysis course={course} state={state}/>:view==='source'?<><h1>Kaynaklar</h1><p className="reading">{course.source??'Bu dersin resmî kaynak bilgisi henüz eklenmedi.'} Anlatımlar ve sorular özgündür; resmî sınav sorularının kopyası değildir.</p>{courseId==='python'?<p><a href="https://docs.python.org/3/">Python belgeleri</a> · <a href="https://peps.python.org/">PEP belgeleri</a> · <a href="https://packaging.python.org/">Paketleme rehberi</a></p>:courseId==='structures'?<p><a href="https://learn.microsoft.com/dotnet/csharp/">C# belgeleri</a> · <a href="https://learn.microsoft.com/dotnet/api/system.collections.generic">.NET koleksiyonları</a></p>:null}</>:
+  }}/>:view==='analysis'?<Analysis course={course} state={state}/>:view==='source'?<>
+   <p className="eyebrow">Akademik Şeffaflık</p>
+   <h1>Kaynaklar ve Doğrulama</h1>
+   <p className="reading">{course.source??'Bu dersin resmî kaynak bilgisi henüz eklenmedi.'} Anlatımlar ve sorular özgün çalışma sorularıdır; resmî sınav sorularının kopyası değildir.</p>
+   <h2 className="section-heading">Doğrulanmış A ve B Seviyesi Kaynaklar</h2>
+   <ul className="source-registry-list">
+     {courseSources.map(src => (
+       <li key={src.id} className="source-registry-item">
+         <div>
+           <strong><a href={src.url} target="_blank" rel="noreferrer">{src.title}</a></strong>
+           <small>{src.institution} · {src.tier} Seviyesi · Ünite {src.units} · Güncelleme: {src.updatedAt}</small>
+         </div>
+         <span className="chapter-badge">{src.status === 'verified' ? 'Doğrulandı' : 'Kısmi'}</span>
+       </li>
+     ))}
+   </ul>
+ </>:
  !page?<><h1>Bu liste boş.</h1><p>Test çözdükçe burada tekrar edebileceğin sorular yer alacak.</p><button className="text-action" onClick={()=>go('home',0)}>Ünitelere dön <Icon name="right"/></button></>:
  page.type==='lesson'?(()=>{
    const guide=getLessonGuide(courseId,page.m.n);
    return <LessonReader
      key={`${courseId}-${page.m.n}-${page.part}`}
+     courseId={courseId}
      moduleItem={page.m}
      part={page.part}
      guide={guide}
@@ -484,11 +550,11 @@ export default function Academy(){
  {hasConceptVisual(courseId,page.m.n)&&<ConceptVisual course={courseId} moduleId={page.m.n}/>}
  <p className="reading">{page.m.question}</p><Reveal><p>{page.m.solution}</p></Reveal></>:
  page.type==='note'?<><p className="eyebrow">{page.m.n} · Sınav notu</p><h1>{page.m.title}</h1><p className="reading">{page.m.note}</p><button className="text-action" onClick={()=>startLearn(page.m)}>Konuyu oku <Icon name="right"/></button></>:
- <><div className="question-head"><p className="eyebrow">{isExam?'Karma deneme':view==='examPractice'?'Sınav benzeri · Ünite '+page.q.module.split('.')[0]:'Soru '+(index+1)}</p>{!isExam&&<button className={'icon-button '+(state.flags[page.q.id]?'flagged':'')} aria-label={state.flags[page.q.id]?'İşareti kaldır':'Daha sonra tekrar et'} aria-pressed={!!state.flags[page.q.id]} onClick={()=>setState(s=>({...s,flags:{...s.flags,[page.q.id]:!s.flags[page.q.id]}}))}><Icon name="star"/></button>}</div><h1 className="question-title">{page.q.kind==='Sınav benzeri'?page.q.q.split('\n')[0]:page.q.q}</h1>
- {page.q.kind==='Sınav benzeri'&&<Code lines={page.q.q.split('\n').slice(1)}/>} {page.q.exercise?<Exercise key={page.q.id} task={page.q.exercise} answer={typeof chosen==='string'?chosen:undefined}
-     locked={isExam?!!exam?.finished:scope.current.logged} submit={answer}/>: <div className="options" role="group" aria-label="Cevap seçenekleri">{page.q.opts.map((o,j)=>{const status=answered?(reveal?(j===page.q.correct?'correct':j===chosen?'wrong':''):(j===chosen?'selected':'')):'';return <button key={j} className={'option '+status} disabled={isExam&&!!exam?.finished} aria-pressed={chosen===j} onClick={()=>answer(j)}><span className="letter">{letters[j]}</span><span>{o}</span>{status==='correct'&&<span className="answer-mark" aria-label="Doğru">✓</span>}{status==='wrong'&&<span className="answer-mark" aria-label="Yanlış">×</span>}</button>})}</div>}
+ <><div className="question-head"><p className="eyebrow">{isExam?'Karma deneme':view==='examPractice'?'Sınav benzeri · Ünite '+page.q.module.split('.')[0]:'Soru '+(index+1)}{page.q.difficultyLevel ? ` · ${page.q.difficultyLevel}` : ''}</p>{!isExam&&<button className={'icon-button '+(state.flags[page.q.id]?'flagged':'')} aria-label={state.flags[page.q.id]?'İşareti kaldır':'Daha sonra tekrar et'} aria-pressed={!!state.flags[page.q.id]} onClick={()=>setState(s=>({...s,flags:{...s.flags,[page.q.id]:!s.flags[page.q.id]}}))}><Icon name="star"/></button>}</div><h1 className="question-title">{page.q.q.includes('\n')?page.q.q.split('\n')[0]:page.q.q}</h1>
+ {page.q.q.includes('\n')&&<Code lines={page.q.q.split('\n').slice(1)}/>} {page.q.exercise?<Exercise key={page.q.id} task={page.q.exercise} answer={typeof chosen==='string'?chosen:undefined}
+     locked={isExam?!!exam?.finished:scope.current.logged} submit={answer}/>: <div className="options" role="group" aria-label="Cevap seçenekleri">{optionOrder.map((j,displayIndex)=>{const o=page.q.opts[j];const status=answered?(reveal?(j===page.q.correct?'correct':j===chosen?'wrong':''):(j===chosen?'selected':'')):'';return <button key={j} className={'option '+status} disabled={isExam&&!!exam?.finished} aria-pressed={chosen===j} onClick={()=>answer(j)}><span className="letter">{letters[displayIndex]}</span><span>{o}</span>{status==='correct'&&<span className="answer-mark" aria-label="Doğru">✓</span>}{status==='wrong'&&<span className="answer-mark" aria-label="Yanlış">×</span>}</button>})}</div>}
    {answered&&reveal&&<motion.p initial={reduceMotion?false:{opacity:0,y:4}} animate={{opacity:1,y:0}} className={'feedback '+(evaluate(page.q,chosen)?'good':'bad')} role="status">
-     {evaluate(page.q,chosen)?'Doğru! Tam isabet.':'Aşağıdaki açıklamadan doğru cevabın nedenine bakalım.'}
+     {evaluate(page.q,chosen)?'Doğru! Tam isabet.':'Yaklaştın! Aşağıdaki ipucuna bakıp mantığı birlikte yakalayalım.'}
    </motion.p>}
    {view==='practice'&&answered&&!evaluate(page.q,chosen)&&<div className="unit-actions">
      <button className="secondary" onClick={()=>{
@@ -501,7 +567,19 @@ export default function Academy(){
    {reveal&&<details className="reveal" onToggle={event=>{if(event.currentTarget.open) scope.current.hints=1;}}>
      <summary>İpucunu göster</summary><div className="explanation">{hintFor(course,page.q)}</div>
    </details>}
-   {reveal&&<Reveal onReveal={()=>{scope.current.hints=1;}}><strong>Doğru yanıt: {page.q.exercise?String(sampleAnswer(page.q)).replaceAll('|',' → '):letters[page.q.correct]}</strong><p>{page.q.explanation}</p></Reveal>}
+   {reveal&&<Reveal onReveal={()=>{scope.current.hints=1;}}><strong>Doğru yanıt: {page.q.exercise?String(sampleAnswer(page.q)).replaceAll('|',' → '):letters[optionOrder.indexOf(page.q.correct)]}</strong><p>{page.q.explanation}</p>{!!page.q.wrongReasons?.length&&<ul className="wrong-reasons">{optionOrder.map((idx, displayIndex)=>idx!==page.q.correct&&page.q.wrongReasons?.[idx]&&<li key={idx}><strong>{letters[displayIndex]}:</strong> {page.q.wrongReasons[idx]}</li>)}</ul>}</Reveal>}
+   {reveal&&<details className="reveal source-transparency">
+     <summary>Kaynak ve doğrulama bilgisi<span className="plus" aria-hidden="true">+</span></summary>
+     <div className="explanation">
+       <p><strong>Tür:</strong> Özgün çalışma sorusu · Ünite {page.q.module.split('.')[0]} (Konu {page.q.module}) · <strong>Durum:</strong> {page.q.verified ? 'Kaynakla ilişkilendirilmiş; tam akademik denetim bekliyor' : 'Yapısal olarak denetlendi'}</p>
+       {page.q.objective && <p><strong>Öğrenme kazanımı:</strong> {page.q.objective}</p>}
+       {questionSource ? (
+         <p><strong>Dayanak kaynak:</strong> <a href={questionSource.url} target="_blank" rel="noreferrer">{questionSource.title}</a> ({questionSource.tier} Seviyesi · Güncelleme: {questionSource.updatedAt})</p>
+       ) : (
+         <p><strong>Ders kaynağı:</strong> {course.source}</p>
+       )}
+     </div>
+   </details>}
    {isExam&&exam&&<ExamPalette exam={exam} index={index} choose={selectExamPage} seconds={seconds} finish={()=>finish()}
      mark={()=>setState(s=>s.exam?{...s,exam:{...s.exam,marked:{...s.exam.marked,[page.q.id]:!s.exam.marked?.[page.q.id]}}}:s)}/>}
  </>}

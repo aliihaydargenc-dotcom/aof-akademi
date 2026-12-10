@@ -40,7 +40,7 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     await page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button').first().click();
     await page.locator('.feedback[role=status]').waitFor();
     await button(page, 'Ana sayfaya dön').click();
-    await tool(page, 'Karma Deneme').click();
+    await tool(page, 'Final & Karma Denemeler').click();
     await button(page, 'Yeni deneme').click();
     await page.locator('.question-title').waitFor();
     await page.waitForFunction(() => new Promise(resolve => {

@@ -5,6 +5,8 @@ import type { Module, Question } from './types';
 import type { LessonGuide } from './data/lesson-guides';
 import { GuideVisual } from './GuideVisuals';
 import { readableBlocks } from './model';
+import { choiceOrder } from './choice-order';
+import { sourcesForCourse } from './data/source-registry';
 
 const LETTERS = 'ABCDE';
 
@@ -12,7 +14,6 @@ function splitTeacherChunks(text: string): { main: string[]; tip?: string } {
   const blocks = readableBlocks(text);
   const sentences: string[] = [];
   for (const block of blocks) {
-    // Split on sentence boundaries while keeping common abbreviations intact
     const parts = block
       .split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9"'])/)
       .map(s => s.trim())
@@ -22,12 +23,10 @@ function splitTeacherChunks(text: string): { main: string[]; tip?: string } {
   if (sentences.length <= 2) {
     return { main: blocks };
   }
-  // Group into comfortable 2-sentence chunks so there is never a wall of text
   const chunks: string[] = [];
   for (let i = 0; i < sentences.length; i += 2) {
     chunks.push(sentences.slice(i, i + 2).join(' '));
   }
-  // Extract an attention/example sentence as a highlighted teacher callout if appropriate
   const tipIdx = chunks.findIndex(c => /Örnek:|Dikkat|ancak|değildir|karıştırma|farklıdır/i.test(c));
   if (tipIdx >= 0 && chunks.length > 1) {
     const [tip] = chunks.splice(tipIdx, 1);
@@ -37,6 +36,7 @@ function splitTeacherChunks(text: string): { main: string[]; tip?: string } {
 }
 
 export function LessonReader({
+  courseId,
   moduleItem,
   part,
   guide,
@@ -46,6 +46,7 @@ export function LessonReader({
   onCorrectMiniCheck,
   onStartDuo,
 }: {
+  courseId: string;
   moduleItem: Module;
   part: number;
   guide: LessonGuide;
@@ -63,12 +64,13 @@ export function LessonReader({
     () => splitTeacherChunks(moduleItem.paras[part] ?? ''),
     [moduleItem.paras, part],
   );
+  const courseSources = useMemo(() => sourcesForCourse(courseId).slice(0, 4), [courseId]);
 
-  // Pick a quick multiple-choice check matching this module for part 1 or 2
   const miniQuestion = useMemo(() => {
     if (part === 0) return undefined;
     const exact = unitQuestions.filter(q => q.module === moduleItem.n && !q.exercise && q.opts.length >= 2);
-    return exact.length ? exact[(part - 1) % exact.length] : undefined;
+    if (exact.length > 0) return exact[(part - 1) % exact.length];
+    return undefined; // No unrelated question in the lesson mini-check.
   }, [unitQuestions, moduleItem.n, part]);
 
   function handleMiniAnswer(idx: number) {
@@ -96,7 +98,7 @@ export function LessonReader({
       </div>
 
       <p className="eyebrow">
-        Konu {moduleItem.n} · Adım {part + 1} / 3
+        Konu {moduleItem.n} · Adım {part + 1} / 3 · Sayfa {moduleItem.pages}
       </p>
       <h1>{moduleItem.title}</h1>
 
@@ -133,7 +135,7 @@ export function LessonReader({
 
         {tip && (
           <div className="teacher-tip-box" role="note">
-            <span className="teacher-tip-label">💡 Öğretmen İpucu</span>
+            <span className="teacher-tip-label">💡 Öğretmen İpucu &amp; Sık Hata Uyarısı</span>
             <p>{tip}</p>
           </div>
         )}
@@ -147,7 +149,8 @@ export function LessonReader({
           </div>
           <p className="mini-check-q">{miniQuestion.q}</p>
           <div className="mini-check-opts">
-            {miniQuestion.opts.map((opt, idx) => {
+            {choiceOrder(miniQuestion, `${courseId}:mini:${moduleItem.n}:${part}`).map((idx, displayIndex) => {
+              const opt = miniQuestion.opts[idx];
               const chosen = miniChoice === idx;
               const isCorrect = idx === miniQuestion.correct;
               const status =
@@ -160,7 +163,7 @@ export function LessonReader({
                   className={`mini-opt ${status}`}
                   onClick={() => handleMiniAnswer(idx)}
                 >
-                  <span className="letter">{LETTERS[idx]}</span>
+                  <span className="letter">{LETTERS[displayIndex]}</span>
                   <span>{opt}</span>
                 </button>
               );
@@ -200,7 +203,7 @@ export function LessonReader({
           </div>
 
           <aside className="teacher-takeaway">
-            <strong>📌 Aklında Kalsın</strong>
+            <strong>📌 Önemli Sınav Bilgisi · Aklında Kalsın</strong>
             <p>{moduleItem.note}</p>
           </aside>
 
@@ -215,6 +218,25 @@ export function LessonReader({
           </div>
         </>
       )}
+
+      <details className="reveal source-transparency">
+        <summary>
+          Kaynak ve doğrulama bilgisi
+          <span className="plus" aria-hidden="true">+</span>
+        </summary>
+        <div className="explanation">
+          <p>
+            <strong>İçerik niteliği:</strong> Özgün öğretici anlatım · Ünite {unitNumber}, Konu {moduleItem.n} (Kitap sayfa aralığı: {moduleItem.pages}).
+          </p>
+          <ul className="source-mini-list">
+            {courseSources.map(src => (
+              <li key={src.id}>
+                <a href={src.url} target="_blank" rel="noreferrer">{src.title}</a> ({src.tier} Seviyesi · Güncelleme: {src.updatedAt} · {src.status === 'verified' ? 'Doğrulandı' : 'Kısmi doğrulama'})
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
     </div>
   );
 }

@@ -1,0 +1,53 @@
+{
+  "method": "TF-IDF char word 3–5 grams, cosine >= 0.85; lexical candidates only, not semantic duplicates",
+  "courses": [
+    {
+      "course": "python",
+      "count": 429,
+      "pairs": []
+    },
+    {
+      "course": "algorithms",
+      "count": 429,
+      "pairs": []
+    },
+    {
+      "course": "structures",
+      "count": 429,
+      "pairs": [
+        {
+          "id1": "7-5",
+          "id2": "ek-32",
+          "similarity": 0.973,
+          "q1": "İkili ağaçta bir düğüm en fazla kaç çocuğa sahiptir?",
+          "q2": "İkili ağaçta tek düğüm en fazla kaç çocuğa sahiptir?"
+        },
+        {
+          "id1": "ek-24",
+          "id2": "sinav-ornek-10",
+          "similarity": 0.901,
+          "q1": "İkili aramada düşük indis 2 ve yüksek indis 8. Aşağı yuvarlanan orta indis kaçtır?",
+          "q2": "İkili aramada düşük indis 3, yüksek indis 10. Aşağı yuvarlanan orta indis nedir?"
+        }
+      ]
+    },
+    {
+      "course": "math",
+      "count": 429,
+      "pairs": [
+        {
+          "id1": "2-13",
+          "id2": "2-15",
+          "similarity": 0.922,
+          "q1": "Hangi kavram açıklanmaktadır?\nBütün doğruluk atamalarında doğru olan bileşik önermedir.",
+          "q2": "Hangi kavram açıklanmaktadır?\nBütün doğruluk atamalarında yanlış olan bileşik önermedir."
+        }
+      ]
+    },
+    {
+      "course": "ai",
+      "count": 429,
+      "pairs": []
+    }
+  ]
+}
