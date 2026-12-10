@@ -90,29 +90,46 @@ export default function Academy(){
    if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
    let dispose: (() => void) | undefined;
    let active = true;
-   const mark = () => { if (active) setOfflineReady(Boolean(navigator.serviceWorker.controller)); };
-   navigator.serviceWorker.addEventListener('controllerchange', mark);
-   navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(registration => {
+   let registration: ServiceWorkerRegistration | undefined;
+   const mark = () => {
      if (!active) return;
+     setOfflineReady(Boolean(navigator.serviceWorker.controller));
+     setUpdateWorker(registration?.waiting ?? undefined);
+   };
+   navigator.serviceWorker.addEventListener('controllerchange', mark);
+   navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(registered => {
+     if (!active) return;
+     registration = registered;
      mark();
-     if (registration.waiting) setUpdateWorker(registration.waiting);
      const observed = new Map<ServiceWorker, () => void>();
      const watch = () => {
-       const worker = registration.installing;
+       const worker = registered.installing;
        if (!worker || observed.has(worker)) return;
-       const change = () => { if (worker.state === 'installed' && navigator.serviceWorker.controller) setUpdateWorker(worker); };
+       const change = () => { if (active && worker.state === 'installed' && navigator.serviceWorker.controller) setUpdateWorker(worker); };
        observed.set(worker, change);
        worker.addEventListener('statechange', change);
      };
      watch();
-     registration.addEventListener('updatefound', watch);
+     registered.addEventListener('updatefound', watch);
      dispose = () => {
-       registration.removeEventListener('updatefound', watch);
+       registered.removeEventListener('updatefound', watch);
        for (const [worker, change] of observed) worker.removeEventListener('statechange', change);
      };
    }).catch(() => {});
    return () => { active = false; navigator.serviceWorker.removeEventListener('controllerchange', mark); dispose?.(); };
  }, []);
+ async function checkForUpdate() {
+   if (!navigator.onLine) throw new Error('Güncellemeyi kontrol etmek için internete bağlan.');
+   const registration = await navigator.serviceWorker?.getRegistration();
+   if (!registration) throw new Error('Güncelleme denetimi henüz hazır değil. Sayfayı yenileyip tekrar dene.');
+   if (!registration.waiting) await registration.update();
+   if (registration.waiting) {
+     setUpdateWorker(registration.waiting);
+     return 'Yeni sürüm bulundu.';
+   }
+   if (registration.installing) return 'Yeni sürüm hazırlanıyor. Hazır olduğunda yükleme düğmesi burada görünecek.';
+   return 'Yeni sürüm bulunamadı.';
+ }
  async function applyBackup(backup: Record<string, StudyState>) {
    await pendingSave.current;
    await replaceProgress(backup);
@@ -439,7 +456,7 @@ export default function Academy(){
    </section>
  </>:
  view==='settings'?<Settings courses={courses} states={states} study={state} update={patch=>setState(old=>({...old,...patch}))}
- apply={applyBackup} ready={offlineReady} waiting={updateWorker} activeExam={Object.values(states).some(item=>item.exam&&!item.exam.finished)}/>:!course.units?<><h1>{course.title}</h1><p role="status">{courseFailed?'Ders içeriği alınamadı.':'Ders içeriği yükleniyor…'}</p>{courseFailed&&<button className="secondary" onClick={reloadCourse}>Yeniden dene</button>}</>:view==='unit'?<><p className="eyebrow">Ünite {unit}</p><h1>{u.title}</h1><p className="reading unit-goal">{u.goal}</p><div className="contents unit-contents">{u.modules.map(m=>row(m.n,m.title,()=>startLearn(m), state.read[m.n] ? '✓ Okundu' : undefined))}</div><div className="unit-actions"><button className="primary" onClick={()=>go('learn',unit,state.resume[unit]||0)}>Konu anlatımı <Icon name="right"/></button><button className="secondary" onClick={()=>go('duo',0,0,1,{module:String(unit)})}>Adım adım pratik (+XP) <Icon name="right"/></button><button className="secondary" onClick={()=>go('test',unit)}>Soru bankası <Icon name="right"/></button><button className="text-action" onClick={()=>go('notes',unit)}>Sınav notları <Icon name="right"/></button></div></>:
+ apply={applyBackup} ready={offlineReady} waiting={updateWorker} checkForUpdate={checkForUpdate} activeExam={Object.values(states).some(item=>item.exam&&!item.exam.finished)}/>:!course.units?<><h1>{course.title}</h1><p role="status">{courseFailed?'Ders içeriği alınamadı.':'Ders içeriği yükleniyor…'}</p>{courseFailed&&<button className="secondary" onClick={reloadCourse}>Yeniden dene</button>}</>:view==='unit'?<><p className="eyebrow">Ünite {unit}</p><h1>{u.title}</h1><p className="reading unit-goal">{u.goal}</p><div className="contents unit-contents">{u.modules.map(m=>row(m.n,m.title,()=>startLearn(m), state.read[m.n] ? '✓ Okundu' : undefined))}</div><div className="unit-actions"><button className="primary" onClick={()=>go('learn',unit,state.resume[unit]||0)}>Konu anlatımı <Icon name="right"/></button><button className="secondary" onClick={()=>go('duo',0,0,1,{module:String(unit)})}>Adım adım pratik (+XP) <Icon name="right"/></button><button className="secondary" onClick={()=>go('test',unit)}>Soru bankası <Icon name="right"/></button><button className="text-action" onClick={()=>go('notes',unit)}>Sınav notları <Icon name="right"/></button></div></>:
  view==='examPractice'&&!page?<><p className="eyebrow">{course.title}</p><h1>Sınav benzeri sorular</h1>
    <p className="reading">2026–2027 güz ara sınavındaki soru biçimlerinden esinlenen ve final (5–8. ünite) benzeri soruları da içeren {course.examPractice?.length ?? 0} özgün soru.</p>
    <p className="source-note">Resmî vize kapsamı: 1–4. üniteler. Bu çalışma seti aynı soru biçimleriyle 1–8. üniteleri kapsar.</p>
