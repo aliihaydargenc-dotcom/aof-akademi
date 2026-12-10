@@ -37,7 +37,7 @@ const url = process.env.AOF_URL || 'http://127.0.0.1:3000';
     await page.getByRole('button', { name: 'Çözümleri incele', exact: true }).click();
     await page.getByText('Çözümü göster', { exact: false }).waitFor();
     await page.getByRole('button', { name: 'Ana sayfaya dön', exact: true }).click();
-    await page.getByRole('button', { name: 'Çalışma analizi', exact: true }).click();
+    await page.locator('.tool-card').filter({ has: page.getByText('Çalışma Analizi', { exact: true }) }).click();
     assert.equal(await page.locator('.metrics div').filter({ hasText: 'Toplam yanıt' }).locator('dd').textContent(), '1');
     console.log('Zamanlı deneme yenilemeden sonra bitirildi ve bir kez puanlandı.');
     await context.close();
