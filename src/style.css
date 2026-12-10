@@ -818,3 +818,6 @@
 @media (prefers-reduced-motion: reduce) {
   .sim-bar-fill { transition: none; }
 }
+
+/* Wrap the question context without changing example code or stripping indentation. */
+.question-title + pre { white-space: pre-wrap; overflow-wrap: anywhere; }
