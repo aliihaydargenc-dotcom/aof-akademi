@@ -1,45 +1,78 @@
 'use client';
 import React, { useState } from 'react';
 import type { VisualKind } from './data/lesson-guides';
-
-type FlowCard = {
-  title: string;
-  desc: string;
-  code?: string;
-  tone?: 'accent' | 'good' | 'bad' | 'neutral';
-};
-
-function FlowGrid({ title, cards }: { title: string; cards: FlowCard[] }) {
-  return (
-    <section className="guide-visual-card" aria-label={title}>
-      <div className="guide-visual-head">
-        <h2>{title}</h2>
-      </div>
-      <div className="visual-flow-grid">
-        {cards.map((card, idx) => (
-          <div key={card.title} className={`visual-flow-card tone-${card.tone ?? 'neutral'}`}>
-            <div className="visual-flow-top">
-              <span className="visual-flow-step">{idx + 1}</span>
-              <strong>{card.title}</strong>
-            </div>
-            <p>{card.desc}</p>
-            {card.code && <code className="visual-flow-code">{card.code}</code>}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
+import {
+  PythonCallStackVisual,
+  PythonCopyVisual,
+  PythonDataVisual,
+  PythonFlowVisual,
+  PythonIoFlowVisual,
+  PythonLoopVisual,
+  PythonOopVisual,
+} from './visuals/PythonVisuals';
+import {
+  MathFunctionVisual,
+  MathGradientVisual,
+  MathIntegralVisual,
+  MathLogicVisual,
+  MathProbabilityVisual,
+  MathVectorVisual,
+} from './visuals/MathVisuals';
+import {
+  AlgoBigOVisual,
+  AlgoFlowchartVisual,
+  AlgoSearchVisual,
+  AlgoSortVisual,
+  StructHashVisual,
+  StructLinearVisual,
+} from './visuals/AlgoStructVisuals';
+import {
+  AiDikwVisual,
+  AiFitVisual,
+  AiLearningVisual,
+  AiMetricsVisual,
+  AiNeuralNetVisual,
+  AiPipelineVisual,
+} from './visuals/AiVisuals';
 
 export function GuideVisual({ kind }: { kind: VisualKind }) {
   const [tab, setTab] = useState(0);
 
+  if (kind === 'io-flow') return <PythonIoFlowVisual />;
+  if (kind === 'if-loop') return <PythonLoopVisual />;
+  if (kind === 'python-data') return <PythonDataVisual />;
+  if (kind === 'python-copy') return <PythonCopyVisual />;
+  if (kind === 'python-callstack') return <PythonCallStackVisual />;
+  if (kind === 'python-flow') return <PythonFlowVisual />;
+  if (kind === 'python-oop') return <PythonOopVisual />;
+
+  if (kind === 'math-func') return <MathFunctionVisual />;
+  if (kind === 'math-logic') return <MathLogicVisual />;
+  if (kind === 'math-vector') return <MathVectorVisual />;
+  if (kind === 'derivative') return <MathGradientVisual />;
+  if (kind === 'integral') return <MathIntegralVisual />;
+  if (kind === 'probability') return <MathProbabilityVisual />;
+
+  if (kind === 'algo-sort') return <AlgoSortVisual />;
+  if (kind === 'algo-search') return <AlgoSearchVisual />;
+  if (kind === 'algo-bigo') return <AlgoBigOVisual />;
+  if (kind === 'algo-flowchart') return <AlgoFlowchartVisual />;
+  if (kind === 'struct-linear') return <StructLinearVisual />;
+  if (kind === 'struct-hash') return <StructHashVisual />;
+
+  if (kind === 'dikw') return <AiDikwVisual />;
+  if (kind === 'ai-pipeline') return <AiPipelineVisual />;
+  if (kind === 'ai-learning') return <AiLearningVisual />;
+  if (kind === 'ai-nn') return <AiNeuralNetVisual />;
+  if (kind === 'ai-metrics') return <AiMetricsVisual />;
+  if (kind === 'ai-fit') return <AiFitVisual />;
+
   if (kind === 'matrix') {
-    const tabs = ['Boyut (m × n)', 'Transpoz (Aᵀ)', 'Birim Matris (I)'];
+    const tabs = ['Boyut (m × n)', 'Transpoz (Aᵀ)', 'Birim Matris (I)', 'Çarpım (Satır·Sütun)'];
     return (
       <section className="guide-visual-card" aria-label="Görsel matris anlatımı">
         <div className="guide-visual-head">
-          <h2>Görsel Anlatım: Satır × Sütun ve Matris Yapısı</h2>
+          <h2>Etkileşimli Matris Yapısı ve İşlemleri</h2>
           <div className="visual-choices">
             {tabs.map((label, i) => (
               <button key={label} type="button" aria-pressed={tab === i} onClick={() => setTab(i)}>{label}</button>
@@ -60,6 +93,21 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
               <text x="260" y="128">0</text><text x="320" y="128">0</text><text x="380" y="128">1</text>
             </g>
             <text x="320" y="160" textAnchor="middle" fontSize="12" fill="var(--muted)">A · I = A (Çarpmada etkisiz eleman)</text>
+          </svg>
+        ) : tab === 3 ? (
+          <svg viewBox="0 0 640 165" className="guide-svg" role="img" aria-label="Matris çarpımı satır sütun eşlemesi">
+            <rect x="40" y="42" width="110" height="36" rx="6" fill="var(--wash)" stroke="var(--accent)" strokeWidth="2" />
+            <text x="95" y="65" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--accent)">[ 2 , 3 ]</text>
+            <text x="95" y="106" textAnchor="middle" fontSize="12" fill="var(--muted)">A'nın 1. satırı</text>
+            <text x="180" y="66" textAnchor="middle" fontSize="18" fontWeight="700" fill="var(--ink)">×</text>
+            <rect x="210" y="24" width="58" height="82" rx="6" fill="color-mix(in srgb,var(--good) 14%,var(--paper))" stroke="var(--good)" strokeWidth="2" />
+            <text x="239" y="54" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--good)">4</text>
+            <text x="239" y="88" textAnchor="middle" fontSize="15" fontWeight="700" fill="var(--good)">5</text>
+            <text x="239" y="126" textAnchor="middle" fontSize="12" fill="var(--muted)">B'nin 1. sütunu</text>
+            <text x="305" y="66" textAnchor="middle" fontSize="18" fontWeight="700" fill="var(--ink)">=</text>
+            <rect x="340" y="34" width="265" height="62" rx="9" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.8" />
+            <text x="472" y="60" textAnchor="middle" fontSize="14" fontWeight="700" fill="var(--ink)">2·4 + 3·5 = 8 + 15 = 23</text>
+            <text x="472" y="84" textAnchor="middle" fontSize="12" fill="var(--muted)">Çarpım için iç boyutlar eşit olmalıdır: (m×k)·(k×n)</text>
           </svg>
         ) : (
           <svg viewBox="0 0 680 175" className="guide-svg" role="img" aria-label="2x3 Matris ve Transpozu">
@@ -87,12 +135,6 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
             <text x="530" y="169" textAnchor="middle" fontSize="12" fill="var(--good)">Satırlar dikey sütuna dönüştü</text>
           </svg>
         )}
-        <p className="visual-mobile-summary">
-          <strong>Özet:</strong>{' '}
-          {tab === 2
-            ? 'Birim matriste (I) ana köşegen 1, diğer elemanlar 0 olur (A · I = A).'
-            : 'Boyut her zaman Satır × Sütun sırasıyla yazılır; transpozda (Aᵀ) satırlar sütuna döner.'}
-        </p>
       </section>
     );
   }
@@ -138,250 +180,46 @@ export function GuideVisual({ kind }: { kind: VisualKind }) {
     );
   }
 
-  if (kind === 'derivative' || kind === 'integral') {
-    const isInt = kind === 'integral';
-    return (
-      <section className="guide-visual-card" aria-label="Türev ve integral görseli">
-        <div className="guide-visual-head">
-          <h2>{isInt ? 'Görsel Anlatım: Belirli İntegral ve Alan' : 'Görsel Anlatım: Eğim, Teğet ve Gradyan İnişi'}</h2>
-        </div>
-        <svg viewBox="0 0 640 175" className="guide-svg" role="img" aria-label={isInt ? 'İntegral alanı' : 'Türev ve gradyan inişi'}>
-          <line x1="50" y1="140" x2="320" y2="140" stroke="var(--muted)" strokeWidth="1.5" />
-          <line x1="50" y1="140" x2="50" y2="20" stroke="var(--muted)" strokeWidth="1.5" />
-          {isInt ? (
-            <>
-              {[0, 1, 2, 3].map(i => (
-                <rect key={i} x={85 + i * 42} y={120 - (i + 1) * 20} width="40" height={(i + 1) * 20 + 20} fill="color-mix(in srgb,var(--accent) 18%,var(--paper))" stroke="var(--accent)" strokeWidth="1.2" />
-              ))}
-              <path d="M 75 130 Q 175 110 265 30" fill="none" stroke="var(--good)" strokeWidth="2.5" />
-              <text x="360" y="60" fontSize="14" fontWeight="700" fill="var(--ink)">∫ₐᵇ f(x) dx = F(b) − F(a)</text>
-              <text x="360" y="88" fontSize="13" fill="var(--accent)">Dikdörtgenler daraldıkça gerçek alana yaklaşılır.</text>
-              <text x="360" y="114" fontSize="13" fill="var(--muted)">x ekseni altındaki kısım işareti eksi, geometrik alanda artı alınır.</text>
-            </>
-          ) : (
-            <>
-              <path d="M 75 30 Q 180 165 285 30" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
-              <circle cx="115" cy="82" r="6" fill="var(--bad)" />
-              <line x1="85" y1="45" x2="150" y2="122" stroke="var(--bad)" strokeWidth="2" strokeDasharray="4,3" />
-              <circle cx="180" cy="98" r="6" fill="var(--good)" />
-              <text x="180" y="122" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--good)">Minimum: L′(w)=0</text>
-              <text x="360" y="60" fontSize="14" fontWeight="700" fill="var(--ink)">w_yeni = w − η · L′(w)</text>
-              <text x="360" y="88" fontSize="13" fill="var(--bad)">Teğet eğimi L′(w) dik ise büyük adım atılır.</text>
-              <text x="360" y="114" fontSize="13" fill="var(--good)">Vadinin dibinde türev sıfırlanır (ekstremum).</text>
-            </>
-          )}
-        </svg>
-        <p className="visual-mobile-summary">
-          <strong>Formül:</strong>{' '}
-          {isInt
-            ? '∫ₐᵇ f(x) dx = F(b) − F(a). Geometrik alanda x ekseni altındaki bölge pozitif toplanır.'
-            : 'w_yeni = w − η · L′(w). Eğimin ters yönünde ilerleyerek hatayı sıfıra yaklaştırırız.'}
-        </p>
-      </section>
-    );
-  }
-
-  if (kind === 'probability' || kind === 'ai-metrics') {
-    const isAi = kind === 'ai-metrics';
-    return (
-      <section className="guide-visual-card" aria-label="Olasılık ve model metrikleri görseli">
-        <div className="guide-visual-head">
-          <h2>{isAi ? 'Görsel Anlatım: Hata Matrisi ve Duyarlılık' : 'Görsel Anlatım: Kesişim, Birleşim ve Koşul'}</h2>
-        </div>
-        <svg viewBox="0 0 640 165" className="guide-svg" role="img" aria-label={isAi ? 'Hata matrisi' : 'Venn şeması'}>
-          {isAi ? (
-            <>
-              <rect x="60" y="30" width="110" height="52" rx="6" fill="color-mix(in srgb,var(--good) 14%,var(--paper))" stroke="var(--good)" strokeWidth="1.5" />
-              <rect x="178" y="30" width="110" height="52" rx="6" fill="color-mix(in srgb,var(--bad) 12%,var(--paper))" stroke="var(--bad)" strokeWidth="1.5" />
-              <rect x="60" y="90" width="110" height="52" rx="6" fill="var(--wash)" stroke="var(--line)" strokeWidth="1.5" />
-              <rect x="178" y="90" width="110" height="52" rx="6" fill="var(--wash)" stroke="var(--line)" strokeWidth="1.5" />
-              <text x="115" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--good)">Doğru Pozitif (TP)</text>
-              <text x="233" y="60" textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--bad)">Yanlış Negatif (FN)</text>
-              <text x="115" y="120" textAnchor="middle" fontSize="12" fill="var(--ink)">Yanlış Pozitif (FP)</text>
-              <text x="233" y="120" textAnchor="middle" fontSize="12" fill="var(--ink)">Doğru Negatif (TN)</text>
-              <text x="335" y="62" fontSize="14" fontWeight="700" fill="var(--ink)">Duyarlılık (Recall) = TP / (TP + FN)</text>
-              <text x="335" y="92" fontSize="13" fill="var(--muted)">Sağlık taramasında hastayı kaçırmamak (FN’yi azaltmak)</text>
-              <text x="335" y="114" fontSize="13" fill="var(--muted)">için Duyarlılık metriği yükseltilir.</text>
-            </>
-          ) : (
-            <>
-              <circle cx="135" cy="82" r="52" fill="color-mix(in srgb,var(--accent) 16%,var(--paper))" stroke="var(--accent)" strokeWidth="2" />
-              <circle cx="205" cy="82" r="52" fill="color-mix(in srgb,var(--good) 16%,var(--paper))" stroke="var(--good)" strokeWidth="2" />
-              <text x="110" y="86" textAnchor="middle" fontSize="14" fontWeight="700" fill="var(--accent)">A</text>
-              <text x="170" y="86" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--ink)">A∩B</text>
-              <text x="230" y="86" textAnchor="middle" fontSize="14" fontWeight="700" fill="var(--good)">B</text>
-              <text x="315" y="55" fontSize="13.5" fontWeight="700" fill="var(--ink)">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</text>
-              <text x="315" y="85" fontSize="13.5" fontWeight="700" fill="var(--accent)">P(A | B) = P(A ∩ B) / P(B)</text>
-              <text x="315" y="115" fontSize="12.5" fill="var(--muted)">Ortak alan iki kez sayılmaz; koşul B paydaya yazılır.</text>
-            </>
-          )}
-        </svg>
-        <p className="visual-mobile-summary">
-          <strong>Özet:</strong>{' '}
-          {isAi
-            ? 'Recall = TP / (TP + FN). Hastayı kaçırmamak kritikse Recall yükseltilir.'
-            : 'P(A | B) = P(A ∩ B) / P(B). Verilen koşul B her zaman paydaya yazılır.'}
-        </p>
-      </section>
-    );
-  }
-
-  if (kind === 'algo-bigo' || kind === 'algo-tree' || kind === 'struct-graph') {
-    const isBigo = kind === 'algo-bigo';
-    return (
-      <section className="guide-visual-card" aria-label="Algoritma ve veri yapısı görseli">
-        <div className="guide-visual-head">
-          <h2>{isBigo ? 'Görsel Anlatım: Big-O Büyüme Eğrileri' : kind === 'algo-tree' ? 'Görsel Anlatım: Ağaç Yapısı ve Gezinme' : 'Görsel Anlatım: Graf Katmanları (BFS vs DFS)'}</h2>
-        </div>
-        <svg viewBox="0 0 640 165" className="guide-svg" role="img" aria-label="Algoritma görseli">
-          {isBigo ? (
-            <>
-              <line x1="55" y1="140" x2="290" y2="140" stroke="var(--muted)" strokeWidth="1.5" />
-              <line x1="55" y1="140" x2="55" y2="20" stroke="var(--muted)" strokeWidth="1.5" />
-              <line x1="55" y1="128" x2="280" y2="128" stroke="var(--good)" strokeWidth="2.5" />
-              <path d="M 55 140 Q 150 112 280 105" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
-              <line x1="55" y1="140" x2="280" y2="65" stroke="#d97706" strokeWidth="2.5" />
-              <path d="M 55 140 Q 170 115 245 20" fill="none" stroke="var(--bad)" strokeWidth="2.5" />
-              <text x="290" y="132" fontSize="11" fontWeight="700" fill="var(--good)">O(1)</text>
-              <text x="290" y="108" fontSize="11" fontWeight="700" fill="var(--accent)">O(log n)</text>
-              <text x="290" y="68" fontSize="11" fontWeight="700" fill="#d97706">O(n)</text>
-              <text x="252" y="26" fontSize="11" fontWeight="700" fill="var(--bad)">O(n²)</text>
-              <text x="355" y="62" fontSize="13.5" fontWeight="700" fill="var(--ink)">10x Veri Artışı Etkisi:</text>
-              <text x="355" y="90" fontSize="13" fill="var(--accent)">• O(n) → Süre 10 kat artar</text>
-              <text x="355" y="114" fontSize="13" fill="var(--bad)">• O(n²) → Süre 100 kat artar!</text>
-            </>
-          ) : (
-            <>
-              <line x1="160" y1="42" x2="95" y2="95" stroke="var(--line)" strokeWidth="2" />
-              <line x1="160" y1="42" x2="225" y2="95" stroke="var(--line)" strokeWidth="2" />
-              <line x1="95" y1="95" x2="60" y2="140" stroke="var(--line)" strokeWidth="2" />
-              <line x1="95" y1="95" x2="130" y2="140" stroke="var(--line)" strokeWidth="2" />
-              {[[160,42,'8'],[95,95,'3'],[225,95,'12'],[60,140,'1'],[130,140,'5']].map(([x,y,v]) => (
-                <g key={String(v)}>
-                  <circle cx={Number(x)} cy={Number(y)} r="16" fill="var(--wash)" stroke="var(--accent)" strokeWidth="2" />
-                  <text x={Number(x)} y={Number(y)+5} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">{v}</text>
-                </g>
-              ))}
-              <text x="320" y="55" fontSize="13.5" fontWeight="700" fill="var(--ink)">{kind === 'algo-tree' ? 'BST: Sol < Kök < Sağ' : 'BFS (Kuyruk) vs DFS (Yığın)'}</text>
-              <text x="320" y="84" fontSize="12.5" fill="var(--accent)">{kind === 'algo-tree' ? 'Inorder (Sol-Kök-Sağ): 1, 3, 5, 8, 12' : 'BFS katman katman: 8 → 3, 12 → 1, 5'}</text>
-              <text x="320" y="110" fontSize="12.5" fill="var(--muted)">{kind === 'algo-tree' ? '5 düğümlü ağaçta kenar sayısı = 5 − 1 = 4' : 'DFS en derine iner: 8 → 3 → 1 → 5 → 12'}</text>
-            </>
-          )}
-        </svg>
-        <p className="visual-mobile-summary">
-          <strong>Özet:</strong>{' '}
-          {isBigo
-            ? 'Hız sırası: O(1) < O(log n) < O(n) < O(n log n) < O(n²).'
-            : kind === 'algo-tree'
-              ? 'BST’de Sol < Kök < Sağ kuralı geçerlidir; Inorder küçükten büyüğe sıralar.'
-              : 'BFS kuyruk (FIFO) ile katman katman, DFS yığın (LIFO) ile derinlemesine gezer.'}
-        </p>
-      </section>
-    );
-  }
-
-  if (kind === 'io-flow') {
-    return (
-      <FlowGrid
-        title="Görsel Akış: Girdi → İşlem → Çıktı"
-        cards={[
-          { title: 'Girdi (Oku)', desc: 'Yaşı veya veriyi kullanıcıdan al.', code: 'input()', tone: 'accent' },
-          { title: 'İşlem (Hesapla)', desc: 'Tutarı veya koşulu kurala göre hesapla.', code: 'if / formül', tone: 'neutral' },
-          { title: 'Çıktı (Yaz)', desc: 'Elde edilen sonucu ekrana yazdır.', code: 'print()', tone: 'good' },
-        ]}
-      />
-    );
-  }
-
-  if (kind === 'if-loop') {
-    return (
-      <FlowGrid
-        title="Görsel Akış: Koşul ve Döngü"
-        cards={[
-          { title: 'Koşul Kontrolü', desc: 'Şartın doğru mu yanlış mı olduğuna bakılır.', code: 'if / elif / while', tone: 'accent' },
-          { title: 'Doğruysa Çalıştır', desc: 'İlk doğru dal seçilir ve blok yürütülür.', code: 'ilk eşleşme', tone: 'good' },
-          { title: 'Tekrar veya Çıkış', desc: 'Döngüyü sürdür, atla veya tamamen kır.', code: 'continue / break', tone: 'neutral' },
-        ]}
-      />
-    );
-  }
-
-  if (kind === 'dikw') {
-    return (
-      <FlowGrid
-        title="Görsel Anlatım: DIKW Piramidi (Veriden Bilgeliğe)"
-        cards={[
-          { title: 'Veri (Ham)', desc: 'Tek başına anlamı olmayan ham sayılar.', code: '24, 31, 18', tone: 'neutral' },
-          { title: 'Enformasyon', desc: 'Bağlam kazanmış, özetlenmiş veri.', code: 'Toplam: 73', tone: 'accent' },
-          { title: 'Bilgi (Örüntü)', desc: 'Tekrarlayan ilişki ve trend keşfi.', code: 'Hafta sonu +%40', tone: 'accent' },
-          { title: 'Bilgelik (Karar)', desc: 'Öğrenilen bilgiyle doğru aksiyon alma.', code: 'Cumaya ek stok ayır', tone: 'good' },
-        ]}
-      />
-    );
-  }
-
-  if (kind === 'python-data') {
-    return (
-      <FlowGrid
-        title="Python Veri Yapıları Karşılaştırması"
-        cards={[
-          { title: 'Liste (list)', desc: 'Sıralıdır, elemanları sonradan değişebilir.', code: '[10, 20, 30]', tone: 'accent' },
-          { title: 'Sözlük (dict)', desc: 'Anahtar → Değer eşlemesi tutar, hızlı arar.', code: '.get("muz", 0)', tone: 'good' },
-          { title: 'Küme (set)', desc: 'Tekrarlı elemanları otomatik eler (benzersiz).', code: '{1, 2, 3} · a | b', tone: 'neutral' },
-        ]}
-      />
-    );
-  }
-
-  if (kind === 'python-flow') {
-    return (
-      <FlowGrid
-        title="Python Hata Yönetimi Akışı"
-        cards={[
-          { title: 'try (Dene)', desc: 'Hata çıkarma ihtimali olan kodu dener.', code: 'try:', tone: 'accent' },
-          { title: 'except (Yakala)', desc: 'Hata oluşursa program çökmeden yakalar.', code: 'except ValueError:', tone: 'bad' },
-          { title: 'else (Sorunsuz)', desc: 'Hiç hata çıkmazsa bu blok çalışır.', code: 'else:', tone: 'good' },
-          { title: 'finally (Her Zaman)', desc: 'Hata olsa da olmasa da en son çalışır.', code: 'finally:', tone: 'neutral' },
-        ]}
-      />
-    );
-  }
-
-  if (kind === 'python-oop') {
-    return (
-      <FlowGrid
-        title="Nesne Yönelimli Programlama (OOP) Akışı"
-        cards={[
-          { title: 'Üst Sınıf: Odeme', desc: 'Ortak özellikleri ve kurucuyu tanımlar.', code: '__init__(self, tutar)', tone: 'accent' },
-          { title: 'Alt Sınıf: KrediKarti', desc: 'super() ile kalıtım alır, özelleştirir.', code: 'super().__init__()', tone: 'good' },
-          { title: 'Nesne (Instance)', desc: 'Sınıftan üretilen gerçek örnek nesne.', code: 'k = KrediKarti(500)', tone: 'neutral' },
-        ]}
-      />
-    );
-  }
-
-  if (kind === 'struct-linear') {
-    return (
-      <FlowGrid
-        title="Doğrusal Veri Yapıları Özeti"
-        cards={[
-          { title: 'Yığın (Stack · LIFO)', desc: 'Üst üste tabak gibi: son giren ilk çıkar.', code: 'push / pop', tone: 'accent' },
-          { title: 'Kuyruk (Queue · FIFO)', desc: 'Bilet sırası gibi: ilk giren ilk çıkar.', code: 'enqueue / dequeue', tone: 'good' },
-          { title: 'Bağlı Liste', desc: 'Düğümler işaretçilerle birbirine bağlanır.', code: 'A.next = C', tone: 'neutral' },
-        ]}
-      />
-    );
-  }
+  // algo-tree and struct-graph interactive traversal toggle
+  const isTree = kind === 'algo-tree';
+  const orders = isTree
+    ? [
+        { label: 'Inorder (Sol-Kök-Sağ)', seq: '1 → 3 → 5 → 8 → 12', note: 'BST’de küçükten büyüğe sıralı çıktı verir.' },
+        { label: 'Preorder (Kök-Sol-Sağ)', seq: '8 → 3 → 1 → 5 → 12', note: 'Ağacın yapısını kopyalamak için kullanılır.' },
+        { label: 'Postorder (Sol-Sağ-Kök)', seq: '1 → 5 → 3 → 12 → 8', note: 'Önce alt düğümleri işleyip silerken kullanılır.' },
+      ]
+    : [
+        { label: 'BFS (Kuyruk · FIFO)', seq: '8 → 3 → 12 → 1 → 5', note: 'Katman katman genişler; ağırlıksız grafta en kısa yolu bulur.' },
+        { label: 'DFS (Yığın · LIFO)', seq: '8 → 3 → 1 → 5 → 12', note: 'Bir dalın en derinine inip geri döner.' },
+      ];
+  const activeOrder = orders[tab % orders.length];
 
   return (
-    <FlowGrid
-      title="Yapay Zekâ Model Yaşam Döngüsü"
-      cards={[
-        { title: 'Veri + Etiket', desc: 'Temiz, dengeli ve etiketli örnekler toplanır.', tone: 'neutral' },
-        { title: 'Eğitim (Model)', desc: 'Model eğitim verisindeki örüntüleri öğrenir.', tone: 'accent' },
-        { title: 'Bağımsız Test', desc: 'Hiç görmediği test verisiyle ölçülür.', tone: 'accent' },
-        { title: 'İnsan Denetimi', desc: 'Etik, yanlılık ve güvenlik kontrolü yapılır.', tone: 'good' },
-      ]}
-    />
+    <section className="guide-visual-card" aria-label={isTree ? 'İkili arama ağacı görseli' : 'Graf dolaşımı görseli'}>
+      <div className="guide-visual-head">
+        <h2>{isTree ? 'İkili Arama Ağacı (BST) ve Gezinme Sırası' : 'Graf Dolaşımı: BFS vs DFS'}</h2>
+        <div className="visual-choices">
+          {orders.map((o, i) => (
+            <button key={o.label} type="button" aria-pressed={(tab % orders.length) === i} onClick={() => setTab(i)}>{o.label}</button>
+          ))}
+        </div>
+      </div>
+      <svg viewBox="0 0 640 165" className="guide-svg" role="img" aria-label="Ağaç ve graf düğüm şeması">
+        <line x1="160" y1="38" x2="95" y2="90" stroke="var(--line)" strokeWidth="2" />
+        <line x1="160" y1="38" x2="225" y2="90" stroke="var(--line)" strokeWidth="2" />
+        <line x1="95" y1="90" x2="60" y2="138" stroke="var(--line)" strokeWidth="2" />
+        <line x1="95" y1="90" x2="130" y2="138" stroke="var(--line)" strokeWidth="2" />
+        {!isTree && <line x1="130" y1="138" x2="225" y2="90" stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="4,3" />}
+        {[[160, 38, '8'], [95, 90, '3'], [225, 90, '12'], [60, 138, '1'], [130, 138, '5']].map(([x, y, v]) => (
+          <g key={String(v)}>
+            <circle cx={Number(x)} cy={Number(y)} r="17" fill="var(--wash)" stroke="var(--accent)" strokeWidth="2" />
+            <text x={Number(x)} y={Number(y) + 5} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--ink)">{v}</text>
+          </g>
+        ))}
+        <text x="305" y="54" fontSize="14" fontWeight="700" fill="var(--ink)">{activeOrder.label}</text>
+        <text x="305" y="84" fontSize="14" fontWeight="700" fill="var(--accent)">Sıra: {activeOrder.seq}</text>
+        <text x="305" y="114" fontSize="12.5" fill="var(--muted)">{activeOrder.note}</text>
+      </svg>
+    </section>
   );
 }

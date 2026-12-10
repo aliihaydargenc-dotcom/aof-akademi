@@ -28,6 +28,7 @@ const Review = dynamic(() => import('./Review').then(mod => mod.Review));
 const Labs = dynamic(() => loadLabs().then(mod => mod.Labs), { loading: () => <p role="status">Laboratuvar yükleniyor…</p> });
 const StudyVisual = dynamic(() => import('./StudyVisual').then(mod => mod.StudyVisual));
 const ConceptVisual = dynamic(() => import('./ConceptVisual').then(mod => mod.ConceptVisual));
+import { GuideVisual } from './GuideVisuals';
 import type {FinalExamPreset,Module,Page,Route,StudyState,Unit,View} from './types';
 import {initial,lessonPages,quizPages,examScore,updateCourseState} from './model';
 const EMPTY:Unit[]=[]; const letters='ABCDE';
@@ -493,7 +494,7 @@ export default function Academy(){
  openConcept={(module)=>{
    const target=units.find(item=>item.modules.some(lesson=>lesson.n===module));
    if(!target)return;
-   go('learn',target.n,Math.max(0,lessonPages(target).findIndex(page=>page.type==='example'&&page.m.n===module)));
+   go('learn',target.n,Math.max(0,lessonPages(target).findIndex(page=>page.type==='lesson'&&page.m.n===module)));
  }} start={(ids,minutes)=>{
    studySession.current=crypto.randomUUID();
    go('practice',0,0,1,{ids,until:minutes?Date.now()+minutes*60_000:undefined});
@@ -508,7 +509,17 @@ export default function Academy(){
     if(!target)return;
     const found=lessonPages(target).findIndex(p=>'m' in p&&p.m.n===moduleId);
     go('learn',target.n,Math.max(0,found));
-  }}/>:view==='analysis'?<Analysis course={course} state={state}/>:view==='source'?<>
+  }}/>:view==='analysis'?<Analysis course={course} state={state}
+  openConcept={(module)=>{
+    const target=units.find(item=>item.modules.some(lesson=>lesson.n===module));
+    if(!target)return;
+    const found=lessonPages(target).findIndex(entry=>entry.type==='lesson'&&entry.m.n===module);
+    go('learn',target.n,Math.max(0,found));
+  }}
+  startWeakQuiz={(ids)=>{
+    studySession.current=crypto.randomUUID();
+    go('practice',0,0,1,{ids});
+  }}/>:view==='source'?<>
    <p className="eyebrow">Akademik Şeffaflık</p>
    <h1>Kaynaklar ve Doğrulama</h1>
    <p className="reading">{course.source??'Bu dersin resmî kaynak bilgisi henüz eklenmedi.'} Anlatımlar ve sorular özgün çalışma sorularıdır; resmî sınav sorularının kopyası değildir.</p>
@@ -553,17 +564,24 @@ export default function Academy(){
  <><div className="question-head"><p className="eyebrow">{isExam?'Karma deneme':view==='examPractice'?'Sınav benzeri · Ünite '+page.q.module.split('.')[0]:'Soru '+(index+1)}{page.q.difficultyLevel ? ` · ${page.q.difficultyLevel}` : ''}</p>{!isExam&&<button className={'icon-button '+(state.flags[page.q.id]?'flagged':'')} aria-label={state.flags[page.q.id]?'İşareti kaldır':'Daha sonra tekrar et'} aria-pressed={!!state.flags[page.q.id]} onClick={()=>setState(s=>({...s,flags:{...s.flags,[page.q.id]:!s.flags[page.q.id]}}))}><Icon name="star"/></button>}</div><h1 className="question-title">{page.q.q.includes('\n')?page.q.q.split('\n')[0]:page.q.q}</h1>
  {page.q.q.includes('\n')&&<Code lines={page.q.q.split('\n').slice(1)}/>} {page.q.exercise?<Exercise key={page.q.id} task={page.q.exercise} answer={typeof chosen==='string'?chosen:undefined}
      locked={isExam?!!exam?.finished:scope.current.logged} submit={answer}/>: <div className="options" role="group" aria-label="Cevap seçenekleri">{optionOrder.map((j,displayIndex)=>{const o=page.q.opts[j];const status=answered?(reveal?(j===page.q.correct?'correct':j===chosen?'wrong':''):(j===chosen?'selected':'')):'';return <button key={j} className={'option '+status} disabled={isExam&&!!exam?.finished} aria-pressed={chosen===j} onClick={()=>answer(j)}><span className="letter">{letters[displayIndex]}</span><span>{o}</span>{status==='correct'&&<span className="answer-mark" aria-label="Doğru">✓</span>}{status==='wrong'&&<span className="answer-mark" aria-label="Yanlış">×</span>}</button>})}</div>}
-   {answered&&reveal&&<motion.p initial={reduceMotion?false:{opacity:0,y:4}} animate={{opacity:1,y:0}} className={'feedback '+(evaluate(page.q,chosen)?'good':'bad')} role="status">
-     {evaluate(page.q,chosen)?'Doğru! Tam isabet.':'Yaklaştın! Aşağıdaki ipucuna bakıp mantığı birlikte yakalayalım.'}
-   </motion.p>}
-   {view==='practice'&&answered&&!evaluate(page.q,chosen)&&<div className="unit-actions">
+   {answered&&reveal&&<motion.div initial={reduceMotion?false:{opacity:0,y:4}} animate={{opacity:1,y:0}} className={'feedback '+(evaluate(page.q,chosen)?'good':'bad')} role="status">
+     <p>{evaluate(page.q,chosen)?'Doğru! Tam isabet.':'Seçtiğin yanıt tam uymadı — mantık farkına bakalım:'}</p>
+     {!evaluate(page.q,chosen)&&typeof chosen==='number'&&page.q.wrongReasons?.[chosen]&&<p className="wrong-reason-inline">{page.q.wrongReasons[chosen]}</p>}
+   </motion.div>}
+   {!isExam&&answered&&!evaluate(page.q,chosen)&&<div className="unit-actions">
      <button className="secondary" onClick={()=>{
        const target=units.find(item=>item.modules.some(lesson=>lesson.n===page.q.module));
        if(!target)return;
-       const match=lessonPages(target).findIndex(entry=>entry.type==='example'&&entry.m.n===page.q.module);
+       const match=lessonPages(target).findIndex(entry=>entry.type==='lesson'&&entry.m.n===page.q.module);
        go('learn',target.n,Math.max(0,match));
-     }}>İlgili örneği tekrar oku</button>
+     }}>İlgili konunun görsel anlatımını aç</button>
    </div>}
+   {!isExam&&<details className="reveal visual-helper-drawer" onToggle={event=>{if(event.currentTarget.open) scope.current.hints=1;}}>
+     <summary>Görsel yardımcıyı aç<span className="plus" aria-hidden="true">+</span></summary>
+     <div className="explanation">
+       <GuideVisual kind={getLessonGuide(courseId,page.q.module).visualKind} />
+     </div>
+   </details>}
    {reveal&&<details className="reveal" onToggle={event=>{if(event.currentTarget.open) scope.current.hints=1;}}>
      <summary>İpucunu göster</summary><div className="explanation">{hintFor(course,page.q)}</div>
    </details>}

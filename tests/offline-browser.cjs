@@ -37,6 +37,8 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     await button(page, 'Ana sayfaya dön').click();
     await page.locator('.chapter-row').first().click();
     await button(page, 'Soru bankası').click();
+    await page.locator('.visual-helper-drawer > summary').click();
+    await page.locator('.visual-helper-drawer .guide-visual-card').waitFor();
     await page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button').first().click();
     await page.locator('.feedback[role=status]').waitFor();
     await button(page, 'Ana sayfaya dön').click();

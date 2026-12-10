@@ -4,6 +4,9 @@ import { motion } from 'framer-motion';
 import type { Module, Question } from './types';
 import type { LessonGuide } from './data/lesson-guides';
 import { GuideVisual } from './GuideVisuals';
+import { ConceptVisual } from './ConceptVisual';
+import { StudyVisual } from './StudyVisual';
+import { hasConceptVisual, studyVisualModuleFor } from './visual-catalog';
 import { readableBlocks } from './model';
 import { choiceOrder } from './choice-order';
 import { sourcesForCourse } from './data/source-registry';
@@ -59,18 +62,20 @@ export function LessonReader({
   const [miniChoice, setMiniChoice] = useState<number | null>(null);
   const [miniAwarded, setMiniAwarded] = useState(false);
 
-  const stageLabels = ['1. Büyük Resim', '2. Derinleşme', '3. Özet & Uygulama'];
+  const stageLabels = ['1. Büyük Resim', '2. Derinleşme & Simülasyon', '3. Özet & Uygulama'];
   const { main, tip } = useMemo(
     () => splitTeacherChunks(moduleItem.paras[part] ?? ''),
     [moduleItem.paras, part],
   );
   const courseSources = useMemo(() => sourcesForCourse(courseId).slice(0, 4), [courseId]);
+  const studyMod = studyVisualModuleFor(courseId, moduleItem.n);
+  const showConcept = hasConceptVisual(courseId, moduleItem.n);
 
   const miniQuestion = useMemo(() => {
     if (part === 0) return undefined;
     const exact = unitQuestions.filter(q => q.module === moduleItem.n && !q.exercise && q.opts.length >= 2);
     if (exact.length > 0) return exact[(part - 1) % exact.length];
-    return undefined; // No unrelated question in the lesson mini-check.
+    return undefined;
   }, [unitQuestions, moduleItem.n, part]);
 
   function handleMiniAnswer(idx: number) {
@@ -120,6 +125,13 @@ export function LessonReader({
         </>
       )}
 
+      {part === 1 && (studyMod || showConcept) && (
+        <>
+          {studyMod && <StudyVisual moduleId={studyMod} />}
+          {showConcept && <ConceptVisual course={courseId} moduleId={moduleItem.n} />}
+        </>
+      )}
+
       <div className="lesson-chunks">
         {main.map((chunk, idx) => (
           <motion.div
@@ -135,11 +147,27 @@ export function LessonReader({
 
         {tip && (
           <div className="teacher-tip-box" role="note">
-            <span className="teacher-tip-label">💡 Öğretmen İpucu &amp; Sık Hata Uyarısı</span>
+            <span className="teacher-tip-label">Öğretmen İpucu &amp; Sık Hata Uyarısı</span>
             <p>{tip}</p>
           </div>
         )}
       </div>
+
+      {part === 2 && moduleItem.code?.length > 0 && (
+        <section className="guide-visual-card" aria-label="Çözümlü örnek özeti">
+          <div className="guide-visual-head">
+            <h2>Çözümlü Örnek &amp; Uygulama</h2>
+          </div>
+          <pre><code>{moduleItem.code.join('\n')}</code></pre>
+          {moduleItem.question && <p className="reading">{moduleItem.question}</p>}
+          {moduleItem.solution && (
+            <details className="reveal">
+              <summary>Çözümü incele<span className="plus" aria-hidden="true">+</span></summary>
+              <div className="explanation"><p>{moduleItem.solution}</p></div>
+            </details>
+          )}
+        </section>
+      )}
 
       {miniQuestion && (
         <section className="mini-check-card" aria-label="Hızlı anlama kontrolü">
@@ -179,8 +207,11 @@ export function LessonReader({
               <strong>
                 {miniChoice === miniQuestion.correct
                   ? (miniAwarded ? 'Doğru! +10 XP' : 'Doğru! Bu sorunun puanını daha önce aldın.')
-                  : 'Şimdi nedenine bakalım:'}
+                  : 'Seçtiğin yanıt neden olmadı? Birlikte bakalım:'}
               </strong>
+              {miniChoice !== miniQuestion.correct && miniQuestion.wrongReasons?.[miniChoice] && (
+                <p><strong>Mantık hatası:</strong> {miniQuestion.wrongReasons[miniChoice]}</p>
+              )}
               <p>{miniQuestion.explanation}</p>
             </motion.div>
           )}
@@ -203,7 +234,7 @@ export function LessonReader({
           </div>
 
           <aside className="teacher-takeaway">
-            <strong>📌 Önemli Sınav Bilgisi · Aklında Kalsın</strong>
+            <strong>Sınavda Dikkat · Aklında Kalsın</strong>
             <p>{moduleItem.note}</p>
           </aside>
 

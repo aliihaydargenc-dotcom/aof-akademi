@@ -1,3 +1,14 @@
+## [0.3.0] — 2026-12-10 · Görsel ve Etkileşimli Öğrenme Platformu Dönüşümü
+
+### Eklenenler
+- **Etkileşimli Görsel Motoru (`src/visuals/`):** 5 dersin tüm temel konuları için sıfır harici bağımlılıkla 25 etkileşimli SVG/simülasyon bileşeni (`PythonVisuals`, `MathVisuals`, `AlgoStructVisuals`, `AiVisuals`) ve ortak oynatma çubuğu (`SimControls`: Başlat/Duraklat/Adım/Sıfırla/Hız).
+- **220/220 Modül Görsel Eşlemesi:** `lesson-guides.ts` içerisindeki `resolveVisualKind` ile 5 dersin 220 konu modülünün tamamı müfredata uygun etkileşimli görsellerle eşleştirildi; metin tabanlı `FlowGrid` yer tutucuları kaldırıldı.
+- **LessonReader Entegrasyonu:** `StudyVisual` ve `ConceptVisual` bileşenleri doğrudan konu anlatımı akışına entegre edildi; Adım 3'e çözümlü örnek ve mini kontrole yanlış şık mantık hatası açıklaması eklendi.
+- **Gerçek Etkileşimli SVG Kavram Haritası (`ConceptMap.tsx`):** Liste tabanlı ağ görünümü tıklanabilir düğümler, yönlü oklar, dersler arası bağlantılar, durum renk kodlaması ve yakınlaştırma içeren etkileşimli SVG grafiğine dönüştürüldü; liste görünümü erişilebilir alternatif olarak korundu.
+- **Görsel Destekli Soru Çözümü & Teşhis Geri Bildirimi (`Academy.tsx`, `Exercise.tsx`):** Yanlış yanıtlarda doğrudan mantık hatası açıklaması, ilgili görsel konuya tek tıkla geçiş ve isteğe bağlı "Görsel yardımcıyı aç" çekmecesi eklendi.
+- **Akıllı Tekrar & Dürüst Final Hazırlık Göstergesi (`src/readiness.ts`, `Analysis.tsx`, `Review.tsx`):** Zayıf konu/tekrarlanan yanlış tespiti, kişiselleştirilmiş görsel tekrar önerileri, zayıf konulardan mini deneme ve yetersiz veride kesin skor üretmeyen gerçek veriye dayalı hazırlık göstergesi eklendi.
+- **Birim Testleri ve Raporlar:** `tests/visual-learning.test.js` (47/47 test başarılı) ile `VISUAL_LEARNING_ARCHITECTURE.md`, `MODULE_VISUAL_COVERAGE.md`, `PEDAGOGICAL_VALIDATION.md` ve `TEST_REPORT.md` eklendi.
+
 # Değişiklik Günlüğü (`CHANGELOG.md`)
 
 ## v2.2 (2026-12-10)

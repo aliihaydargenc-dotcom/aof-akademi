@@ -13,7 +13,7 @@ const storage='aof-duo-stats-v1';
   const python=await (await context.request.get(url+'/content/python')).json();
   await page.goto(url);await page.locator('.hero-value').filter({hasText:'37 XP'}).waitFor();
   const study=(n,idx=0)=>url+'/?ders=python&ekran=learn&unite='+n+'&sayfa='+idx;
-  await page.goto(study(1));await page.locator('.teacher-card').waitFor();assert.equal(await page.locator('.visual-flow-card').count(),3);
+  await page.goto(study(1));await page.locator('.teacher-card').waitFor();await page.getByRole('heading',{name:'Etkileşimli Akış: Girdi → İşlem → Çıktı'}).waitFor();
   let sample;
   for(const unit of python.units){
    let idx=0;

@@ -4,18 +4,30 @@ export type VisualKind =
   | 'probability'
   | 'derivative'
   | 'integral'
+  | 'math-func'
+  | 'math-logic'
+  | 'math-vector'
   | 'python-data'
+  | 'python-copy'
+  | 'python-callstack'
   | 'io-flow'
   | 'if-loop'
   | 'python-flow'
   | 'python-oop'
   | 'algo-bigo'
+  | 'algo-sort'
+  | 'algo-search'
+  | 'algo-flowchart'
   | 'algo-tree'
   | 'struct-linear'
+  | 'struct-hash'
   | 'struct-graph'
   | 'dikw'
   | 'ai-pipeline'
-  | 'ai-metrics';
+  | 'ai-learning'
+  | 'ai-nn'
+  | 'ai-metrics'
+  | 'ai-fit';
 
 export interface GuideStep {
   title: string;
@@ -500,9 +512,88 @@ const unitDefaults: Record<string, LessonGuide> = {
   'ai:8': moduleGuides['ai:8.2'],
 };
 
+export function resolveVisualKind(courseId: string, moduleId: string, fallback: VisualKind): VisualKind {
+  const key = `${courseId}:${moduleId}`;
+  const unit = Number(moduleId.split('.')[0]);
+
+  // Python exact curriculum mapping (59 modules)
+  if (courseId === 'python') {
+    if (key === 'python:5.5' || key === 'python:2.6') return 'python-copy';
+    if (unit === 1 || unit === 2) return 'io-flow';
+    if (unit === 3) return 'if-loop';
+    if (unit === 4) return 'python-callstack';
+    if (unit === 5) return 'python-data';
+    if (unit === 6) return 'python-flow';
+    if (unit === 7 || unit === 8) return 'python-oop';
+  }
+
+  // Math exact curriculum mapping (40 modules)
+  if (courseId === 'math') {
+    if (unit === 1) return key === 'math:1.2' ? 'math-vector' : 'math-func';
+    if (unit === 2) return 'math-logic';
+    if (unit === 3) return 'math-func';
+    if (unit === 4) return 'math-vector';
+    if (unit === 5) return key === 'math:5.3' || key === 'math:5.4' ? 'determinant' : 'matrix';
+    if (unit === 6) return 'probability';
+    if (unit === 7) return 'derivative';
+    if (unit === 8) return 'integral';
+  }
+
+  // Algorithms exact curriculum mapping (40 modules)
+  if (courseId === 'algorithms') {
+    if (key === 'algorithms:1.3') return 'python-callstack';
+    if (key === 'algorithms:1.5') return 'struct-hash';
+    if (unit === 1) return 'algo-flowchart';
+    if (unit === 2) return key === 'algorithms:2.5' ? 'algo-tree' : 'struct-linear';
+    if (unit === 3) return 'algo-flowchart';
+    if (unit === 4) return 'if-loop';
+    if (unit === 5) return 'algo-bigo';
+    if (unit === 6) return key === 'algorithms:6.5' ? 'algo-search' : 'algo-sort';
+    if (unit === 7) return key === 'algorithms:7.1' || key === 'algorithms:7.2' ? 'struct-linear' : 'algo-tree';
+    if (unit === 8) {
+      if (key === 'algorithms:8.3') return 'ai-nn';
+      if (key === 'algorithms:8.1' || key === 'algorithms:8.2') return 'ai-learning';
+      return 'algo-flowchart';
+    }
+  }
+
+  // Structures exact curriculum mapping (41 modules)
+  if (courseId === 'structures') {
+    if (unit === 1) return key === 'structures:1.3' || key === 'structures:1.6' ? 'algo-bigo' : 'algo-flowchart';
+    if (unit === 2) return key === 'structures:2.3' || key === 'structures:2.4' ? 'struct-hash' : 'python-data';
+    if (unit === 3) return 'struct-linear';
+    if (unit === 4) return 'algo-sort';
+    if (unit === 5) return 'algo-search';
+    if (unit === 6) return 'struct-linear';
+    if (unit === 7) return 'algo-tree';
+    if (unit === 8) return 'struct-graph';
+  }
+
+  // AI exact curriculum mapping (40 modules)
+  if (courseId === 'ai') {
+    if (unit === 1 || unit === 2) return 'ai-pipeline';
+    if (unit === 3) return 'dikw';
+    if (unit === 4) return key === 'ai:4.3' ? 'ai-metrics' : 'ai-pipeline';
+    if (unit === 5) {
+      if (key === 'ai:5.2') return 'ai-nn';
+      if (key === 'ai:5.1') return 'ai-learning';
+      if (key === 'ai:5.3' || key === 'ai:5.4') return 'ai-fit';
+      return 'ai-pipeline';
+    }
+    if (unit === 6) return key === 'ai:6.4' || key === 'ai:6.5' ? 'ai-metrics' : 'ai-pipeline';
+    if (unit === 7) return key === 'ai:7.1' ? 'ai-metrics' : 'ai-learning';
+    if (unit === 8) return 'ai-pipeline';
+  }
+
+  return fallback;
+}
+
 export function getLessonGuide(courseId: string, moduleId: string): LessonGuide {
   const exact = moduleGuides[`${courseId}:${moduleId}`];
-  if (exact) return exact;
   const unit = moduleId.split('.')[0];
-  return unitDefaults[`${courseId}:${unit}`] ?? unitDefaults['math:5'];
+  const base = exact ?? unitDefaults[`${courseId}:${unit}`] ?? unitDefaults['math:5'];
+  return {
+    ...base,
+    visualKind: resolveVisualKind(courseId, moduleId, base.visualKind),
+  };
 }
