@@ -86,7 +86,7 @@
         "id": "1-1",
         "module": "1.1",
         "kind": "Bilgi",
-        "q": "Aşağıdaki açıklama hangi kavramı ifade eder?\nAlgoritma sözcüğünün tarihsel kökeni, matematikçi Muhammed bin Musa el-Hârizmî'nin Latinceleştirilmiş adıyla ilişkilidir; aritmetik yöntemlerinin sistematik anlatımı önemlidir.",
+        "q": "Aşağıdaki açıklama hangi kavramı (kişiyi) ifade eder?\nAlgoritma sözcüğünün tarihsel kökeni, Orta Çağ'da yaşamış bu ünlü matematikçinin Latinceleştirilmiş adıyla ilişkilidir; aritmetik yöntemlerinin sistematik anlatımı önemlidir.",
         "opts": [
           "Kesinlik",
           "Hârizmî",

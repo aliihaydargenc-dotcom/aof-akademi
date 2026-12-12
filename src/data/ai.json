@@ -236,7 +236,7 @@
         "id": "1-11",
         "module": "1.2",
         "kind": "Bilgi",
-        "q": "Aşağıdaki açıklama hangi kavramı ifade eder?\nTemsiller üzerinde belirli işlemler veya kurallar yürütülmesidir. Bir hesaplamanın yapılması anlamaya ilişkin bütün soruları çözmez.",
+        "q": "Aşağıdaki açıklama hangi kavramı ifade eder?\nTemsiller üzerinde belirli işlemler veya kurallar yürütülmesidir. Bu sürecin tek başına yürütülmesi anlamaya ilişkin bütün soruları çözmez.",
         "opts": [
           "Bilinç",
           "Hesaplama",

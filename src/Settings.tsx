@@ -6,9 +6,9 @@ import type { Course, StudyState } from './types';
 
 type States = Record<string, StudyState>;
 type Props = { courses: Course[]; states: States; study: StudyState; update: (patch: Partial<StudyState>) => void;
-  apply: (states: States) => Promise<void>; ready: boolean; waiting?: ServiceWorker; activeExam: boolean };
+  apply: (states: States) => Promise<void>; ready: boolean; waiting?: ServiceWorker; checkForUpdate: () => Promise<string>; activeExam: boolean };
 
-export function Settings({ courses, states, study, update, apply, ready, waiting, activeExam }: Props) {
+export function Settings({ courses, states, study, update, apply, ready, waiting, checkForUpdate, activeExam }: Props) {
   const [archive, setArchive] = useState<Archive>();
   const [rollback, setRollback] = useState<States>();
   const [replace, setReplace] = useState(false);
@@ -16,6 +16,8 @@ export function Settings({ courses, states, study, update, apply, ready, waiting
   const [busy, setBusy] = useState('');
   const [offline, setOffline] = useState<OfflineStatus>();
   const [online, setOnline] = useState(true);
+  const [checkStatus, setCheckStatus] = useState('');
+  const [checking, setChecking] = useState(false);
   useEffect(() => {
     const set = () => setOnline(navigator.onLine);
     set();
@@ -27,6 +29,14 @@ export function Settings({ courses, states, study, update, apply, ready, waiting
     if (ready) offlineRequest<OfflineStatus>('STATUS').then(setOffline).catch(error => setMessage(error.message));
   }, [ready]);
   const preview = archive ? mergeArchive(states, archive, replace) : undefined;
+
+  async function checkVersion() {
+    setChecking(true);
+    setCheckStatus('Güncelleme kontrol ediliyor…');
+    try { setCheckStatus(await checkForUpdate()); }
+    catch { setCheckStatus('Güncelleme kontrolü tamamlanamadı. Bağlantını kontrol edip tekrar dene.'); }
+    finally { setChecking(false); }
+  }
 
   function saveFile(current: States) {
     const url = URL.createObjectURL(new Blob([JSON.stringify(createArchive(current), null, 2)], { type: 'application/json' }));
@@ -104,6 +114,18 @@ export function Settings({ courses, states, study, update, apply, ready, waiting
       <h2 className="section-heading" id="offline-heading">Çevrimdışı çalışma</h2>
       <p className="reading">{online ? 'Bağlantı var.' : 'Çevrimdışısın.'} Önceden indirdiğin dersleri tarayıcıda açabilirsin.</p>
       {!ready && <p className="source-note">Çevrimdışı indirme, üretim sürümünde uygulama kabuğu hazır olduğunda kullanılabilir.</p>}
+      <div className="unit-actions">
+        <button className="secondary" disabled={checking || !online} onClick={() => void checkVersion()}>
+          Güncellemeyi kontrol et
+        </button>
+      </div>
+      {checkStatus && !waiting && <p className="source-note" role="status">{checkStatus}</p>}
+      {waiting && <p className="source-note" role="status">{activeExam ? 'Yeni sürüm hazır. Açık deneme bittikten sonra yükleyebilirsin.' :
+        'Yeni sürüm hazır.'}</p>}
+      {waiting && !activeExam && <button className="primary" onClick={() => {
+        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+        waiting.postMessage({ type: 'ACTIVATE' });
+      }}>Yeni sürümü yükle</button>}
       {ready && <ul className="download-list">{courses.map(course => {
         const saved = offline?.courses.find(item => item.id === course.id);
         return <li key={course.id}><div><strong>{course.title}</strong>
@@ -124,12 +146,6 @@ export function Settings({ courses, states, study, update, apply, ready, waiting
           setOffline(await offlineRequest<OfflineStatus>('STATUS'));
           return 'Laboratuvar paketi hazır.';
         })}>{offline?.labs ? 'Laboratuvar paketi hazır' : 'Laboratuvar paketini indir'}</button>}
-      {waiting && <p className="source-note">{activeExam ? 'Yeni sürüm hazır. Açık deneme bittikten sonra yükleyebilirsin.' :
-        'Yeni sürüm hazır.'}</p>}
-      {waiting && !activeExam && <button className="primary" onClick={() => {
-        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
-        waiting.postMessage({ type: 'ACTIVATE' });
-      }}>Yeni sürümü yükle</button>}
     </section>
     <p role="status" className="feedback">{busy || message}</p>
   </>;

@@ -6,6 +6,7 @@ const browserType = playwright[engine];
 
 const url = process.env.AOF_URL || 'http://127.0.0.1:3000';
 const head = (page, name) => page.getByRole('heading', { level: 1, name });
+const tool = (page, name) => page.locator('.tool-card').filter({ has: page.getByText(name, { exact: true }) });
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: text }).waitFor();
 
@@ -17,7 +18,7 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     await page.goto(url);
     await page.locator('.chapter-row').first().waitFor();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-    await button(page, 'Ayarlar ve yedekleme').click();
+    await tool(page, 'Ayarlar & Yedek').click();
     await head(page, 'Ayarlar ve yedekleme').waitFor();
     await button(page, 'İndir: Python ile Programlama').click();
     await waitMessage(page, 'Ders çevrimdışı kullanıma hazır.');
@@ -28,19 +29,22 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     page = await source.newPage();
     await page.goto(url);
     await page.locator('.chapter-row').first().waitFor();
-    await button(page, 'Laboratuvarlar').click();
+    await tool(page, 'Etkileşimli Laboratuvarlar').click();
     await head(page, 'Laboratuvarlar').waitFor();
-    await page.getByLabel('Son sayı', { exact: true }).fill('3');
+    await page.getByRole('tab', { name: 'Adım Adım Deneyler' }).click();
+        await page.getByLabel('Son sayı', { exact: true }).fill('3');
     await button(page, 'Hesapla').click();
     await page.getByText('Toplam: 6', { exact: true }).waitFor();
     await button(page, 'Ana sayfaya dön').click();
     await page.locator('.chapter-row').first().click();
     await button(page, 'Soru bankası').click();
+    await page.locator('.visual-helper-drawer > summary').click();
+    await page.locator('.visual-helper-drawer .guide-visual-card').waitFor();
     await page.getByRole('group', { name: 'Cevap seçenekleri' }).getByRole('button').first().click();
-    await waitMessage(page, 'cevap');
+    await page.locator('.feedback[role=status]').waitFor();
     await button(page, 'Ana sayfaya dön').click();
-    await button(page, 'Karma deneme').click();
-    await button(page, 'Yeni deneme').click();
+    await tool(page, 'Final & Karma Denemeler').click();
+    await page.getByRole('button', { name: /^Yeni deneme başlat/ }).click();
     await page.locator('.question-title').waitFor();
     await page.waitForFunction(() => new Promise(resolve => {
       const open = indexedDB.open('aof-akademi-progress');
@@ -56,7 +60,7 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.locator('.question-title').waitFor();
     await button(page, 'Ana sayfaya dön').click();
-    await button(page, 'Ayarlar ve yedekleme').click();
+    await tool(page, 'Ayarlar & Yedek').click();
     const downloading = page.waitForEvent('download');
     await button(page, 'Yedeği indir').click();
     const download = await downloading;
@@ -67,7 +71,7 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     await other.goto(url);
     await page.getByText('Çevrimdışısın.', { exact: false }).waitFor();
     await other.locator('.chapter-row').first().waitFor();
-    await button(other, 'Ayarlar ve yedekleme').click();
+    await tool(other, 'Ayarlar & Yedek').click();
     const archive = { name: 'study.json', mimeType: 'application/json', buffer: content };
     for (let i = 0; i < 2; i++) {
       await other.getByLabel('Yedek dosyası seç').setInputFiles(archive);
@@ -79,7 +83,7 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     await other.getByLabel('Yedek dosyası seç').setInputFiles({ ...archive, buffer: Buffer.from('broken JSON') });
     await other.getByRole('status').filter({ hasText: /Unexpected|JSON/ }).waitFor();
     await button(other, 'Ana sayfaya dön').click();
-    await button(other, 'Çalışma analizi').click();
+    await tool(other, 'Çalışma Analizi').click();
     assert.equal(await other.locator('.metrics div').filter({ hasText: 'Toplam yanıt' }).locator('dd').textContent(), '1');
     await source.setOffline(false);
     console.log('Çevrimdışı yeniden açma, laboratuvar, soru, deneme, iki tarayıcı bağlamında yedek ve tekrarlı içe aktarma geçti.');

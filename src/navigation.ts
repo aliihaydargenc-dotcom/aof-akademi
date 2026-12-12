@@ -1,6 +1,10 @@
 import type { Course, Route, View } from './types';
 
-const views: View[] = ['home', 'unit', 'learn', 'test', 'notes', 'wrong', 'flags', 'exam', 'examIntro', 'examPractice', 'result', 'source', 'analysis', 'labs', 'review', 'practice', 'map', 'settings'];
+const views: View[] = [
+  'home', 'unit', 'learn', 'test', 'notes', 'wrong', 'flags', 'exam', 'examIntro',
+  'examPractice', 'result', 'source', 'analysis', 'labs', 'review', 'practice',
+  'duo', 'map', 'settings', 'feynman', 'parsons', 'flowlab', 'mathlab', 'pylab',
+];
 const unitViews = new Set<View>(['unit', 'learn', 'test', 'notes']);
 const home: Route = { view: 'home', unit: 0, index: 0, dir: 1 };
 
@@ -13,9 +17,16 @@ export function readLocation(search: string, courses: Course[]) {
   if (!view || (unitViews.has(view) && (!Number.isInteger(unit) || unit < 1 || (course.units ? !course.units.some(item => item.n === unit) : unit > 8)))) {
     return { course: course.id, route: home };
   }
-  return { course: course.id, route: {
-    view, ...(params.get('konu') ? { module: params.get('konu')! } : {}), unit: unitViews.has(view) ? unit : 0, index: Number.isSafeInteger(index) && index >= 0 ? index : 0, dir: 1,
-  } };
+  return {
+    course: course.id,
+    route: {
+      view,
+      ...(params.get('konu') ? { module: params.get('konu')! } : {}),
+      unit: unitViews.has(view) ? unit : 0,
+      index: Number.isSafeInteger(index) && index >= 0 ? index : 0,
+      dir: 1,
+    },
+  };
 }
 
 export function studyLocation(course: string, route: Route) {

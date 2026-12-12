@@ -8,5 +8,5 @@ for (const folder of ['app', 'src']) {
     hash.update(file).update(readFileSync(file));
   }
 }
-for (const file of ['public/sw.js', 'next.config.ts', 'package.json', 'package-lock.json']) hash.update(readFileSync(file));
+for (const file of ['public/sw.js', 'public/pyodide-frame.js', 'next.config.ts', 'package.json', 'package-lock.json']) hash.update(readFileSync(file));
 writeFileSync('public/aof-build-version.js', 'self.AOF_BUILD = ' + JSON.stringify(hash.digest('hex').slice(0, 16)) + ';\n');

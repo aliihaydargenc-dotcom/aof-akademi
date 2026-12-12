@@ -500,7 +500,7 @@
         "id": "1-25",
         "module": "1.6",
         "kind": "Bilgi",
-        "q": "Hangi kavram açıklanmaktadır?\nİşletim sisteminin çalıştırılabilir komutları aradığı dizinler listesidir. sys.path ise Python modül arama listesi olup farklı amaç taşır.",
+        "q": "Hangi kavram açıklanmaktadır?\nİşletim sisteminin çalıştırılabilir komutları aradığı dizinler listesidir. Python modül arama listesi olan sys.path ise farklı amaç taşır.",
         "opts": [
           "CPython",
           "venv",
