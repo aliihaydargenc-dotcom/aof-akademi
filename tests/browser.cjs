@@ -11,7 +11,7 @@ const phase = Number(process.env.AOF_PHASE || 6);
 (async () => {
   const browser = await browserType.launch(engine === 'chromium' && process.env.CHROMIUM_BIN ? { executablePath: process.env.CHROMIUM_BIN } : {});
   try {
-    for (const [width, height] of [[320,760],[360,800],[390,844],[768,1024],[1024,768],[1440,900]]) {
+    for (const [width, height] of [[320,760],[360,800],[375,812],[390,844],[768,1024],[1024,768],[1440,900]]) {
       const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: width < 900, serviceWorkers: 'block' });
       await context.addInitScript(() => {
         // Observe the actual local PDF blob without fetching it through the site's CSP.
@@ -116,8 +116,9 @@ const phase = Number(process.env.AOF_PHASE || 6);
       assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('aof-akademi-v1')).flags['1-1']), true);
       if (phase >= 2) {
         await button('Ana sayfaya dön').click();
-        await tool('Laboratuvarlar').click();
+        await tool('Etkileşimli Laboratuvarlar').click();
         await heading('Laboratuvarlar').waitFor();
+        await page.getByRole('tab', { name: 'Adım Adım Deneyler' }).click();
         await page.getByLabel('Son sayı', { exact: true }).fill('3');
         await button('Hesapla').click();
         await page.getByText('Toplam: 6', { exact: true }).waitFor();
@@ -125,8 +126,8 @@ const phase = Number(process.env.AOF_PHASE || 6);
       }
       if (phase >= 3) {
         await button('Ana sayfaya dön').click();
-        await tool('Kişisel Çalışma').click();
-        await heading('Kişisel çalışma').waitFor();
+        await tool('Kişisel Çalışma (FSRS)').click();
+        await heading(/Kişisel çalışma.*FSRS/).waitFor();
         await take('tekrar');
         await button('Oturumu başlat').click();
         await options.first().waitFor();
@@ -134,23 +135,23 @@ const phase = Number(process.env.AOF_PHASE || 6);
       if (phase >= 4) {
         await button('Ana sayfaya dön').click();
         await tool('Final & Karma Denemeler').click();
-        await button('Yeni deneme').click();
+        await page.getByRole('button', { name: /^Yeni deneme başlat/ }).click();
         await page.locator(".question-title").waitFor();
         await take('deneme');
         assert.equal(await page.locator('summary').filter({ hasText: 'Çözümü göster' }).count(), 0);
         for (let i = 0; i < 19; i++) await button('Sonraki sayfa').click();
         page.once('dialog', dialog => dialog.accept());
         await button('Denemeyi bitir').click();
-        await page.getByText(/20 boş/).waitFor();
+        await page.getByText('Bilgi Eksiği (Boş): 20', { exact: true }).waitFor();
         await take('sonuc');
         await button('Yeni deneme').click();
         const legacy = page.getByRole('button', { name: /Önceki deneme/ });
         await legacy.click();
-        await page.getByText(/0 boş/).waitFor();
+        await page.getByText('Bilgi Eksiği (Boş): 0', { exact: true }).waitFor();
         await button('Çözümleri incele').click();
         await page.locator('.question-title').waitFor();
         await page.locator('header .back-link').click();
-        await page.getByText(/0 boş/).waitFor();
+        await page.getByText('Bilgi Eksiği (Boş): 0', { exact: true }).waitFor();
       }
       if (phase >= 5) {
         await button('Ana sayfaya dön').click();

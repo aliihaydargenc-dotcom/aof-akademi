@@ -29,9 +29,10 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     page = await source.newPage();
     await page.goto(url);
     await page.locator('.chapter-row').first().waitFor();
-    await tool(page, 'Laboratuvarlar').click();
+    await tool(page, 'Etkileşimli Laboratuvarlar').click();
     await head(page, 'Laboratuvarlar').waitFor();
-    await page.getByLabel('Son sayı', { exact: true }).fill('3');
+    await page.getByRole('tab', { name: 'Adım Adım Deneyler' }).click();
+        await page.getByLabel('Son sayı', { exact: true }).fill('3');
     await button(page, 'Hesapla').click();
     await page.getByText('Toplam: 6', { exact: true }).waitFor();
     await button(page, 'Ana sayfaya dön').click();
@@ -43,7 +44,7 @@ const waitMessage = (page, text) => page.getByRole('status').filter({ hasText: t
     await page.locator('.feedback[role=status]').waitFor();
     await button(page, 'Ana sayfaya dön').click();
     await tool(page, 'Final & Karma Denemeler').click();
-    await button(page, 'Yeni deneme').click();
+    await page.getByRole('button', { name: /^Yeni deneme başlat/ }).click();
     await page.locator('.question-title').waitFor();
     await page.waitForFunction(() => new Promise(resolve => {
       const open = indexedDB.open('aof-akademi-progress');
